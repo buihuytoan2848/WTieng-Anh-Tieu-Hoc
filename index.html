@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
+<meta name="description" content="Hệ thống luyện nghe, làm đề thi và chơi trò chơi ghép chữ Tiếng Anh tiểu học Lớp 1 - Lớp 5 bám sát Global Success, Family and Friends, i-Learn Smart Start.">
     <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f9ff; color: #0f172a; line-height: 1.5; }
+  .top-nav { background: #0f172a; padding: 10px; text-align: center; font-size: 14px; }
+  .top-nav a { color: #93c5fd; margin: 0 10px; text-decoration: none; font-weight: 600; }
+  .top-nav a.hl { color: #facc15; }
   header { background: linear-gradient(135deg, #0284c7, #1e40af); color: #fff; padding: 18px 14px; text-align: center; }
   header h1 { margin: 0 0 4px 0; font-size: 22px; }
   header p { margin: 0; font-size: 14px; opacity: 0.95; }
@@ -17,11 +21,20 @@
   .btn.green { background: #16a34a; border-color: #15803d; color: #fff; }
   .btn.gold { background: #f59e0b; border-color: #d97706; color: #0f172a; }
   .btn.gold.active { background: #d97706; color: #fff; }
-  .ad { background: #e2e8f0; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; text-align: center; color: #64748b; font-size: 13px; margin: 14px 0; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+  
+  /* 4 khung quang cao trong suot cho ma Google AdSense */
+  .ad { background: transparent; min-height: 0; margin: 6px 0; text-align: center; }
+  .side-ad { display: none; }
+  @media(min-width:1240px){
+    .side-ad { display: block; position: fixed; top: 130px; width: 160px; height: 600px; background: transparent; z-index: 40; pointer-events: none; }
+    .side-left { left: max(12px, calc(50% - 620px)); }
+    .side-right { right: max(12px, calc(50% - 620px)); }
+  }
+
   .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #e0f2fe; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
   .card h2 { margin-top: 0; font-size: 18px; color: #0369a1; border-bottom: 2px solid #e0f2fe; padding-bottom: 6px; }
   .tag { font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-  .spk { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .spk { background: #16a34a; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
   .spk.slow { background: #d97706; }
   .q { padding: 10px; border-radius: 10px; background: #f8fafc; margin-bottom: 10px; border: 1px solid #e2e8f0; }
   .qt { font-weight: bold; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -35,16 +48,22 @@
   .sub { background: #2563eb; color: #fff; border: none; padding: 12px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; cursor: pointer; }
   .sbox { display: none; background: #fff; border: 3px solid #16a34a; border-radius: 14px; padding: 16px; text-align: center; margin-top: 14px; }
   .slots, .tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
-  .slot { width: 44px; height: 48px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+  .slot { width: 46px; height: 50px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
   .slot.fill { background: #dbeafe; border-color: #2563eb; }
   .slot.win { background: #dcfce7; border-color: #16a34a; color: #15803d; }
-  .tile { width: 48px; height: 52px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
-  .tile.used { background: #cbd5e1; color: #94a3b8; cursor: default; }
+  .tile { width: 50px; height: 54px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: bold; text-transform: uppercase; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; }
+  .tile.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
   footer { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 24px; background: #fff; }
     </style>
-    <style>.side-ad{display:none}@media(min-width:1240px){.side-ad{display:flex;position:fixed;top:125px;width:160px;height:600px;background:#e2e8f0;border:1px dashed #94a3b8;border-radius:12px;align-items:center;justify-content:center;text-align:center;color:#64748b;font-size:13px;padding:10px;z-index:50}.side-left{left:max(12px,calc(50% - 620px))}.side-right{right:max(12px,calc(50% - 620px))}}</style><style>.ad,.side-ad{background:transparent!important;border:none!important;min-height:0!important;padding:0!important;margin:0!important;pointer-events:none!important}</style></head>
+    </head>
     <body>
-<div style="background:#0f172a;padding:10px;text-align:center;font-size:14px;"><a href="index.html" style="color:#fff;margin:0 10px;text-decoration:none;font-weight:bold;">Trang chủ</a>|<a href="tu-vung-tieu-hoc.html" style="color:#facc15;margin:0 10px;text-decoration:none;font-weight:bold;">Kho Từ Vựng Lớp 1-5</a>|<a href="gioi-thieu.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Giới thiệu</a>|<a href="chinh-sach-bao-mat.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Chính sách bảo mật</a>|<a href="lien-he.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Liên hệ</a></div>
+<div class="top-nav">
+  <a href="index.html" style="color:#fff;">Trang chủ</a>|
+  <a href="tu-vung-tieu-hoc.html" class="hl">Kho Từ Vựng Lớp 1-5</a>|
+  <a href="gioi-thieu.html">Giới thiệu</a>|
+  <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>|
+  <a href="lien-he.html">Liên hệ</a>
+    </div>
     <header>
       <h1>🎧 Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 – Lớp 5)</h1>
       <p>Bám sát Global Success • Family &amp; Friends • i-Learn Smart Start</p>
@@ -83,8 +102,8 @@
     <div class="card" style="text-align:center;">
       <div style="display:flex;justify-content:space-between;background:#fef3c7;padding:8px 14px;border-radius:10px;font-weight:bold;color:#92400e;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
         <span id="p-info">📘 Global Success • Lớp 1</span>
-        <span id="p-prog">Từ mới: 1 / 15 (Không lặp)</span><span>⭐ Điểm: <strong id="p-prog">0</strong></span>
-        
+        <span id="p-prog">Từ mới: 1 / 20 (Không lặp)</span>
+        <span>⭐ Điểm: <strong id="p-sc">0</strong></span>
       </div>
       <div id="p-unit"><span class="tag">Unit 1</span></div>
       <div id="p-emo" style="font-size:64px;margin:8px 0;">⚽</div>
@@ -94,7 +113,7 @@
         <button class="spk slow" onclick="spkPuz(0.65)">🐢 Nghe chậm</button>
       </div>
       <div class="slots" id="p-slots"></div>
-      <div id="p-fb" style="font-weight:bold;min-height:24px;font-size:16px;"></div>
+      <div id="p-fb" style="font-weight:bold;min-height:26px;font-size:17px;"></div>
       <div class="tiles" id="p-tiles"></div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
         <button class="spk" style="background:#dc2626;" onclick="rstPuz()">↺ Xóa ghép lại</button>
@@ -106,7 +125,10 @@
 
   <div class="ad" id="adsense-bottom"></div>
     </div>
-    <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (Lớp 1 – Lớp 5)</strong></footer>
+
+<div class="side-ad side-left" id="adsense-left"></div>
+<div class="side-ad side-right" id="adsense-right"></div>
+    <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (tienganhtieuhoc365.com)</strong></footer>
 
     <script>
 const DB = {
@@ -185,6 +207,30 @@ function setView(m){curMode=m;document.getElementById('exam-sec').style.display=
 
 function spk(t,r=0.95){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;window.speechSynthesis.speak(u);}
 
+function playFx(ok){
+  try{
+    const c=new(window.AudioContext||window.webkitAudioContext)();
+    (ok?[523.25,659.25,783.99,1046.5]:[330,261.63]).forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type=ok?'triangle':'sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.18,c.currentTime+i*0.1);
+      g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.1+0.3);
+      o.connect(g);g.connect(c.destination);
+      o.start(c.currentTime+i*0.1);o.stop(c.currentTime+i*0.1+0.32);
+    });
+  }catch(e){}
+  if(ok){
+    const cols=['#ef4444','#f59e0b','#10b981','#3b82f6','#a855f7','#ec4899'];
+    for(let i=0;i<36;i++){
+      const d=document.createElement('div');
+      d.style.cssText='position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:9999;left:50%;top:45%;background:'+cols[i%cols.length];
+      document.body.appendChild(d);
+      const a=Math.random()*6.28,r=90+Math.random()*220;
+      d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-40}px) scale(0.2)`,opacity:0}],{duration:850,easing:'ease-out'}).onfinish=()=>d.remove();
+    }
+  }
+}
+
 function buildTest(off,title){
   setView('exam');const base=getPool();
   const pool=off>=0?base.slice(off).concat(base.slice(0,off)):shuf(base);
@@ -200,10 +246,10 @@ function buildTest(off,title){
     ex4.push({u:it.unit,pr:`${it.emo} ${it.sen.replace(new RegExp(it.word,'i'),'______')}`,opts,ans:it.word,exp:`[${it.unit}] ${it.word} (${it.vi}) - ${it.sen}`});}
   curTest={title,ex1,ex2,ex3,ex4};uAns={};document.getElementById('sbox').style.display='none';
   let h=`<h2 style="text-align:center;color:#1e3a8a;">${title}</h2>`;
-  h+=`<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>`+ex1.map((q,i)=>`<div class="q" id="b_e1_${i}"><div class="qt"><span class="tag">${q.u}</span><button class="spk" onclick="spk('${q.au}',0.95)">🔊 Nghe</button><button class="spk slow" onclick="spk('${q.au}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e1_${i}','✔',this)">✔ Đúng</button><button class="opt" onclick="sel('e1_${i}','✗',this)">✗ Sai</button></div><div class="exp" id="x_e1_${i}">${q.exp}</div></div>`).join('')+`</div>`;
-  h+=`<div class="card"><h2>Exercise 2: Listen &amp; choose True / False</h2>`+ex2.map((q,i)=>`<div class="q" id="b_e2_${i}"><div class="qt"><span class="tag">${q.u}</span><button class="spk" onclick="spk('${q.au.replace(/'/g,"\'")}',0.95)">🔊 Nghe câu</button><button class="spk slow" onclick="spk('${q.au.replace(/'/g,"\'")}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e2_${i}','True',this)">True (Đúng)</button><button class="opt" onclick="sel('e2_${i}','False',this)">False (Sai)</button></div><div class="exp" id="x_e2_${i}">${q.exp}</div></div>`).join('')+`</div>`;
-  h+=`<div class="card"><h2>Exercise 3: Reorder the letters (Sắp xếp chữ cái)</h2>`+ex3.map((q,i)=>`<div class="q" id="b_e3_${i}"><div class="qt"><span class="tag">${q.u}</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:32px;">${q.emo}</span><input class="inp" id="i_e3_${i}" placeholder="Gõ từ..." oninput="uAns['e3_${i}']=this.value.trim().toLowerCase()"><button class="spk" onclick="spk('${q.ans}',0.9)">🔊 Mẫu</button></div><div class="exp" id="x_e3_${i}">Đáp án: <strong>${q.ans}</strong> (${q.exp})</div></div>`).join('')+`</div>`;
-  h+=`<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng)</h2>`+ex4.map((q,i)=>`<div class="q" id="b_e4_${i}"><div class="qt"><span class="tag">${q.u}</span></div><div class="opts">${q.opts.map(o=>`<button class="opt" onclick="sel('e4_${i}','${o}',this)">${o}</button>`).join('')}</div><div class="exp" id="x_e4_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>`+ex1.map((q,i)=>`<div class="q" id="b_e1_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.vis}</span><button class="spk" onclick="spk('${q.au}',0.95)">🔊 Nghe</button><button class="spk slow" onclick="spk('${q.au}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e1_${i}','✔',this)">✔ Đúng</button><button class="opt" onclick="sel('e1_${i}','✗',this)">✗ Sai</button></div><div class="exp" id="x_e1_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 2: Listen &amp; choose True / False</h2>`+ex2.map((q,i)=>`<div class="q" id="b_e2_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.vis}</span><button class="spk" onclick="spk('${q.au.replace(/'/g,"\'")}',0.95)">🔊 Nghe câu</button><button class="spk slow" onclick="spk('${q.au.replace(/'/g,"\'")}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e2_${i}','True',this)">True (Đúng)</button><button class="opt" onclick="sel('e2_${i}','False',this)">False (Sai)</button></div><div class="exp" id="x_e2_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 3: Reorder the letters (Sắp xếp chữ cái)</h2>`+ex3.map((q,i)=>`<div class="q" id="b_e3_${i}"><div class="qt"><span class="tag">${q.u}</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:32px;">${q.emo}</span><span>Gợi ý: <strong style="color:#d97706;letter-spacing:2px;">${q.hint}</strong></span><input class="inp" id="i_e3_${i}" placeholder="Gõ từ..." oninput="uAns['e3_${i}']=this.value.trim().toLowerCase()"><button class="spk" onclick="spk('${q.ans}',0.9)">🔊 Mẫu</button></div><div class="exp" id="x_e3_${i}">Đáp án: <strong>${q.ans}</strong> (${q.exp})</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng)</h2>`+ex4.map((q,i)=>`<div class="q" id="b_e4_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.pr}</span></div><div class="opts">${q.opts.map(o=>`<button class="opt" onclick="sel('e4_${i}','${o}',this)">${o}</button>`).join('')}</div><div class="exp" id="x_e4_${i}">${q.exp}</div></div>`).join('')+`</div>`;
   document.getElementById('quiz-box').innerHTML=h;
 }
 
@@ -223,7 +269,6 @@ function grade(){
   sb.scrollIntoView({behavior:'smooth'});
 }
 
-// WORD PUZZLE KHONG TRUNG LAP 100%
 let pScore=0, pDecks={}, lastW="", curPuz=null, pScram=[], pPick=[];
 function openPuzzle(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('puz');initPuz();}
 function initPuz(){
@@ -251,12 +296,29 @@ function drawPuz(win){
   document.getElementById('p-tiles').innerHTML=pScram.map((c,i)=>`<button class="tile ${pPick.includes(i)?'used':''}" onclick="pickPuz(${i})">${c}</button>`).join('');
 }
 function pickPuz(i){
-  const w=curPuz.word.toLowerCase();if(pPick.includes(i)||pPick.length>=w.length)return;
-  pPick.push(i);const f=pPick.map(x=>pScram[x]).join('');
+  const w=curPuz.word.toLowerCase();
+  if(pPick.includes(i)||pPick.length>=w.length)return;
+  pPick.push(i);
+  const f=pPick.map(x=>pScram[x]).join('');
   if(f.length===w.length){
-    if(f===w){pScore+=10;document.getElementById('p-prog').textContent=pScore;document.getElementById('p-fb').style.color="#16a34a";document.getElementById('p-fb').textContent=`🎉 Giỏi quá! "${w.toUpperCase()}" (${curPuz.sen})`;drawPuz(true);spk(w,0.95);}
-    else{document.getElementById('p-fb').style.color="#dc2626";document.getElementById('p-fb').textContent="❌ Chưa đúng, bấm 'Xóa ghép lại' thử lại nhé!";drawPuz(false);}
-  }else drawPuz(false);
+    if(f===w){
+      pScore+=10;
+      document.getElementById('p-sc').textContent=pScore;
+      document.getElementById('p-fb').style.color="#16a34a";
+      document.getElementById('p-fb').textContent=`🎉 Tuyệt vời! "${w.toUpperCase()}" (${curPuz.sen})`;
+      drawPuz(true);
+      playFx(true);
+      spk("Awesome! "+w,0.95);
+    }else{
+      document.getElementById('p-fb').style.color="#dc2626";
+      document.getElementById('p-fb').textContent="❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!";
+      drawPuz(false);
+      playFx(false);
+      spk("Try again!",0.95);
+    }
+  }else{
+    drawPuz(false);
+  }
 }
 function rstPuz(){pPick=[];document.getElementById('p-fb').textContent="";drawPuz(false);}
 function hintPuz(){
@@ -268,5 +330,5 @@ function spkPuz(r){if(curPuz)spk(curPuz.word,r);}
 
 loadPreset(0,document.getElementById('m-p0'));
     </script>
-    <div id="info-box" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:999;align-items:center;justify-content:center;padding:16px;"><div style="background:#fff;max-width:650px;width:100%;max-height:85vh;overflow-y:auto;border-radius:16px;padding:24px;line-height:1.6;"><div id="info-body"></div><div style="text-align:center;margin-top:16px;"><button onclick="document.getElementById('info-box').style.display='none'" style="background:#1d4ed8;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:bold;cursor:pointer;">Đóng cửa sổ</button></div></div></div><script>function openInfo(t){const d={about:'<h2>Giới thiệu (About Us)</h2><p>Chào mừng phụ huynh và các em học sinh đến với <strong>Kho Luyện Nghe &amp; Trò Chơi Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</strong>. Website cung cấp hệ thống bài luyện nghe chuẩn giọng bản xứ và trò chơi ghép chữ tương tác hoàn toàn miễn phí, bám sát chương trình giáo dục phổ thông (Global Success, Family &amp; Friends, i-Learn Smart Start).</p>',privacy:'<h2>Chính sách bảo mật (Privacy Policy)</h2><p>Chúng tôi tôn trọng quyền riêng tư của học sinh và phụ huynh. Website không yêu cầu đăng ký tài khoản hay thu thập thông tin cá nhân nhạy cảm.</p><p><strong>Quảng cáo Google AdSense &amp; Cookie:</strong> Trang web có thể sử dụng dịch vụ quảng cáo của bên thứ ba (Google AdSense). Google sử dụng cookie để hiển thị quảng cáo phù hợp dựa trên lượt truy cập của người dùng. Người dùng có thể tắt quảng cáo cá nhân hóa tại Cài đặt quảng cáo của Google.</p>',contact:'<h2>Liên hệ (Contact Us)</h2><p>Mọi ý kiến đóng góp nội dung bài học, báo lỗi phát âm hoặc hợp tác giáo dục, xin vui lòng liên hệ:</p><ul><li><strong>Đơn vị vận hành:</strong> Mind and Life Hacks HQ</li><li><strong>Kênh hỗ trợ:</strong> beacons.ai/mindlifehackshq</li></ul>'};document.getElementById('info-body').innerHTML=d[t];document.getElementById('info-box').style.display='flex';}</script><div class="side-ad side-left" id="adsense-left"></div><div class="side-ad side-right" id="adsense-right"></div><script>function playFx(ok){try{const c=new(window.AudioContext||window.webkitAudioContext)();(ok?[523,659,784,1046]:[330,261]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.1);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.1+0.3);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.1);o.stop(c.currentTime+i*0.1+0.32);});}catch(e){}if(ok){const cols=["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7"];for(let i=0;i<36;i++){const d=document.createElement("div");d.style.cssText="position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:9999;left:50%;top:45%;background:"+cols[i%5];document.body.appendChild(d);const a=Math.random()*6.28,r=90+Math.random()*220;d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(a)*r+"px,"+(Math.sin(a)*r-40)+"px) scale(0.2)",opacity:0}],{duration:850,easing:"ease-out"}).onfinish=()=>d.remove();}}}pickPuz=function(i){const w=curPuz.word.toLowerCase();if(pPick.includes(i)||pPick.length>=w.length)return;pPick.push(i);const f=pPick.map(x=>pScram[x]).join("");if(f.length===w.length){if(f===w){pScore+=10;if(document.getElementById("p-prog"))document.getElementById("p-prog").textContent=pScore;document.getElementById("p-fb").style.color="#16a34a";document.getElementById("p-fb").textContent="Tuyet voi! "+w.toUpperCase()+" ("+curPuz.sen+")";drawPuz(true);playFx(true);spk("Awesome! "+w,0.95);}else{document.getElementById("p-fb").style.color="#dc2626";document.getElementById("p-fb").textContent="Chua dung, be bam Xoa ghep lai thu lai nhe!";drawPuz(false);playFx(false);spk("Try again!",0.95);}}else drawPuz(false);};</script></body>
+    </body>
     </html>
