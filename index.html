@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luyện Nghe, Flashcards &amp; Trò Chơi Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
-<meta name="description" content="Hệ thống luyện nghe, thẻ học từ vựng Flashcards, trò chơi nghe bắt hình Speed Quiz và ghép chữ Word Puzzle Tiếng Anh Lớp 1 - Lớp 5 bám sát Global Success, Family and Friends, i-Learn Smart Start.">
+<meta name="description" content="Luyện nghe, thẻ từ vựng Flashcards, Speed Quiz, Memory Match và Word Puzzle Tiếng Anh Lớp 1-5 bám sát Global Success, Family and Friends, i-Learn Smart Start.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYLDYDBFS0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYLDYDBFS0');</script>
     <style>
@@ -13,67 +13,68 @@
   .top-nav { background: #0f172a; padding: 10px; text-align: center; font-size: 14px; }
   .top-nav a { color: #93c5fd; margin: 0 10px; text-decoration: none; font-weight: 600; }
   .top-nav a.hl { color: #facc15; }
-  header { background: linear-gradient(135deg, #0284c7, #1e40af); color: #fff; padding: 18px 14px; text-align: center; }
-  header h1 { margin: 0 0 4px 0; font-size: 22px; }
-  header p { margin: 0; font-size: 14px; opacity: 0.95; }
-  .wrap { max-width: 880px; margin: 14px auto; padding: 0 12px; }
-  .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid #bae6fd; }
-  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.15s; }
+  header { background: linear-gradient(135deg, #0284c7, #1e40af); color: #fff; padding: 16px 14px; text-align: center; }
+  header h1 { margin: 0 0 4px; font-size: 21px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.95; }
+  .wrap { max-width: 900px; margin: 12px auto; padding: 0 12px; }
+  .bar { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; background: #fff; padding: 9px; border-radius: 14px; border: 1px solid #bae6fd; }
+  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 7px 13px; border-radius: 10px; font-weight: bold; font-size: 13.5px; cursor: pointer; }
   .btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   .btn.green { background: #16a34a; border-color: #15803d; color: #fff; }
-  .btn.gold { background: #f59e0b; border-color: #d97706; color: #0f172a; }
-  .btn.gold.active { background: #d97706; color: #fff; }
   .btn.purple { background: #8b5cf6; border-color: #7c3aed; color: #fff; }
-  .btn.purple.active { background: #6d28d9; border-color: #5b21b6; }
+  .btn.purple.active { background: #5b21b6; }
   .btn.pink { background: #ec4899; border-color: #db2777; color: #fff; }
-  .btn.pink.active { background: #be185d; border-color: #9d174d; }
-
-  .ad { background: transparent; min-height: 0; margin: 6px 0; text-align: center; }
+  .btn.pink.active { background: #9d174d; }
+  .btn.gold { background: #f59e0b; border-color: #d97706; color: #0f172a; }
+  .btn.gold.active { background: #b45309; color: #fff; }
+  .btn.teal { background: #0d9488; border-color: #0f766e; color: #fff; }
+  .btn.teal.active { background: #115e59; }
+  .btn.trophy { background: #eab308; border-color: #ca8a04; color: #0f172a; }
+  .btn.trophy.active { background: #a16207; color: #fff; }
+  .ad { background: transparent; min-height: 0; margin: 4px 0; }
   .side-ad { display: none; }
-  @media(min-width:1240px){
-    .side-ad { display: block; position: fixed; top: 130px; width: 160px; height: 600px; background: transparent; z-index: 40; pointer-events: none; }
-    .side-left { left: max(12px, calc(50% - 620px)); }
-    .side-right { right: max(12px, calc(50% - 620px)); }
-  }
-
-  .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #e0f2fe; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
-  .card h2 { margin-top: 0; font-size: 18px; color: #0369a1; border-bottom: 2px solid #e0f2fe; padding-bottom: 6px; }
+  @media(min-width:1240px){ .side-ad { display: block; position: fixed; top: 130px; width: 160px; height: 600px; pointer-events: none; } .side-left { left: max(12px, calc(50% - 620px)); } .side-right { right: max(12px, calc(50% - 620px)); } }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid #e0f2fe; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  .card h2 { margin-top: 0; font-size: 17px; color: #0369a1; border-bottom: 2px solid #e0f2fe; padding-bottom: 6px; }
   .tag { font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
   .spk { background: #16a34a; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
   .spk.slow { background: #d97706; }
   .q { padding: 10px; border-radius: 10px; background: #f8fafc; margin-bottom: 10px; border: 1px solid #e2e8f0; }
   .qt { font-weight: bold; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .opts { display: flex; gap: 8px; flex-wrap: wrap; }
-  .opt { background: #fff; border: 2px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .opt { background: #fff; border: 2px solid #cbd5e1; padding: 6px 13px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .opt.sel { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
   .opt.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
   .opt.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
-  .inp { padding: 7px 10px; font-size: 16px; border: 2px solid #94a3b8; border-radius: 8px; width: 150px; text-transform: lowercase; font-weight: bold; }
+  .inp { padding: 6px 10px; font-size: 15px; border: 2px solid #94a3b8; border-radius: 8px; width: 145px; text-transform: lowercase; font-weight: bold; }
   .exp { display: none; margin-top: 6px; font-size: 13px; color: #15803d; background: #f0fdf4; padding: 6px 10px; border-radius: 6px; border-left: 4px solid #16a34a; }
-  .sub { background: #2563eb; color: #fff; border: none; padding: 12px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; cursor: pointer; }
-  .sbox { display: none; background: #fff; border: 3px solid #16a34a; border-radius: 14px; padding: 16px; text-align: center; margin-top: 14px; }
-
-  .slots, .tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
-  .slot { width: 46px; height: 50px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+  .sub { background: #2563eb; color: #fff; border: none; padding: 11px 30px; font-size: 16px; font-weight: bold; border-radius: 12px; cursor: pointer; }
+  .sbox { display: none; background: #fff; border: 3px solid #16a34a; border-radius: 14px; padding: 14px; text-align: center; margin-top: 12px; }
+  .stat { display: flex; justify-content: space-between; padding: 8px 14px; border-radius: 10px; font-weight: bold; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+  .slots, .tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .slot { width: 44px; height: 48px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 25px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
   .slot.fill { background: #dbeafe; border-color: #2563eb; }
   .slot.win { background: #dcfce7; border-color: #16a34a; color: #15803d; }
-  .tile { width: 50px; height: 54px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: bold; text-transform: uppercase; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; }
+  .tile { width: 48px; height: 52px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 23px; font-weight: bold; text-transform: uppercase; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; }
   .tile.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
-
-  .fc-box { max-width: 420px; margin: 16px auto; perspective: 1000px; cursor: pointer; }
-  .fc-inner { position: relative; width: 100%; min-height: 270px; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+  .fc-box { max-width: 400px; margin: 14px auto; perspective: 1000px; cursor: pointer; }
+  .fc-inner { position: relative; width: 100%; min-height: 250px; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
   .fc-box.flipped .fc-inner { transform: rotateY(180deg); }
-  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-  .fc-front { background: linear-gradient(145deg, #ffffff, #e0f2fe); border: 3px solid #0284c7; }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+  .fc-front { background: linear-gradient(145deg, #fff, #e0f2fe); border: 3px solid #0284c7; }
   .fc-back { background: linear-gradient(145deg, #fefce8, #dcfce7); border: 3px solid #16a34a; transform: rotateY(180deg); }
-
-  .sq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 520px; margin: 16px auto; }
-  .sq-card { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 16px; padding: 18px 10px; cursor: pointer; transition: 0.15s; text-align: center; }
-  .sq-card:hover { border-color: #2563eb; transform: translateY(-2px); }
+  .sq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 500px; margin: 14px auto; }
+  .sq-card { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 14px; padding: 14px 8px; cursor: pointer; text-align: center; }
   .sq-card.ok { background: #dcfce7 !important; border-color: #16a34a !important; }
   .sq-card.bad { background: #fee2e2 !important; border-color: #dc2626 !important; }
-
-  footer { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 24px; background: #fff; }
+  .mm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 14px auto; }
+  .mm-card { height: 86px; border-radius: 12px; border: 3px solid #0d9488; background: #0f766e; color: #fff; font-weight: bold; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 4px; font-size: 14px; }
+  .mm-card.open { background: #fff; color: #0f172a; border-color: #0284c7; }
+  .mm-card.matched { background: #dcfce7; color: #15803d; border-color: #16a34a; cursor: default; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+  .badge { padding: 14px; border-radius: 14px; border: 2px solid #cbd5e1; background: #f8fafc; opacity: 0.5; }
+  .badge.unlocked { opacity: 1; background: #fefce8; border-color: #eab308; box-shadow: 0 4px 12px rgba(234,179,8,0.2); }
+  footer { text-align: center; padding: 16px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 20px; background: #fff; }
     </style>
     </head>
     <body>
@@ -102,101 +103,100 @@
     <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
       </div>
   <div class="bar" id="mode-bar">
-    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
-    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
+    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề 1</button>
+    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-    <button class="btn purple" id="m-fc" onclick="openFlashcards(this)">🃏 Thẻ Học Từ Vựng (Flashcards)</button>
-    <button class="btn pink" id="m-sq" onclick="openSpeedQuiz(this)">🎯 Nghe &amp; Bắt Hình (Speed Quiz)</button>
-    <button class="btn gold" id="m-puz" onclick="openPuzzle(this)">🎮 Trò Chơi Ghép Chữ (Word Puzzle)</button>
+    <button class="btn purple" id="m-fc" onclick="openTab('fc',this)">🃏 Flashcards</button>
+    <button class="btn pink" id="m-sq" onclick="openTab('sq',this)">🎯 Nghe &amp; Bắt Hình</button>
+    <button class="btn teal" id="m-mm" onclick="openTab('mm',this)">🧩 Nối Hình &amp; Từ</button>
+    <button class="btn gold" id="m-puz" onclick="openTab('puz',this)">🎮 Ghép Chữ</button>
+    <button class="btn trophy" id="m-bdg" onclick="openTab('bdg',this)">🏆 Bảng Vàng &amp; Bằng Khen</button>
       </div>
 
   <div class="ad" id="adsense-top"></div>
 
-  <div id="exam-sec">
+  <div id="sec-exam" class="sec">
     <div id="quiz-box"></div>
-    <div style="text-align:center;margin:20px 0;">
+    <div style="text-align:center;margin:16px 0;">
       <button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button>
       <div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div>
         </div>
       </div>
 
-  <div id="fc-sec" style="display:none;">
+  <div id="sec-fc" class="sec" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div style="display:flex;justify-content:space-between;background:#f3e8ff;padding:8px 14px;border-radius:10px;font-weight:bold;color:#6b21a8;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-        <span id="fc-info">📘 Global Success • Lớp 1</span>
-        <span id="fc-prog">Thẻ: 1 / 20</span>
-        <span>💡 Bấm vào thẻ để lật mặt sau</span>
-      </div>
-      <div class="fc-box" id="fc-card" onclick="flipCard()">
+      <div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div>
+      <div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')">
         <div class="fc-inner">
-          <div class="fc-face fc-front">
-            <span class="tag" id="fc-unit" style="margin-bottom:8px;">Unit 1</span>
-            <div id="fc-emo" style="font-size:74px;margin:4px 0;">⚽</div>
-            <div id="fc-word" style="font-size:32px;font-weight:bold;color:#1d4ed8;text-transform:uppercase;">BALL</div>
-            <div style="font-size:13px;color:#64748b;margin-top:8px;">(Chạm vào thẻ để xem nghĩa tiếng Việt)</div>
-          </div>
-          <div class="fc-face fc-back">
-            <div id="fc-vi" style="font-size:28px;font-weight:bold;color:#15803d;margin-bottom:10px;">quả bóng</div>
-            <div id="fc-sen" style="font-size:18px;font-weight:600;color:#0f172a;background:#fff;padding:10px 16px;border-radius:12px;border:1px solid #bbf7d0;">"I have a ball."</div>
-          </div>
+          <div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div>
+          <div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
-        <button class="spk" style="background:#64748b;" onclick="prevCard()">⬅️ Thẻ trước</button>
-        <button class="spk" onclick="spkCardWord()">🔊 Đọc từ</button>
-        <button class="spk slow" onclick="spkCardSen()">🗣️ Đọc cả câu</button>
-        <button class="spk" style="background:#2563eb;" onclick="nextCard()">Thẻ tiếp ➡️</button>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button>
+        <button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button>
+        <button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button>
       </div>
         </div>
       </div>
 
-  <div id="sq-sec" style="display:none;">
+  <div id="sec-sq" class="sec" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div style="display:flex;justify-content:space-between;background:#fce7f3;padding:8px 14px;border-radius:10px;font-weight:bold;color:#9d174d;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
-        <span id="sq-info">📘 Global Success • Lớp 1</span>
-        <span>🔥 Chuỗi đúng: <strong id="sq-streak">0</strong></span>
-        <span>⭐ Điểm: <strong id="sq-sc">0</strong></span>
-      </div>
-      <div id="sq-unit"><span class="tag">Unit 1</span></div>
-      <h3 style="margin:10px 0 6px;color:#0f172a;">Bé hãy nghe và chọn đúng hình nhé!</h3>
-      <div style="margin:8px 0;">
-        <button class="spk" style="font-size:16px;padding:10px 20px;" onclick="spkSq(0.95)">🔊 Nghe lại từ</button>
-        <button class="spk slow" style="font-size:16px;padding:10px 18px;" onclick="spkSq(0.65)">🐢 Nghe chậm</button>
-      </div>
-      <div id="sq-fb" style="font-weight:bold;min-height:26px;font-size:17px;margin-top:6px;"></div>
+      <div class="stat" style="background:#fce7f3;color:#9d174d;"><span id="sq-info"></span><span id="sq-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div>
+      <div id="sq-unit"></div>
+      <h3 style="margin:8px 0;">Bé hãy nghe và chọn đúng hình nhé!</h3>
+      <button class="spk" onclick="spk(sqTarget.word,0.95)">🔊 Nghe lại</button>
+      <button class="spk slow" onclick="spk(sqTarget.word,0.65)">🐢 Nghe chậm</button>
+      <div id="sq-fb" style="font-weight:bold;min-height:24px;margin-top:6px;"></div>
       <div class="sq-grid" id="sq-grid"></div>
-      <button class="spk" style="background:#2563eb;margin-top:6px;" onclick="nextSq()">➡️ Câu tiếp theo</button>
+      <button class="spk" style="background:#2563eb;" onclick="nextSq()">➡️ Câu mới tiếp theo</button>
         </div>
       </div>
 
-  <div id="puz-sec" style="display:none;">
+  <div id="sec-mm" class="sec" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div style="display:flex;justify-content:space-between;background:#fef3c7;padding:8px 14px;border-radius:10px;font-weight:bold;color:#92400e;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
-        <span id="p-info">📘 Global Success • Lớp 1</span>
-        <span id="p-prog">Từ mới: 1 / 20 (Không lặp)</span>
-        <span>⭐ Điểm: <strong id="p-sc">0</strong></span>
+      <div class="stat" style="background:#ccfbf1;color:#115e59;"><span id="mm-info"></span><span id="mm-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div>
+      <p style="margin:4px 0;font-weight:bold;color:#0f766e;">Lật 2 thẻ bất kỳ để ghép đúng cặp Hình + Từ tiếng Anh (Không trùng từ)!</p>
+      <div id="mm-fb" style="font-weight:bold;min-height:24px;color:#16a34a;"></div>
+      <div class="mm-grid" id="mm-grid"></div>
+      <button class="spk" style="background:#0d9488;margin-top:8px;" onclick="nextMm()">🔄 Ván mới (Bộ từ mới)</button>
+        </div>
       </div>
-      <div id="p-unit"><span class="tag">Unit 1</span></div>
-      <div id="p-emo" style="font-size:64px;margin:8px 0;">⚽</div>
-      <div id="p-vi" style="font-size:20px;font-weight:bold;color:#1e3a8a;">quả bóng</div>
-      <div style="margin:8px 0;">
-        <button class="spk" onclick="spkPuz(0.95)">🔊 Nghe từ</button>
-        <button class="spk slow" onclick="spkPuz(0.65)">🐢 Nghe chậm</button>
-      </div>
+
+  <div id="sec-puz" class="sec" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div class="stat" style="background:#fef3c7;color:#92400e;"><span id="p-info"></span><span id="p-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div>
+      <div id="p-unit"></div>
+      <div id="p-emo" style="font-size:60px;margin:6px 0;"></div>
+      <div id="p-vi" style="font-size:20px;font-weight:bold;color:#1e3a8a;"></div>
+      <div style="margin:6px 0;"><button class="spk" onclick="spk(curPuz.word,0.95)">🔊 Nghe từ</button> <button class="spk slow" onclick="spk(curPuz.word,0.65)">🐢 Nghe chậm</button></div>
       <div class="slots" id="p-slots"></div>
-      <div id="p-fb" style="font-weight:bold;min-height:26px;font-size:17px;"></div>
+      <div id="p-fb" style="font-weight:bold;min-height:24px;"></div>
       <div class="tiles" id="p-tiles"></div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
         <button class="spk" style="background:#dc2626;" onclick="rstPuz()">↺ Xóa ghép lại</button>
         <button class="spk" style="background:#d97706;" onclick="hintPuz()">💡 Gợi ý 1 chữ</button>
-        <button class="spk" style="background:#16a34a;" onclick="nxtPuz()">➡️ Từ tiếp theo</button>
+        <button class="spk" style="background:#16a34a;" onclick="nxtPuz()">➡️ Từ mới tiếp theo</button>
+      </div>
+        </div>
+      </div>
+
+  <div id="sec-bdg" class="sec" style="display:none;">
+    <div class="card" style="text-align:center;">
+          <h2>🏆 Bảng Vàng Thành Tích &amp; Bằng Khen Của Bé</h2>
+      <p style="font-size:16px;">Tổng điểm tích lũy của bé: <strong class="tot-sc" style="font-size:24px;color:#d97706;">0</strong> điểm</p>
+      <div class="badge-grid" id="badge-list"></div>
+      <div style="background:#f0fdf4;border:2px dashed #16a34a;padding:16px;border-radius:14px;margin-top:14px;">
+        <h3 style="margin-top:0;color:#15803d;">🎓 In / Tải Bằng Khen Điện Tử Cho Bé</h3>
+        <input id="kid-name" class="inp" style="width:240px;text-transform:none;" placeholder="Nhập họ tên của bé...">
+        <button class="spk" style="margin-left:8px;padding:9px 18px;" onclick="makeCert()">🖼️ Xuất &amp; Tải Bằng Khen</button>
+        <div id="cert-preview" style="margin-top:14px;"></div>
       </div>
         </div>
       </div>
 
   <div class="ad" id="adsense-bottom"></div>
     </div>
-
 <div class="side-ad side-left" id="adsense-left"></div>
 <div class="side-ad side-right" id="adsense-right"></div>
     <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (tienganhtieuhoc365.com)</strong></footer>
@@ -205,43 +205,43 @@
 const DB = {
   "Global Success": {
     1: [
-      ["Unit 1: School playground","ball","quả bóng","⚽","I have a ball."],["Unit 1: School playground","bike","xe đạp","🚲","This is my bike."],["Unit 1: School playground","book","quyển sách","📖","I have a book."],
+      ["Unit 1: Playground","ball","quả bóng","⚽","I have a ball."],["Unit 1: Playground","bike","xe đạp","🚲","This is my bike."],["Unit 1: Playground","book","quyển sách","📖","I have a book."],
       ["Unit 2: Dining room","cake","bánh kem","🎂","I have a cake."],["Unit 2: Dining room","car","xe ô tô","🚗","This is a car."],["Unit 2: Dining room","cat","con mèo","🐱","I have a cat."],["Unit 2: Dining room","cup","cái tách","☕","This is a cup."],
       ["Unit 3: Street market","apple","quả táo","🍎","There is an apple."],["Unit 3: Street market","bag","cặp sách","🎒","That is my bag."],["Unit 3: Street market","hat","cái mũ","🎩","That is a hat."],
       ["Unit 4: Bedroom","dog","con chó","🐶","This is my dog."],["Unit 4: Bedroom","door","cái cửa","🚪","This is a door."],["Unit 4: Bedroom","duck","con vịt","🦆","This is a duck."],
-      ["Unit 5: Fish & chip shop","chicken","thịt gà","🍗","I like chicken."],["Unit 5: Fish & chip shop","chips","khoai tây chiên","🍟","I like chips."],["Unit 5: Fish & chip shop","fish","con cá","🐟","I like fish."],["Unit 5: Fish & chip shop","milk","sữa tươi","🥛","I like milk."],
+      ["Unit 5: Fish & chips","chicken","thịt gà","🍗","I like chicken."],["Unit 5: Fish & chips","chips","khoai tây chiên","🍟","I like chips."],["Unit 5: Fish & chips","fish","con cá","🐟","I like fish."],["Unit 5: Fish & chips","milk","sữa tươi","🥛","I like milk."],
       ["Unit 6: Classroom","pen","bút mực","🖊️","It is a red pen."],["Unit 6: Classroom","pencil","bút chì","✏️","It is a pencil."],["Unit 7: Garden","goat","con dê","🐐","There is a goat."]
     ],
     2: [
-      ["Unit 1: Birthday party","pasta","mì Ý","🍝","The pasta is yummy."],["Unit 1: Birthday party","pizza","bánh pizza","🍕","The pizza is yummy."],["Unit 1: Birthday party","popcorn","bỏng ngô","🍿","The popcorn is yummy."],
+      ["Unit 1: Birthday","pasta","mì Ý","🍝","The pasta is yummy."],["Unit 1: Birthday","pizza","bánh pizza","🍕","The pizza is yummy."],["Unit 1: Birthday","popcorn","bỏng ngô","🍿","The popcorn is yummy."],
       ["Unit 2: Backyard","kite","con diều","🪁","He is flying a kite."],["Unit 3: Seaside","sail","cánh buồm","⛵","Look at the sail."],
       ["Unit 4: Countryside","rainbow","cầu vồng","🌈","I can see a rainbow."],["Unit 4: Countryside","river","dòng sông","🏞️","I can see a river."],["Unit 4: Countryside","road","con đường","🛣️","I can see a road."],
       ["Unit 6: On the farm","box","cái hộp","📦","Is there a box?"],["Unit 6: On the farm","fox","con cáo","🦊","Is there a fox?"],
       ["Unit 7: Kitchen","jelly","thạch rau câu","🍮","Pass me the jelly."],["Unit 8: Village","village","ngôi làng","🏡","Can you draw a village?"],
-      ["Unit 9: Grocery store","yogurt","sữa chua","🍨","I want some yogurt."],["Unit 10: At the zoo","zebra","ngựa vằn","🦓","Do you like the zebra?"],["Unit 10: At the zoo","zoo","sở thú","🦁","We are at the zoo."]
+      ["Unit 9: Grocery","yogurt","sữa chua","🍨","I want some yogurt."],["Unit 10: At the zoo","zebra","ngựa vằn","🦓","Do you like the zebra?"],["Unit 10: At the zoo","zoo","sở thú","🦁","We are at the zoo."]
     ],
     3: [
-      ["Unit 3: Our friends","teacher","giáo viên","👩‍🏫","That is my teacher."],["Unit 5: My hobbies","swimming","bơi lội","🏊","My hobby is swimming."],["Unit 5: My hobbies","dancing","nhảy múa","💃","I like dancing."],["Unit 5: My hobbies","painting","vẽ tranh","🎨","My hobby is painting."],
+      ["Unit 3: Our friends","teacher","giáo viên","👩‍🏫","That is my teacher."],["Unit 5: Hobbies","swimming","bơi lội","🏊","My hobby is swimming."],["Unit 5: Hobbies","dancing","nhảy múa","💃","I like dancing."],["Unit 5: Hobbies","painting","vẽ tranh","🎨","My hobby is painting."],
       ["Unit 6: Our school","library","thư viện","🏛️","Let us go to the library."],["Unit 6: Our school","playground","sân chơi","🛝","Is that our playground?"],["Unit 6: Our school","classroom","phòng học","🏫","This is my classroom."],
       ["Unit 8: School things","ruler","thước kẻ","📏","I have a ruler."],["Unit 8: School things","eraser","cục tẩy","🧼","Do you have an eraser?"],["Unit 8: School things","notebook","quyển vở","📓","I have two notebooks."],
       ["Unit 11: My family","mother","người mẹ","👩","It is my mother."],["Unit 11: My family","brother","anh/em trai","👦","My brother is eight."],
       ["Unit 13: My house","bedroom","phòng ngủ","🛏️","It is in the bedroom."],["Unit 13: My house","kitchen","nhà bếp","🍳","She is in the kitchen."],["Unit 16: My pets","parrot","con vẹt","🦜","Do you have any parrots?"]
     ],
     4: [
-      ["Unit 4: Birthday party","lemonade","nước chanh","🍋","I want some lemonade."],["Unit 6: School facilities","mountain","ngọn núi","⛰️","It is in the mountains."],
-      ["Unit 8: Favourite subjects","science","môn Khoa học","🔬","My favourite subject is Science."],["Unit 8: Favourite subjects","vietnamese","môn Tiếng Việt","🇻🇳","I like Vietnamese."],["Unit 8: Favourite subjects","music","môn Âm nhạc","🎵","I have Music today."],
-      ["Unit 10: Summer holidays","beach","bãi biển","🏖️","We were at the beach."],["Unit 10: Summer holidays","campsite","khu cắm trại","🏕️","We were at the campsite."],
+      ["Unit 4: Party","lemonade","nước chanh","🍋","I want some lemonade."],["Unit 6: Facilities","mountain","ngọn núi","⛰️","It is in the mountains."],
+      ["Unit 8: Subjects","science","môn Khoa học","🔬","My favourite subject is Science."],["Unit 8: Subjects","vietnamese","môn Tiếng Việt","🇻🇳","I like Vietnamese."],["Unit 8: Subjects","music","môn Âm nhạc","🎵","I have Music today."],
+      ["Unit 10: Holidays","beach","bãi biển","🏖️","We were at the beach."],["Unit 10: Holidays","campsite","khu cắm trại","🏕️","We were at the campsite."],
       ["Unit 12: Jobs","doctor","bác sĩ","👨‍⚕️","He is a doctor."],["Unit 12: Jobs","farmer","nông dân","👨‍🌾","The farmer works on a farm."],["Unit 12: Jobs","driver","tài xế","🚌","My uncle is a bus driver."],
       ["Unit 16: Weather","sunny","trời nắng","☀️","It was sunny yesterday."],["Unit 16: Weather","rainy","trời mưa","🌧️","It is rainy today."],["Unit 16: Weather","windy","trời gió","💨","It is cool and windy."],
-      ["Unit 17: In the city","bakery","tiệm bánh","🥖","Let us go to the bakery."],["Unit 18: Shopping centre","supermarket","siêu thị","🛒","Where is the supermarket?"]
+      ["Unit 17: City","bakery","tiệm bánh","🥖","Let us go to the bakery."],["Unit 18: Shopping","supermarket","siêu thị","🛒","Where is the supermarket?"]
     ],
     5: [
-      ["Unit 2: Our homes","building","tòa nhà","🏢","Do you live in this building?"],["Unit 4: Free-time activities","violin","đàn vi-ô-lông","🎻","I like playing the violin."],
+      ["Unit 2: Homes","building","tòa nhà","🏢","Do you live in this building?"],["Unit 4: Free time","violin","đàn vi-ô-lông","🎻","I like playing the violin."],
       ["Unit 5: Future job","firefighter","lính cứu hỏa","🚒","I would like to be a firefighter."],["Unit 5: Future job","gardener","người làm vườn","🧑‍🌾","He would like to be a gardener."],["Unit 5: Future job","writer","nhà văn","✍️","She would like to be a writer."],
-      ["Unit 8: In our classroom","crayon","bút sáp màu","🖍️","Whose crayon is this?"],["Unit 10: School trip","aquarium","thủy cung","🐬","We went to the aquarium."],["Unit 10: School trip","pagoda","ngôi chùa","⛩️","We visited the old pagoda."],
-      ["Unit 12: Tet holiday","fireworks","pháo hoa","🎆","We will watch fireworks."],["Unit 14: Staying healthy","exercise","tập thể dục","🏃","He does morning exercise."],
-      ["Unit 15: Our health","headache","đau đầu","🤕","I have a headache."],["Unit 15: Our health","toothache","đau răng","🦷","She has a toothache."],
-      ["Unit 18: Transport","dragon","Cầu Rồng","🐉","Get to Dragon Bridge by bus."],["Unit 19: Places","museum","bảo tàng","🏛️","The museum is interesting."],["Unit 20: Summer holidays","island","hòn đảo","🏝️","We will visit Phu Quoc Island."]
+      ["Unit 8: Classroom","crayon","bút sáp màu","🖍️","Whose crayon is this?"],["Unit 10: School trip","aquarium","thủy cung","🐬","We went to the aquarium."],["Unit 10: School trip","pagoda","ngôi chùa","⛩️","We visited the old pagoda."],
+      ["Unit 12: Tet holiday","fireworks","pháo hoa","🎆","We will watch fireworks."],["Unit 14: Health","exercise","tập thể dục","🏃","He does morning exercise."],
+      ["Unit 15: Health","headache","đau đầu","🤕","I have a headache."],["Unit 15: Health","toothache","đau răng","🦷","She has a toothache."],
+      ["Unit 18: Transport","dragon","Cầu Rồng","🐉","Get to Dragon Bridge by bus."],["Unit 19: Places","museum","bảo tàng","🏛️","The museum is interesting."],["Unit 20: Holidays","island","hòn đảo","🏝️","We will visit Phu Quoc Island."]
     ]
   },
   "Family and Friends": {
@@ -268,67 +268,58 @@ const DB = {
 };
 ["Family and Friends","i-Learn Smart Start"].forEach(b=>{for(let g=2;g<=5;g++)if(!DB[b][g])DB[b][g]=DB["Global Success"][g].map(x=>[b+" - Lớp "+g,x[1],x[2],x[3],x[4]]);});
 
-let curBook="Global Success", curGrade=1, curMode="exam", curTest=null, uAns={}, rndCnt=0;
+let curBook="Global Success", curGrade=1, curTab="exam", curTest=null, uAns={}, rndCnt=0;
+let totalScore = parseInt(localStorage.getItem('tath365_score')||'0',10);
 const shuf=a=>[...a].sort(()=>Math.random()-0.5);
 const getPool=()=>DB[curBook][curGrade].map(x=>({unit:x[0],word:x[1],vi:x[2],emo:x[3],sen:x[4]}));
 
-function setBook(b,el){
-  curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');
-  if(curMode==='puz')initPuz();else if(curMode==='fc')initFc();else if(curMode==='sq')initSq();else loadPreset(0,document.getElementById('m-p0'));
+function addScore(pts){
+  totalScore+=pts; localStorage.setItem('tath365_score',totalScore);
+  document.querySelectorAll('.tot-sc').forEach(e=>e.textContent=totalScore);
 }
-function setGrade(g,el){
-  curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');
-  if(curMode==='puz')initPuz();else if(curMode==='fc')initFc();else if(curMode==='sq')initSq();else loadPreset(0,document.getElementById('m-p0'));
+addScore(0);
+
+// BO QUAN LY BO BAI KHONG TRUNG LAP CHUNG CHO CA 4 CHE DO
+const decks={}, lastUsed={};
+function drawUnique(mode){
+  const k=`${mode}_${curBook}_${curGrade}`, full=getPool();
+  if(!decks[k]||decks[k].length===0){
+    let f=shuf(full);
+    if(f.length>1 && f[0].word===lastUsed[k]) f.push(f.shift());
+    decks[k]=f;
+  }
+  const item=decks[k].shift();
+  lastUsed[k]=item.word;
+  return {item, done: full.length-decks[k].length, total: full.length};
 }
-function setView(m){
-  curMode=m;
-  document.getElementById('exam-sec').style.display=m==='exam'?'block':'none';
-  document.getElementById('fc-sec').style.display=m==='fc'?'block':'none';
-  document.getElementById('sq-sec').style.display=m==='sq'?'block':'none';
-  document.getElementById('puz-sec').style.display=m==='puz'?'block':'none';
+
+function setBook(b,el){curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');refreshTab();}
+function setGrade(g,el){curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');refreshTab();}
+function refreshTab(){if(curTab==='exam')loadPreset(0,document.getElementById('m-p0'));else if(curTab==='fc')nextFc();else if(curTab==='sq')nextSq();else if(curTab==='mm')nextMm();else if(curTab==='puz')nxtPuz();else if(curTab==='bdg')renderBadges();}
+
+function openTab(t,el){
+  curTab=t;document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
+  document.querySelectorAll('.sec').forEach(s=>s.style.display='none');
+  document.getElementById('sec-'+t).style.display='block';
+  refreshTab();
 }
 
 function spk(t,r=0.95){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;window.speechSynthesis.speak(u);}
-
 const clapAudio=new Audio("applause.mp3");
 function playFx(ok){
-  try{
-    if(ok){clapAudio.currentTime=0;clapAudio.play();}
-    else{
-      const c=new(window.AudioContext||window.webkitAudioContext)();
-      [330,261.6].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.3);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.32);});
-    }
-  }catch(e){}
-  if(ok){
-    const cols=["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];
-    [0,450,900].forEach((delay,bIdx)=>{
-      setTimeout(()=>{
-        const cx=25+bIdx*25,cy=35+(bIdx%2)*15;
-        for(let i=0;i<36;i++){
-          const d=document.createElement("div");
-          d.style.cssText=`position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9999;left:${cx}%;top:${cy}%;background:`+cols[i%cols.length];
-          document.body.appendChild(d);
-          const a=Math.random()*6.28,r=110+Math.random()*260;
-          d.animate([{transform:"translate(0,0) scale(1.1)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) scale(0.2)`,opacity:0}],{duration:1600,easing:"cubic-bezier(0.16,1,0.3,1)"}).onfinish=()=>d.remove();
-        }
-      },delay);
-    });
-  }
+  try{if(ok){clapAudio.currentTime=0;clapAudio.play();}else{const c=new(window.AudioContext||window.webkitAudioContext)();[330,261.6].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.3);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.32);});}}catch(e){}
+  if(ok){const cols=["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];[0,450,900].forEach((delay,bIdx)=>{setTimeout(()=>{const cx=25+bIdx*25,cy=35+(bIdx%2)*15;for(let i=0;i<36;i++){const d=document.createElement("div");d.style.cssText=`position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9999;left:${cx}%;top:${cy}%;background:`+cols[i%cols.length];document.body.appendChild(d);const a=Math.random()*6.28,r=110+Math.random()*260;d.animate([{transform:"translate(0,0) scale(1.1)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) scale(0.2)`,opacity:0}],{duration:1600,easing:"cubic-bezier(0.16,1,0.3,1)"}).onfinish=()=>d.remove();}},delay);});}
 }
 
+/* 1. DE THI */
 function buildTest(off,title){
-  setView('exam');const base=getPool();
-  const pool=off>=0?base.slice(off).concat(base.slice(0,off)):shuf(base);
-  const nums=["Number one.","Number two.","Number three.","Number four."];
-  const ex1=[],ex2=[],ex3=[],ex4=[];
-  for(let i=0;i<4;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===off%2):(Math.random()<0.5),ot=pool[(i+5)%pool.length];
-    ex1.push({u:it.unit,au:`${nums[i]} ${it.word}.`,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"✔":"✗",exp:`[${it.unit}] Đọc '${it.word}' (${it.vi}) -> ${ok?"Đúng ✔":"Sai ✗"}.`});}
-  for(let i=4;i<7;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===0):(Math.random()<0.5),ot=pool[(i+6)%pool.length];
-    ex2.push({u:it.unit,au:it.sen,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"True":"False",exp:`[${it.unit}] Đọc '${it.sen}' -> ${ok?"True":"False"}.`});}
-  for(let i=7;i<11;i++){const it=pool[i%pool.length];let sc=shuf(it.word.split(''));if(sc.join('')===it.word)sc.reverse();
-    ex3.push({u:it.unit,emo:it.emo,hint:sc.join(' / '),ans:it.word,exp:`[${it.unit}] ${it.word}: ${it.vi}`});}
-  for(let i=11;i<14;i++){const it=pool[i%pool.length],opts=shuf([it.word,pool[(i+2)%pool.length].word,pool[(i+4)%pool.length].word]);
-    ex4.push({u:it.unit,pr:`${it.emo} ${it.sen.replace(new RegExp(it.word,'i'),'______')}`,opts,ans:it.word,exp:`[${it.unit}] ${it.word} (${it.vi}) - ${it.sen}`});}
+  curTab='exam';document.querySelectorAll('.sec').forEach(s=>s.style.display='none');document.getElementById('sec-exam').style.display='block';
+  const base=getPool(), pool=off>=0?base.slice(off).concat(base.slice(0,off)):shuf(base);
+  const nums=["Number one.","Number two.","Number three.","Number four."], ex1=[],ex2=[],ex3=[],ex4=[];
+  for(let i=0;i<4;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===off%2):(Math.random()<0.5),ot=pool[(i+5)%pool.length];ex1.push({u:it.unit,au:`${nums[i]} ${it.word}.`,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"✔":"✗",exp:`[${it.unit}] Đọc '${it.word}' (${it.vi}) -> ${ok?"✔":"✗"}.`});}
+  for(let i=4;i<7;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===0):(Math.random()<0.5),ot=pool[(i+6)%pool.length];ex2.push({u:it.unit,au:it.sen,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"True":"False",exp:`[${it.unit}] Đọc '${it.sen}' -> ${ok?"True":"False"}.`});}
+  for(let i=7;i<11;i++){const it=pool[i%pool.length];let sc=shuf(it.word.split(''));if(sc.join('')===it.word)sc.reverse();ex3.push({u:it.unit,emo:it.emo,hint:sc.join(' / '),ans:it.word,exp:`[${it.unit}] ${it.word}: ${it.vi}`});}
+  for(let i=11;i<14;i++){const it=pool[i%pool.length],opts=shuf([it.word,pool[(i+2)%pool.length].word,pool[(i+4)%pool.length].word]);ex4.push({u:it.unit,pr:`${it.emo} ${it.sen.replace(new RegExp(it.word,'i'),'______')}`,opts,ans:it.word,exp:`[${it.unit}] ${it.word} (${it.vi}) - ${it.sen}`});}
   curTest={title,ex1,ex2,ex3,ex4};uAns={};document.getElementById('sbox').style.display='none';
   let h=`<h2 style="text-align:center;color:#1e3a8a;">${title}</h2>`;
   h+=`<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>`+ex1.map((q,i)=>`<div class="q" id="b_e1_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.vis}</span><button class="spk" onclick="spk('${q.au}',0.95)">🔊 Nghe</button><button class="spk slow" onclick="spk('${q.au}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e1_${i}','✔',this)">✔ Đúng</button><button class="opt" onclick="sel('e1_${i}','✗',this)">✗ Sai</button></div><div class="exp" id="x_e1_${i}">${q.exp}</div></div>`).join('')+`</div>`;
@@ -346,80 +337,101 @@ function grade(){
     document.querySelectorAll(`#b_${id} .opt`).forEach(b=>{if(b.textContent.includes(q.ans))b.classList.add('ok');else if(b.classList.contains('sel')&&!good)b.classList.add('bad');});
     const inp=document.getElementById(`i_${id}`);if(inp){inp.style.borderColor=good?'#16a34a':'#dc2626';inp.style.background=good?'#dcfce7':'#fee2e2';}
     document.getElementById(`x_${id}`).style.display='block';});});
+  addScore(ok*5);
   const sb=document.getElementById('sbox');sb.style.display='block';
-  document.getElementById('stxt').textContent=`🎉 Bé đạt ${((ok/tot)*10).toFixed(1)} / 10 điểm (Đúng ${ok}/${tot} câu)!`;
+  document.getElementById('stxt').textContent=`🎉 Bé đạt ${((ok/tot)*10).toFixed(1)} / 10 điểm (+${ok*5} điểm tích lũy)!`;
   document.getElementById('smsg').textContent=ok===tot?"Xuất sắc! Bé làm đúng hết rồi!":"Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior:'smooth'});
 }
 
-let fcList=[], fcIdx=0;
-function openFlashcards(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('fc');initFc();}
-function initFc(){fcList=getPool();fcIdx=0;drawFc();}
-function drawFc(){
-  const it=fcList[fcIdx];
+/* 2. FLASHCARDS KHONG TRUNG LAP */
+let curFc=null;
+function nextFc(){
+  const d=drawUnique('fc'); curFc=d.item;
   document.getElementById('fc-card').classList.remove('flipped');
   document.getElementById('fc-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
-  document.getElementById('fc-prog').textContent=`Thẻ: ${fcIdx+1} / ${fcList.length}`;
-  document.getElementById('fc-unit').textContent=it.unit;
-  document.getElementById('fc-emo').textContent=it.emo;
-  document.getElementById('fc-word').textContent=it.word.toUpperCase();
-  document.getElementById('fc-vi').textContent=it.vi;
-  document.getElementById('fc-sen').textContent=`"${it.sen}"`;
-  spk(it.word,0.95);
+  document.getElementById('fc-prog').textContent=`Thẻ mới: ${d.done} / ${d.total} (Không lặp)`;
+  document.getElementById('fc-unit').textContent=curFc.unit;
+  document.getElementById('fc-emo').textContent=curFc.emo;
+  document.getElementById('fc-word').textContent=curFc.word.toUpperCase();
+  document.getElementById('fc-vi').textContent=curFc.vi;
+  document.getElementById('fc-sen').textContent=`"${curFc.sen}"`;
+  spk(curFc.word,0.95);
 }
-function flipCard(){document.getElementById('fc-card').classList.toggle('flipped');}
-function nextCard(){fcIdx=(fcIdx+1)%fcList.length;drawFc();}
-function prevCard(){fcIdx=(fcIdx-1+fcList.length)%fcList.length;drawFc();}
-function spkCardWord(){spk(fcList[fcIdx].word,0.9);}
-function spkCardSen(){spk(fcList[fcIdx].sen,0.9);}
 
-let sqScore=0, sqStreak=0, sqTarget=null, sqDone=false;
-function openSpeedQuiz(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('sq');initSq();}
-function initSq(){document.getElementById('sq-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;nextSq();}
+/* 3. SPEED QUIZ KHONG TRUNG LAP */
+let sqTarget=null, sqDone=false;
 function nextSq(){
   sqDone=false;
-  const pool=shuf(getPool());
-  sqTarget=pool[0];
-  const choices=shuf(pool.slice(0,4));
+  const d=drawUnique('sq'); sqTarget=d.item;
+  document.getElementById('sq-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
+  document.getElementById('sq-prog').textContent=`Câu mới: ${d.done} / ${d.total} (Không lặp)`;
+  const others=shuf(getPool().filter(x=>x.word!==sqTarget.word)).slice(0,3);
+  const choices=shuf([sqTarget,...others]);
   document.getElementById('sq-unit').innerHTML=`<span class="tag">${sqTarget.unit}</span>`;
   document.getElementById('sq-fb').textContent="";
-  document.getElementById('sq-grid').innerHTML=choices.map(c=>`<div class="sq-card" onclick="pickSq('${c.word}',this)"><div style="font-size:56px;">${c.emo}</div><div style="font-size:16px;font-weight:bold;color:#334155;margin-top:6px;">${c.vi}</div></div>`).join('');
+  document.getElementById('sq-grid').innerHTML=choices.map(c=>`<div class="sq-card" onclick="pickSq('${c.word}',this)"><div style="font-size:52px;">${c.emo}</div><div style="font-size:15px;font-weight:bold;margin-top:4px;">${c.vi}</div></div>`).join('');
   spk(sqTarget.word,0.95);
 }
-function spkSq(r){if(sqTarget)spk(sqTarget.word,r);}
 function pickSq(w,el){
   if(sqDone)return;
   if(w===sqTarget.word){
-    sqDone=true;sqScore+=10;sqStreak++;
-    document.getElementById('sq-sc').textContent=sqScore;
-    document.getElementById('sq-streak').textContent=sqStreak;
-    el.classList.add('ok');
+    sqDone=true;addScore(10);el.classList.add('ok');
     document.getElementById('sq-fb').style.color="#16a34a";
     document.getElementById('sq-fb').textContent=`🎉 Chính xác! "${sqTarget.word.toUpperCase()}" (${sqTarget.vi})`;
     playFx(true);spk("Awesome! "+sqTarget.word,0.95);
   }else{
-    sqStreak=0;document.getElementById('sq-streak').textContent=0;
     el.classList.add('bad');
     document.getElementById('sq-fb').style.color="#dc2626";
-    document.getElementById('sq-fb').textContent="❌ Chưa đúng rồi, bé nghe lại và chọn hình khác nhé!";
+    document.getElementById('sq-fb').textContent="❌ Chưa đúng, bé nghe lại nhé!";
     playFx(false);spk("Try again!",0.95);
   }
 }
 
-let pScore=0, pDecks={}, lastW="", curPuz=null, pScram=[], pPick=[];
-function openPuzzle(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('puz');initPuz();}
-function initPuz(){
-  document.getElementById('p-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
-  const k=`${curBook}_${curGrade}`, full=getPool();
-  if(!pDecks[k]||pDecks[k].length===0){let f=shuf(full);if(f.length>1&&f[0].word===lastW)f.push(f.shift());pDecks[k]=f;}
-  nxtPuz();
+/* 4. MEMORY MATCH (NOI CAP HINH & TU KHONG TRUNG LAP) */
+let mmCards=[], mmOpen=[], mmMatched=0;
+function nextMm(){
+  mmOpen=[];mmMatched=0;
+  const picked=[];
+  for(let i=0;i<6;i++) picked.push(drawUnique('mm').item);
+  document.getElementById('mm-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
+  document.getElementById('mm-prog').textContent=`6 cặp từ mới (Không lặp)`;
+  document.getElementById('mm-fb').textContent="";
+  const raw=[];
+  picked.forEach(it=>{
+    raw.push({word:it.word,type:'pic',label:`<span style="font-size:32px;">${it.emo}</span><span>${it.vi}</span>`});
+    raw.push({word:it.word,type:'txt',label:`<span style="font-size:18px;text-transform:uppercase;">${it.word}</span>`});
+  });
+  mmCards=shuf(raw);
+  drawMm();
 }
+function drawMm(){
+  document.getElementById('mm-grid').innerHTML=mmCards.map((c,i)=>{
+    const isOpen=mmOpen.includes(i)||c.done;
+    return `<div class="mm-card ${c.done?'matched':(isOpen?'open':'')}" onclick="flipMm(${i})">${isOpen?c.label:'❓'}</div>`;
+  }).join('');
+}
+function flipMm(i){
+  if(mmCards[i].done||mmOpen.includes(i)||mmOpen.length>=2)return;
+  mmOpen.push(i);drawMm();
+  if(mmOpen.length===2){
+    const [a,b]=mmOpen;
+    if(mmCards[a].word===mmCards[b].word){
+      mmCards[a].done=mmCards[b].done=true;mmOpen=[];mmMatched++;addScore(10);
+      spk(mmCards[a].word,0.95);drawMm();
+      if(mmMatched===6){document.getElementById('mm-fb').textContent="🎉 Tuyệt vời! Bé đã nối đúng toàn bộ 6 cặp từ!";playFx(true);}
+    }else{
+      setTimeout(()=>{mmOpen=[];drawMm();},750);
+    }
+  }
+}
+
+/* 5. WORD PUZZLE KHONG TRUNG LAP */
+let curPuz=null, pScram=[], pPick=[];
 function nxtPuz(){
-  const k=`${curBook}_${curGrade}`, full=getPool();
-  if(!pDecks[k]||pDecks[k].length===0){let f=shuf(full);if(f.length>1&&f[0].word===lastW)f.push(f.shift());pDecks[k]=f;}
-  const done=full.length-pDecks[k].length+1;
-  document.getElementById('p-prog').textContent=`Từ mới: ${done} / ${full.length} (Không lặp)`;
-  curPuz=pDecks[k].shift();lastW=curPuz.word;
+  const d=drawUnique('puz'); curPuz=d.item;
+  document.getElementById('p-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
+  document.getElementById('p-prog').textContent=`Từ mới: ${d.done} / ${d.total} (Không lặp)`;
   const w=curPuz.word.toLowerCase();pScram=shuf(w.split(''));if(pScram.join('')===w&&w.length>1)pScram.reverse();pPick=[];
   document.getElementById('p-unit').innerHTML=`<span class="tag">${curPuz.unit}</span>`;
   document.getElementById('p-emo').textContent=curPuz.emo;
@@ -433,29 +445,12 @@ function drawPuz(win){
   document.getElementById('p-tiles').innerHTML=pScram.map((c,i)=>`<button class="tile ${pPick.includes(i)?'used':''}" onclick="pickPuz(${i})">${c}</button>`).join('');
 }
 function pickPuz(i){
-  const w=curPuz.word.toLowerCase();
-  if(pPick.includes(i)||pPick.length>=w.length)return;
-  pPick.push(i);
-  const f=pPick.map(x=>pScram[x]).join('');
+  const w=curPuz.word.toLowerCase();if(pPick.includes(i)||pPick.length>=w.length)return;
+  pPick.push(i);const f=pPick.map(x=>pScram[x]).join('');
   if(f.length===w.length){
-    if(f===w){
-      pScore+=10;
-      document.getElementById('p-sc').textContent=pScore;
-      document.getElementById('p-fb').style.color="#16a34a";
-      document.getElementById('p-fb').textContent=`🎉 Tuyệt vời! "${w.toUpperCase()}" (${curPuz.sen})`;
-      drawPuz(true);
-      playFx(true);
-      spk("Awesome! "+w,0.95);
-    }else{
-      document.getElementById('p-fb').style.color="#dc2626";
-      document.getElementById('p-fb').textContent="❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!";
-      drawPuz(false);
-      playFx(false);
-      spk("Try again!",0.95);
-    }
-  }else{
-    drawPuz(false);
-  }
+    if(f===w){addScore(10);document.getElementById('p-fb').style.color="#16a34a";document.getElementById('p-fb').textContent=`🎉 Tuyệt vời! "${w.toUpperCase()}" (${curPuz.sen})`;drawPuz(true);playFx(true);spk("Awesome! "+w,0.95);}
+    else{document.getElementById('p-fb').style.color="#dc2626";document.getElementById('p-fb').textContent="❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!";drawPuz(false);playFx(false);spk("Try again!",0.95);}
+  }else drawPuz(false);
 }
 function rstPuz(){pPick=[];document.getElementById('p-fb').textContent="";drawPuz(false);}
 function hintPuz(){
@@ -463,7 +458,32 @@ function hintPuz(){
   let ok=[];for(let i=0;i<pPick.length;i++){if(pScram[pPick[i]]===w[i])ok.push(pPick[i]);else break;}
   pPick=ok;const idx=pScram.findIndex((c,i)=>c===w[pPick.length]&&!pPick.includes(i));if(idx!==-1)pickPuz(idx);
 }
-function spkPuz(r){if(curPuz)spk(curPuz.word,r);}
+
+/* 6. BANG VANG & XUAT BANG KHEN */
+function renderBadges(){
+  const list=[
+    {min:10,emo:"🌱",name:"Mầm Non Tiếng Anh",desc:"Đạt 10 điểm đầu tiên"},
+    {min:50,emo:"🥉",name:"Ong Chăm Chỉ",desc:"Tích lũy từ 50 điểm"},
+    {min:150,emo:"🥈",name:"Hiệp Sĩ Từ Vựng",desc:"Tích lũy từ 150 điểm"},
+    {min:300,emo:"🥇",name:"Siêu Sao Tiểu Học",desc:"Tích lũy từ 300 điểm"}
+  ];
+  document.getElementById('badge-list').innerHTML=list.map(b=>`<div class="badge ${totalScore>=b.min?'unlocked':''}"><div style="font-size:40px;">${b.emo}</div><div style="font-weight:bold;margin:4px 0;">${b.name}</div><div style="font-size:12px;">${b.desc}</div></div>`).join('');
+}
+function makeCert(){
+  const name=(document.getElementById('kid-name').value||"Học Sinh Xuất Sắc").trim();
+  const c=document.createElement('canvas');c.width=800;c.height=520;const ctx=c.getContext('2d');
+  ctx.fillStyle="#fefce8";ctx.fillRect(0,0,800,520);
+  ctx.strokeStyle="#eab308";ctx.lineWidth=14;ctx.strokeRect(20,20,760,480);
+  ctx.fillStyle="#1e3a8a";ctx.font="bold 34px Segoe UI";ctx.textAlign="center";
+  ctx.fillText("GIẤY KHEN THÀNH TÍCH TIẾNG ANH",400,95);
+  ctx.fillStyle="#0f172a";ctx.font="22px Segoe UI";ctx.fillText("Chúc mừng em:",400,155);
+  ctx.fillStyle="#dc2626";ctx.font="bold 42px Segoe UI";ctx.fillText(name.toUpperCase(),400,215);
+  ctx.fillStyle="#15803d";ctx.font="bold 24px Segoe UI";ctx.fillText(`Đã đạt tổng thành tích: ${totalScore} ĐIỂM`,400,280);
+  ctx.fillStyle="#334155";ctx.font="19px Segoe UI";ctx.fillText(`Chương trình Tiếng Anh Tiểu Học (${curBook} - Lớp ${curGrade})`,400,330);
+  ctx.fillStyle="#0284c7";ctx.font="bold 18px Segoe UI";ctx.fillText("Học miễn phí mỗi ngày tại: tienganhtieuhoc365.com",400,435);
+  const url=c.toDataURL("image/png");
+  document.getElementById('cert-preview').innerHTML=`<img src="${url}" style="max-width:100%;border-radius:12px;border:2px solid #cbd5e1;"><br><a href="${url}" download="BangKhen_${name}.png" class="spk" style="display:inline-block;margin-top:10px;text-decoration:none;">⬇️ Tải Ảnh Bằng Khen Về Máy</a>`;
+}
 
 loadPreset(0,document.getElementById('m-p0'));
     </script>
