@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
+    <style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f9ff; color: #0f172a; line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0284c7, #1e40af); color: #fff; padding: 18px 14px; text-align: center; }
+  header h1 { margin: 0 0 4px 0; font-size: 22px; }
+  header p { margin: 0; font-size: 14px; opacity: 0.95; }
+  .wrap { max-width: 880px; margin: 14px auto; padding: 0 12px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid #bae6fd; }
+  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
+  .btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .btn.green { background: #16a34a; border-color: #15803d; color: #fff; }
+  .btn.gold { background: #f59e0b; border-color: #d97706; color: #0f172a; }
+  .btn.gold.active { background: #d97706; color: #fff; }
+  .ad { background: #e2e8f0; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; text-align: center; color: #64748b; font-size: 13px; margin: 14px 0; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #e0f2fe; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  .card h2 { margin-top: 0; font-size: 18px; color: #0369a1; border-bottom: 2px solid #e0f2fe; padding-bottom: 6px; }
+  .tag { font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .spk { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .spk.slow { background: #d97706; }
+  .q { padding: 10px; border-radius: 10px; background: #f8fafc; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+  .qt { font-weight: bold; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opt { background: #fff; border: 2px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .opt.sel { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+  .opt.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
+  .opt.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
+  .inp { padding: 7px 10px; font-size: 16px; border: 2px solid #94a3b8; border-radius: 8px; width: 150px; text-transform: lowercase; font-weight: bold; }
+  .exp { display: none; margin-top: 6px; font-size: 13px; color: #15803d; background: #f0fdf4; padding: 6px 10px; border-radius: 6px; border-left: 4px solid #16a34a; }
+  .sub { background: #2563eb; color: #fff; border: none; padding: 12px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; cursor: pointer; }
+  .sbox { display: none; background: #fff; border: 3px solid #16a34a; border-radius: 14px; padding: 16px; text-align: center; margin-top: 14px; }
+  .slots, .tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+  .slot { width: 44px; height: 48px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+  .slot.fill { background: #dbeafe; border-color: #2563eb; }
+  .slot.win { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+  .tile { width: 48px; height: 52px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+  .tile.used { background: #cbd5e1; color: #94a3b8; cursor: default; }
+  footer { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 24px; background: #fff; }
+    </style>
+    </head>
+    <body>
+<div style="background:#0f172a;padding:10px;text-align:center;font-size:14px;"><a href="index.html" style="color:#fff;margin:0 10px;text-decoration:none;font-weight:bold;">Trang chủ</a>|<a href="tu-vung-tieu-hoc.html" style="color:#facc15;margin:0 10px;text-decoration:none;font-weight:bold;">Kho Từ Vựng Lớp 1-5</a>|<a href="gioi-thieu.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Giới thiệu</a>|<a href="chinh-sach-bao-mat.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Chính sách bảo mật</a>|<a href="lien-he.html" style="color:#93c5fd;margin:0 10px;text-decoration:none;">Liên hệ</a></div><div style="background:#0f172a;padding:8px;text-align:center;font-size:13px;"><a href="#about" onclick="openInfo('about')" style="color:#facc15;margin:0 12px;text-decoration:none;font-weight:bold;">Giới thiệu</a>|<a href="#privacy" onclick="openInfo('privacy')" style="color:#facc15;margin:0 12px;text-decoration:none;font-weight:bold;">Chính sách bảo mật</a>|<a href="#contact" onclick="openInfo('contact')" style="color:#facc15;margin:0 12px;text-decoration:none;font-weight:bold;">Liên hệ</a></div>
+    <header>
+      <h1>🎧 Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 – Lớp 5)</h1>
+      <p>Bám sát Global Success • Family &amp; Friends • i-Learn Smart Start</p>
+    </header>
+<div class="wrap">
+  <div class="bar" id="book-bar">
+    <button class="btn active" onclick="setBook('Global Success',this)">📘 Global Success</button>
+    <button class="btn" onclick="setBook('Family and Friends',this)">📗 Family &amp; Friends</button>
+    <button class="btn" onclick="setBook('i-Learn Smart Start',this)">📙 i-Learn Smart Start</button>
+      </div>
+  <div class="bar" id="grade-bar">
+    <button class="btn active" onclick="setGrade(1,this)">🎒 Lớp 1</button>
+    <button class="btn" onclick="setGrade(2,this)">📚 Lớp 2</button>
+    <button class="btn" onclick="setGrade(3,this)">✏️ Lớp 3</button>
+    <button class="btn" onclick="setGrade(4,this)">🌍 Lớp 4</button>
+    <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
+      </div>
+  <div class="bar" id="mode-bar">
+    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
+    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
+    <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
+    <button class="btn gold" id="m-puz" onclick="openPuzzle(this)">🎮 Trò Chơi Ghép Chữ (Word Puzzle)</button>
+      </div>
+
+  <div class="ad" id="adsense-top"><span>Không gian quảng cáo (Google AdSense Top Banner)</span></div>
+
+  <div id="exam-sec">
+    <div id="quiz-box"></div>
+    <div style="text-align:center;margin:20px 0;">
+      <button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button>
+      <div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div>
+        </div>
+      </div>
+
+  <div id="puz-sec" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;background:#fef3c7;padding:8px 14px;border-radius:10px;font-weight:bold;color:#92400e;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+        <span id="p-info">📘 Global Success • Lớp 1</span>
+        <span id="p-prog">Từ mới: 1 / 15 (Không lặp)</span>
+        <span>⭐ Điểm: <strong id="p-sc">0</strong></span>
+      </div>
+      <div id="p-unit"><span class="tag">Unit 1</span></div>
+      <div id="p-emo" style="font-size:64px;margin:8px 0;">⚽</div>
+      <div id="p-vi" style="font-size:20px;font-weight:bold;color:#1e3a8a;">quả bóng</div>
+      <div style="margin:8px 0;">
+        <button class="spk" onclick="spkPuz(0.95)">🔊 Nghe từ</button>
+        <button class="spk slow" onclick="spkPuz(0.65)">🐢 Nghe chậm</button>
+      </div>
+      <div class="slots" id="p-slots"></div>
+      <div id="p-fb" style="font-weight:bold;min-height:24px;font-size:16px;"></div>
+      <div class="tiles" id="p-tiles"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <button class="spk" style="background:#dc2626;" onclick="rstPuz()">↺ Xóa ghép lại</button>
+        <button class="spk" style="background:#d97706;" onclick="hintPuz()">💡 Gợi ý 1 chữ</button>
+        <button class="spk" style="background:#16a34a;" onclick="nxtPuz()">➡️ Từ tiếp theo</button>
+      </div>
+        </div>
+      </div>
+
+  <div class="ad" id="adsense-bottom"><span>Không gian quảng cáo (Google AdSense Bottom Banner)</span></div>
+    </div>
+    <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (Lớp 1 – Lớp 5)</strong></footer>
+
+    <script>
+const DB = {
+  "Global Success": {
+    1: [
+      ["Unit 1: School playground","ball","quả bóng","⚽","I have a ball."],["Unit 1: School playground","bike","xe đạp","🚲","This is my bike."],["Unit 1: School playground","book","quyển sách","📖","I have a book."],
+      ["Unit 2: Dining room","cake","bánh kem","🎂","I have a cake."],["Unit 2: Dining room","car","xe ô tô","🚗","This is a car."],["Unit 2: Dining room","cat","con mèo","🐱","I have a cat."],["Unit 2: Dining room","cup","cái tách","☕","This is a cup."],
+      ["Unit 3: Street market","apple","quả táo","🍎","There is an apple."],["Unit 3: Street market","bag","cặp sách","🎒","That is my bag."],["Unit 3: Street market","hat","cái mũ","🎩","That is a hat."],
+      ["Unit 4: Bedroom","dog","con chó","🐶","This is my dog."],["Unit 4: Bedroom","door","cái cửa","🚪","This is a door."],["Unit 4: Bedroom","duck","con vịt","🦆","This is a duck."],
+      ["Unit 5: Fish & chip shop","chicken","thịt gà","🍗","I like chicken."],["Unit 5: Fish & chip shop","chips","khoai tây chiên","🍟","I like chips."],["Unit 5: Fish & chip shop","fish","con cá","🐟","I like fish."],["Unit 5: Fish & chip shop","milk","sữa tươi","🥛","I like milk."],
+      ["Unit 6: Classroom","pen","bút mực","🖊️","It is a red pen."],["Unit 6: Classroom","pencil","bút chì","✏️","It is a pencil."],["Unit 7: Garden","goat","con dê","🐐","There is a goat."]
+    ],
+    2: [
+      ["Unit 1: Birthday party","pasta","mì Ý","🍝","The pasta is yummy."],["Unit 1: Birthday party","pizza","bánh pizza","🍕","The pizza is yummy."],["Unit 1: Birthday party","popcorn","bỏng ngô","🍿","The popcorn is yummy."],
+      ["Unit 2: Backyard","kite","con diều","🪁","He is flying a kite."],["Unit 3: Seaside","sail","cánh buồm","⛵","Look at the sail."],
+      ["Unit 4: Countryside","rainbow","cầu vồng","🌈","I can see a rainbow."],["Unit 4: Countryside","river","dòng sông","🏞️","I can see a river."],["Unit 4: Countryside","road","con đường","🛣️","I can see a road."],
+      ["Unit 6: On the farm","box","cái hộp","📦","Is there a box?"],["Unit 6: On the farm","fox","con cáo","🦊","Is there a fox?"],
+      ["Unit 7: Kitchen","jelly","thạch rau câu","🍮","Pass me the jelly."],["Unit 8: Village","village","ngôi làng","🏡","Can you draw a village?"],
+      ["Unit 9: Grocery store","yogurt","sữa chua","🍨","I want some yogurt."],["Unit 10: At the zoo","zebra","ngựa vằn","🦓","Do you like the zebra?"],["Unit 10: At the zoo","zoo","sở thú","🦁","We are at the zoo."]
+    ],
+    3: [
+      ["Unit 3: Our friends","teacher","giáo viên","👩‍🏫","That is my teacher."],["Unit 5: My hobbies","swimming","bơi lội","🏊","My hobby is swimming."],["Unit 5: My hobbies","dancing","nhảy múa","💃","I like dancing."],["Unit 5: My hobbies","painting","vẽ tranh","🎨","My hobby is painting."],
+      ["Unit 6: Our school","library","thư viện","🏛️","Let us go to the library."],["Unit 6: Our school","playground","sân chơi","🛝","Is that our playground?"],["Unit 6: Our school","classroom","phòng học","🏫","This is my classroom."],
+      ["Unit 8: School things","ruler","thước kẻ","📏","I have a ruler."],["Unit 8: School things","eraser","cục tẩy","🧼","Do you have an eraser?"],["Unit 8: School things","notebook","quyển vở","📓","I have two notebooks."],
+      ["Unit 11: My family","mother","người mẹ","👩","It is my mother."],["Unit 11: My family","brother","anh/em trai","👦","My brother is eight."],
+      ["Unit 13: My house","bedroom","phòng ngủ","🛏️","It is in the bedroom."],["Unit 13: My house","kitchen","nhà bếp","🍳","She is in the kitchen."],["Unit 16: My pets","parrot","con vẹt","🦜","Do you have any parrots?"]
+    ],
+    4: [
+      ["Unit 4: Birthday party","lemonade","nước chanh","🍋","I want some lemonade."],["Unit 6: School facilities","mountain","ngọn núi","⛰️","It is in the mountains."],
+      ["Unit 8: Favourite subjects","science","môn Khoa học","🔬","My favourite subject is Science."],["Unit 8: Favourite subjects","vietnamese","môn Tiếng Việt","🇻🇳","I like Vietnamese."],["Unit 8: Favourite subjects","music","môn Âm nhạc","🎵","I have Music today."],
+      ["Unit 10: Summer holidays","beach","bãi biển","🏖️","We were at the beach."],["Unit 10: Summer holidays","campsite","khu cắm trại","🏕️","We were at the campsite."],
+      ["Unit 12: Jobs","doctor","bác sĩ","👨‍⚕️","He is a doctor."],["Unit 12: Jobs","farmer","nông dân","👨‍🌾","The farmer works on a farm."],["Unit 12: Jobs","driver","tài xế","🚌","My uncle is a bus driver."],
+      ["Unit 16: Weather","sunny","trời nắng","☀️","It was sunny yesterday."],["Unit 16: Weather","rainy","trời mưa","🌧️","It is rainy today."],["Unit 16: Weather","windy","trời gió","💨","It is cool and windy."],
+      ["Unit 17: In the city","bakery","tiệm bánh","🥖","Let us go to the bakery."],["Unit 18: Shopping centre","supermarket","siêu thị","🛒","Where is the supermarket?"]
+    ],
+    5: [
+      ["Unit 2: Our homes","building","tòa nhà","🏢","Do you live in this building?"],["Unit 4: Free-time activities","violin","đàn vi-ô-lông","🎻","I like playing the violin."],
+      ["Unit 5: Future job","firefighter","lính cứu hỏa","🚒","I would like to be a firefighter."],["Unit 5: Future job","gardener","người làm vườn","🧑‍🌾","He would like to be a gardener."],["Unit 5: Future job","writer","nhà văn","✍️","She would like to be a writer."],
+      ["Unit 8: In our classroom","crayon","bút sáp màu","🖍️","Whose crayon is this?"],["Unit 10: School trip","aquarium","thủy cung","🐬","We went to the aquarium."],["Unit 10: School trip","pagoda","ngôi chùa","⛩️","We visited the old pagoda."],
+      ["Unit 12: Tet holiday","fireworks","pháo hoa","🎆","We will watch fireworks."],["Unit 14: Staying healthy","exercise","tập thể dục","🏃","He does morning exercise."],
+      ["Unit 15: Our health","headache","đau đầu","🤕","I have a headache."],["Unit 15: Our health","toothache","đau răng","🦷","She has a toothache."],
+      ["Unit 18: Transport","dragon","Cầu Rồng","🐉","Get to Dragon Bridge by bus."],["Unit 19: Places","museum","bảo tàng","🏛️","The museum is interesting."],["Unit 20: Summer holidays","island","hòn đảo","🏝️","We will visit Phu Quoc Island."]
+    ]
+  },
+  "Family and Friends": {
+    1: [
+      ["Unit 1: Colors","red","màu đỏ","🔴","It is red."],["Unit 1: Colors","apple","quả táo","🍎","An apple is red."],
+      ["Unit 2: Classroom","desk","bàn học","🪑","It is a desk."],["Unit 2: Classroom","crayon","bút sáp","🖍️","It is a blue crayon."],["Unit 2: Classroom","notebook","quyển vở","📓","This is my notebook."],
+      ["Unit 3: Toys","plane","máy bay","✈️","Is it a plane?"],["Unit 3: Toys","puppet","con rối","🧸","It is a cute puppet."],["Unit 3: Toys","robot","người máy","🤖","Is it a robot?"],
+      ["Unit 4: Family","mom","mẹ","👩","This is my mom."],["Unit 4: Family","dad","bố","👨","This is my dad."],
+      ["Unit 5: Feelings","happy","vui vẻ","😊","He is happy."],["Unit 5: Feelings","hungry","đói bụng","😋","I am hungry."],
+      ["Unit 6: Animals","bear","con gấu","🐻","They are bears."],["Unit 6: Animals","bird","con chim","🐦","They are little birds."],["Unit 6: Animals","hippo","con hà mã","🦛","Look at the big hippo."]
+    ]
+  },
+  "i-Learn Smart Start": {
+    1: [
+      ["Theme 1: Hello","boy","bé trai","👦","I am a boy."],["Theme 1: Hello","girl","bé gái","👧","I am a girl."],
+      ["Theme 2: School","pencil","bút chì","✏️","It is a pencil."],["Theme 2: School","book","quyển sách","📖","Pick up your book."],["Theme 2: School","bag","cặp sách","🎒","This is my bag."],
+      ["Theme 3: Family","father","bố / cha","👨","This is my father."],["Theme 3: Family","mother","mẹ","👩","This is my mother."],
+      ["Theme 4: Colors","yellow","màu vàng","🟡","It is yellow."],["Theme 4: Colors","blue","màu xanh dương","🔵","My bag is blue."],
+      ["Theme 5: Toys","car","xe ô tô","🚗","I have a red car."],["Theme 5: Toys","ball","quả bóng","⚽","Kick the ball."],
+      ["Theme 6: Food","banana","quả chuối","🍌","I like bananas."],["Theme 6: Food","cookie","bánh quy","🍪","I want a cookie."],
+      ["Theme 7: Animals","monkey","con khỉ","🐒","It is a monkey."],["Theme 7: Animals","elephant","con voi","🐘","Look at the elephant."]
+    ]
+  }
+};
+["Family and Friends","i-Learn Smart Start"].forEach(b=>{for(let g=2;g<=5;g++)if(!DB[b][g])DB[b][g]=DB["Global Success"][g].map(x=>[b+" - Lớp "+g,x[1],x[2],x[3],x[4]]);});
+
+let curBook="Global Success", curGrade=1, curMode="exam", curTest=null, uAns={}, rndCnt=0;
+const shuf=a=>[...a].sort(()=>Math.random()-0.5);
+const getPool=()=>DB[curBook][curGrade].map(x=>({unit:x[0],word:x[1],vi:x[2],emo:x[3],sen:x[4]}));
+
+function setBook(b,el){curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');curMode==='puz'?initPuz():loadPreset(0,document.getElementById('m-p0'));}
+function setGrade(g,el){curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');curMode==='puz'?initPuz():loadPreset(0,document.getElementById('m-p0'));}
+function setView(m){curMode=m;document.getElementById('exam-sec').style.display=m==='exam'?'block':'none';document.getElementById('puz-sec').style.display=m==='puz'?'block':'none';}
+
+function spk(t,r=0.95){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;window.speechSynthesis.speak(u);}
+
+function buildTest(off,title){
+  setView('exam');const base=getPool();
+  const pool=off>=0?base.slice(off).concat(base.slice(0,off)):shuf(base);
+  const nums=["Number one.","Number two.","Number three.","Number four."];
+  const ex1=[],ex2=[],ex3=[],ex4=[];
+  for(let i=0;i<4;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===off%2):(Math.random()<0.5),ot=pool[(i+5)%pool.length];
+    ex1.push({u:it.unit,au:`${nums[i]} ${it.word}.`,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"✔":"✗",exp:`[${it.unit}] Đọc '${it.word}' (${it.vi}) -> ${ok?"Đúng ✔":"Sai ✗"}.`});}
+  for(let i=4;i<7;i++){const it=pool[i%pool.length],ok=off>=0?(i%2===0):(Math.random()<0.5),ot=pool[(i+6)%pool.length];
+    ex2.push({u:it.unit,au:it.sen,vis:ok?`${it.emo} (${it.vi})`:`${ot.emo} (${ot.vi})`,ans:ok?"True":"False",exp:`[${it.unit}] Đọc '${it.sen}' -> ${ok?"True":"False"}.`});}
+  for(let i=7;i<11;i++){const it=pool[i%pool.length];let sc=shuf(it.word.split(''));if(sc.join('')===it.word)sc.reverse();
+    ex3.push({u:it.unit,emo:it.emo,hint:sc.join(' / '),ans:it.word,exp:`[${it.unit}] ${it.word}: ${it.vi}`});}
+  for(let i=11;i<14;i++){const it=pool[i%pool.length],opts=shuf([it.word,pool[(i+2)%pool.length].word,pool[(i+4)%pool.length].word]);
+    ex4.push({u:it.unit,pr:`${it.emo} ${it.sen.replace(new RegExp(it.word,'i'),'______')}`,opts,ans:it.word,exp:`[${it.unit}] ${it.word} (${it.vi}) - ${it.sen}`});}
+  curTest={title,ex1,ex2,ex3,ex4};uAns={};document.getElementById('sbox').style.display='none';
+  let h=`<h2 style="text-align:center;color:#1e3a8a;">${title}</h2>`;
+  h+=`<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>`+ex1.map((q,i)=>`<div class="q" id="b_e1_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.vis}</span><button class="spk" onclick="spk('${q.au}',0.95)">🔊 Nghe</button><button class="spk slow" onclick="spk('${q.au}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e1_${i}','✔',this)">✔ Đúng</button><button class="opt" onclick="sel('e1_${i}','✗',this)">✗ Sai</button></div><div class="exp" id="x_e1_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 2: Listen &amp; choose True / False</h2>`+ex2.map((q,i)=>`<div class="q" id="b_e2_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.vis}</span><button class="spk" onclick="spk('${q.au.replace(/'/g,"\'")}',0.95)">🔊 Nghe câu</button><button class="spk slow" onclick="spk('${q.au.replace(/'/g,"\'")}',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel('e2_${i}','True',this)">True (Đúng)</button><button class="opt" onclick="sel('e2_${i}','False',this)">False (Sai)</button></div><div class="exp" id="x_e2_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 3: Reorder the letters (Sắp xếp chữ cái)</h2>`+ex3.map((q,i)=>`<div class="q" id="b_e3_${i}"><div class="qt"><span class="tag">${q.u}</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:32px;">${q.emo}</span><span>Gợi ý: <strong style="color:#d97706;letter-spacing:2px;">${q.hint}</strong></span><input class="inp" id="i_e3_${i}" placeholder="Gõ từ..." oninput="uAns['e3_${i}']=this.value.trim().toLowerCase()"><button class="spk" onclick="spk('${q.ans}',0.9)">🔊 Mẫu</button></div><div class="exp" id="x_e3_${i}">Đáp án: <strong>${q.ans}</strong> (${q.exp})</div></div>`).join('')+`</div>`;
+  h+=`<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng)</h2>`+ex4.map((q,i)=>`<div class="q" id="b_e4_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.pr}</span></div><div class="opts">${q.opts.map(o=>`<button class="opt" onclick="sel('e4_${i}','${o}',this)">${o}</button>`).join('')}</div><div class="exp" id="x_e4_${i}">${q.exp}</div></div>`).join('')+`</div>`;
+  document.getElementById('quiz-box').innerHTML=h;
+}
+
+function loadPreset(idx,el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');buildTest(idx===0?0:4,`📘 Đề Chuẩn ${idx+1} • ${curBook} (Lớp ${curGrade})`);}
+function genRandom(el){rndCnt++;document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');buildTest(-1,`🎲 Đề Ngẫu Nhiên #${rndCnt} • ${curBook} (Lớp ${curGrade})`);}
+function sel(id,v,el){uAns[id]=v;el.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
+
+function grade(){
+  let tot=0,ok=0;
+  ['ex1','ex2','ex3','ex4'].forEach((k,ki)=>{const p='e'+(ki+1);curTest[k].forEach((q,i)=>{tot++;const id=`${p}_${i}`,good=(uAns[id]||'').toLowerCase()===q.ans.toLowerCase();if(good)ok++;
+    document.querySelectorAll(`#b_${id} .opt`).forEach(b=>{if(b.textContent.includes(q.ans))b.classList.add('ok');else if(b.classList.contains('sel')&&!good)b.classList.add('bad');});
+    const inp=document.getElementById(`i_${id}`);if(inp){inp.style.borderColor=good?'#16a34a':'#dc2626';inp.style.background=good?'#dcfce7':'#fee2e2';}
+    document.getElementById(`x_${id}`).style.display='block';});});
+  const sb=document.getElementById('sbox');sb.style.display='block';
+  document.getElementById('stxt').textContent=`🎉 Bé đạt ${((ok/tot)*10).toFixed(1)} / 10 điểm (Đúng ${ok}/${tot} câu)!`;
+  document.getElementById('smsg').textContent=ok===tot?"Xuất sắc! Bé làm đúng hết rồi!":"Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
+  sb.scrollIntoView({behavior:'smooth'});
+}
+
+// WORD PUZZLE KHONG TRUNG LAP 100%
+let pScore=0, pDecks={}, lastW="", curPuz=null, pScram=[], pPick=[];
+function openPuzzle(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('puz');initPuz();}
+function initPuz(){
+  document.getElementById('p-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
+  const k=`${curBook}_${curGrade}`, full=getPool();
+  if(!pDecks[k]||pDecks[k].length===0){let f=shuf(full);if(f.length>1&&f[0].word===lastW)f.push(f.shift());pDecks[k]=f;}
+  nxtPuz();
+}
+function nxtPuz(){
+  const k=`${curBook}_${curGrade}`, full=getPool();
+  if(!pDecks[k]||pDecks[k].length===0){let f=shuf(full);if(f.length>1&&f[0].word===lastW)f.push(f.shift());pDecks[k]=f;}
+  const done=full.length-pDecks[k].length+1;
+  document.getElementById('p-prog').textContent=`Từ mới: ${done} / ${full.length} (Không lặp)`;
+  curPuz=pDecks[k].shift();lastW=curPuz.word;
+  const w=curPuz.word.toLowerCase();pScram=shuf(w.split(''));if(pScram.join('')===w&&w.length>1)pScram.reverse();pPick=[];
+  document.getElementById('p-unit').innerHTML=`<span class="tag">${curPuz.unit}</span>`;
+  document.getElementById('p-emo').textContent=curPuz.emo;
+  document.getElementById('p-vi').textContent=curPuz.vi;
+  document.getElementById('p-fb').textContent="";
+  drawPuz(false);
+}
+function drawPuz(win){
+  const w=curPuz.word.toLowerCase();
+  document.getElementById('p-slots').innerHTML=Array.from({length:w.length},(_,i)=>`<div class="slot ${win?'win':(i<pPick.length?'fill':'')}">${i<pPick.length?pScram[pPick[i]]:''}</div>`).join('');
+  document.getElementById('p-tiles').innerHTML=pScram.map((c,i)=>`<button class="tile ${pPick.includes(i)?'used':''}" onclick="pickPuz(${i})">${c}</button>`).join('');
+}
+function pickPuz(i){
+  const w=curPuz.word.toLowerCase();if(pPick.includes(i)||pPick.length>=w.length)return;
+  pPick.push(i);const f=pPick.map(x=>pScram[x]).join('');
+  if(f.length===w.length){
+    if(f===w){pScore+=10;document.getElementById('p-sc').textContent=pScore;document.getElementById('p-fb').style.color="#16a34a";document.getElementById('p-fb').textContent=`🎉 Giỏi quá! "${w.toUpperCase()}" (${curPuz.sen})`;drawPuz(true);spk(w,0.95);}
+    else{document.getElementById('p-fb').style.color="#dc2626";document.getElementById('p-fb').textContent="❌ Chưa đúng, bấm 'Xóa ghép lại' thử lại nhé!";drawPuz(false);}
+  }else drawPuz(false);
+}
+function rstPuz(){pPick=[];document.getElementById('p-fb').textContent="";drawPuz(false);}
+function hintPuz(){
+  const w=curPuz.word.toLowerCase();if(pPick.length>=w.length)return;
+  let ok=[];for(let i=0;i<pPick.length;i++){if(pScram[pPick[i]]===w[i])ok.push(pPick[i]);else break;}
+  pPick=ok;const idx=pScram.findIndex((c,i)=>c===w[pPick.length]&&!pPick.includes(i));if(idx!==-1)pickPuz(idx);
+}
+function spkPuz(r){if(curPuz)spk(curPuz.word,r);}
+
+loadPreset(0,document.getElementById('m-p0'));
+    </script>
+    <div id="info-box" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:999;align-items:center;justify-content:center;padding:16px;"><div style="background:#fff;max-width:650px;width:100%;max-height:85vh;overflow-y:auto;border-radius:16px;padding:24px;line-height:1.6;"><div id="info-body"></div><div style="text-align:center;margin-top:16px;"><button onclick="document.getElementById('info-box').style.display='none'" style="background:#1d4ed8;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:bold;cursor:pointer;">Đóng cửa sổ</button></div></div></div><script>function openInfo(t){const d={about:'<h2>Giới thiệu (About Us)</h2><p>Chào mừng phụ huynh và các em học sinh đến với <strong>Kho Luyện Nghe &amp; Trò Chơi Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</strong>. Website cung cấp hệ thống bài luyện nghe chuẩn giọng bản xứ và trò chơi ghép chữ tương tác hoàn toàn miễn phí, bám sát chương trình giáo dục phổ thông (Global Success, Family &amp; Friends, i-Learn Smart Start).</p>',privacy:'<h2>Chính sách bảo mật (Privacy Policy)</h2><p>Chúng tôi tôn trọng quyền riêng tư của học sinh và phụ huynh. Website không yêu cầu đăng ký tài khoản hay thu thập thông tin cá nhân nhạy cảm.</p><p><strong>Quảng cáo Google AdSense &amp; Cookie:</strong> Trang web có thể sử dụng dịch vụ quảng cáo của bên thứ ba (Google AdSense). Google sử dụng cookie để hiển thị quảng cáo phù hợp dựa trên lượt truy cập của người dùng. Người dùng có thể tắt quảng cáo cá nhân hóa tại Cài đặt quảng cáo của Google.</p>',contact:'<h2>Liên hệ (Contact Us)</h2><p>Mọi ý kiến đóng góp nội dung bài học, báo lỗi phát âm hoặc hợp tác giáo dục, xin vui lòng liên hệ:</p><ul><li><strong>Đơn vị vận hành:</strong> Mind and Life Hacks HQ</li><li><strong>Kênh hỗ trợ:</strong> beacons.ai/mindlifehackshq</li></ul>'};document.getElementById('info-body').innerHTML=d[t];document.getElementById('info-box').style.display='flex';}</script></body>
+    </html>
