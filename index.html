@@ -3,8 +3,8 @@
     <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
-<meta name="description" content="Hệ thống luyện nghe, làm đề thi và chơi trò chơi ghép chữ Tiếng Anh tiểu học Lớp 1 - Lớp 5 bám sát Global Success, Family and Friends, i-Learn Smart Start.">
+    <title>Luyện Nghe, Flashcards &amp; Trò Chơi Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
+<meta name="description" content="Hệ thống luyện nghe, thẻ học từ vựng Flashcards, trò chơi nghe bắt hình Speed Quiz và ghép chữ Word Puzzle Tiếng Anh Lớp 1 - Lớp 5 bám sát Global Success, Family and Friends, i-Learn Smart Start.">
     <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f9ff; color: #0f172a; line-height: 1.5; }
@@ -16,13 +16,16 @@
   header p { margin: 0; font-size: 14px; opacity: 0.95; }
   .wrap { max-width: 880px; margin: 14px auto; padding: 0 12px; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid #bae6fd; }
-  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
+  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.15s; }
   .btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   .btn.green { background: #16a34a; border-color: #15803d; color: #fff; }
   .btn.gold { background: #f59e0b; border-color: #d97706; color: #0f172a; }
   .btn.gold.active { background: #d97706; color: #fff; }
-  
-  /* 4 khung quang cao trong suot cho ma Google AdSense */
+  .btn.purple { background: #8b5cf6; border-color: #7c3aed; color: #fff; }
+  .btn.purple.active { background: #6d28d9; border-color: #5b21b6; }
+  .btn.pink { background: #ec4899; border-color: #db2777; color: #fff; }
+  .btn.pink.active { background: #be185d; border-color: #9d174d; }
+
   .ad { background: transparent; min-height: 0; margin: 6px 0; text-align: center; }
   .side-ad { display: none; }
   @media(min-width:1240px){
@@ -47,12 +50,30 @@
   .exp { display: none; margin-top: 6px; font-size: 13px; color: #15803d; background: #f0fdf4; padding: 6px 10px; border-radius: 6px; border-left: 4px solid #16a34a; }
   .sub { background: #2563eb; color: #fff; border: none; padding: 12px 32px; font-size: 17px; font-weight: bold; border-radius: 12px; cursor: pointer; }
   .sbox { display: none; background: #fff; border: 3px solid #16a34a; border-radius: 14px; padding: 16px; text-align: center; margin-top: 14px; }
+
+  /* WORD PUZZLE */
   .slots, .tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
   .slot { width: 46px; height: 50px; border: 3px solid #0284c7; border-radius: 10px; background: #f0f9ff; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
   .slot.fill { background: #dbeafe; border-color: #2563eb; }
   .slot.win { background: #dcfce7; border-color: #16a34a; color: #15803d; }
   .tile { width: 50px; height: 54px; border-radius: 12px; border: none; background: #1d4ed8; color: #fff; font-size: 24px; font-weight: bold; text-transform: uppercase; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; }
   .tile.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
+
+  /* FLASHCARDS 3D */
+  .fc-box { max-width: 420px; margin: 16px auto; perspective: 1000px; cursor: pointer; }
+  .fc-inner { position: relative; width: 100%; min-height: 270px; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+  .fc-box.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  .fc-front { background: linear-gradient(145deg, #ffffff, #e0f2fe); border: 3px solid #0284c7; }
+  .fc-back { background: linear-gradient(145deg, #fefce8, #dcfce7); border: 3px solid #16a34a; transform: rotateY(180deg); }
+
+  /* SPEED QUIZ (NGHE & BAT HINH) */
+  .sq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 520px; margin: 16px auto; }
+  .sq-card { background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 16px; padding: 18px 10px; cursor: pointer; transition: 0.15s; text-align: center; }
+  .sq-card:hover { border-color: #2563eb; transform: translateY(-2px); }
+  .sq-card.ok { background: #dcfce7 !important; border-color: #16a34a !important; }
+  .sq-card.bad { background: #fee2e2 !important; border-color: #dc2626 !important; }
+
   footer { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 24px; background: #fff; }
     </style>
     </head>
@@ -65,7 +86,7 @@
   <a href="lien-he.html">Liên hệ</a>
     </div>
     <header>
-      <h1>🎧 Luyện Nghe &amp; Word Puzzle Tiếng Anh Tiểu Học (Lớp 1 – Lớp 5)</h1>
+      <h1>🎧 Luyện Nghe, Flashcards &amp; Trò Chơi Tiếng Anh (Lớp 1 – Lớp 5)</h1>
       <p>Bám sát Global Success • Family &amp; Friends • i-Learn Smart Start</p>
     </header>
 <div class="wrap">
@@ -85,11 +106,14 @@
     <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
     <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
+    <button class="btn purple" id="m-fc" onclick="openFlashcards(this)">🃏 Thẻ Học Từ Vựng (Flashcards)</button>
+    <button class="btn pink" id="m-sq" onclick="openSpeedQuiz(this)">🎯 Nghe &amp; Bắt Hình (Speed Quiz)</button>
     <button class="btn gold" id="m-puz" onclick="openPuzzle(this)">🎮 Trò Chơi Ghép Chữ (Word Puzzle)</button>
       </div>
 
   <div class="ad" id="adsense-top"></div>
 
+  <!-- 1. KHU VUC DE THI -->
   <div id="exam-sec">
     <div id="quiz-box"></div>
     <div style="text-align:center;margin:20px 0;">
@@ -98,6 +122,58 @@
         </div>
       </div>
 
+  <!-- 2. KHU VUC FLASHCARDS 3D -->
+  <div id="fc-sec" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;background:#f3e8ff;padding:8px 14px;border-radius:10px;font-weight:bold;color:#6b21a8;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+        <span id="fc-info">📘 Global Success • Lớp 1</span>
+        <span id="fc-prog">Thẻ: 1 / 20</span>
+        <span>💡 Bấm vào thẻ để lật mặt sau</span>
+      </div>
+      <div class="fc-box" id="fc-card" onclick="flipCard()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <span class="tag" id="fc-unit" style="margin-bottom:8px;">Unit 1</span>
+            <div id="fc-emo" style="font-size:74px;margin:4px 0;">⚽</div>
+            <div id="fc-word" style="font-size:32px;font-weight:bold;color:#1d4ed8;text-transform:uppercase;">BALL</div>
+            <div style="font-size:13px;color:#64748b;margin-top:8px;">(Chạm vào thẻ để xem nghĩa tiếng Việt)</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div id="fc-vi" style="font-size:28px;font-weight:bold;color:#15803d;margin-bottom:10px;">quả bóng</div>
+            <div id="fc-sen" style="font-size:18px;font-weight:600;color:#0f172a;background:#fff;padding:10px 16px;border-radius:12px;border:1px solid #bbf7d0;">"I have a ball."</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+        <button class="spk" style="background:#64748b;" onclick="prevCard()">⬅️ Thẻ trước</button>
+        <button class="spk" onclick="spkCardWord()">🔊 Đọc từ</button>
+        <button class="spk slow" onclick="spkCardSen()">🗣️ Đọc cả câu</button>
+        <button class="spk" style="background:#2563eb;" onclick="nextCard()">Thẻ tiếp ➡️</button>
+      </div>
+        </div>
+      </div>
+
+  <!-- 3. KHU VUC NGHE & BAT HINH (SPEED QUIZ) -->
+  <div id="sq-sec" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;background:#fce7f3;padding:8px 14px;border-radius:10px;font-weight:bold;color:#9d174d;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+        <span id="sq-info">📘 Global Success • Lớp 1</span>
+        <span>🔥 Chuỗi đúng: <strong id="sq-streak">0</strong></span>
+        <span>⭐ Điểm: <strong id="sq-sc">0</strong></span>
+      </div>
+      <div id="sq-unit"><span class="tag">Unit 1</span></div>
+      <h3 style="margin:10px 0 6px;color:#0f172a;">Bé hãy nghe và chọn đúng hình nhé!</h3>
+      <div style="margin:8px 0;">
+        <button class="spk" style="font-size:16px;padding:10px 20px;" onclick="spkSq(0.95)">🔊 Nghe lại từ</button>
+        <button class="spk slow" style="font-size:16px;padding:10px 18px;" onclick="spkSq(0.65)">🐢 Nghe chậm</button>
+      </div>
+      <div id="sq-fb" style="font-weight:bold;min-height:26px;font-size:17px;margin-top:6px;"></div>
+      <div class="sq-grid" id="sq-grid"></div>
+      <button class="spk" style="background:#2563eb;margin-top:6px;" onclick="nextSq()">➡️ Câu tiếp theo</button>
+        </div>
+      </div>
+
+  <!-- 4. KHU VUC TRO CHOI WORD PUZZLE -->
   <div id="puz-sec" style="display:none;">
     <div class="card" style="text-align:center;">
       <div style="display:flex;justify-content:space-between;background:#fef3c7;padding:8px 14px;border-radius:10px;font-weight:bold;color:#92400e;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
@@ -201,14 +277,51 @@ let curBook="Global Success", curGrade=1, curMode="exam", curTest=null, uAns={},
 const shuf=a=>[...a].sort(()=>Math.random()-0.5);
 const getPool=()=>DB[curBook][curGrade].map(x=>({unit:x[0],word:x[1],vi:x[2],emo:x[3],sen:x[4]}));
 
-function setBook(b,el){curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');curMode==='puz'?initPuz():loadPreset(0,document.getElementById('m-p0'));}
-function setGrade(g,el){curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');curMode==='puz'?initPuz():loadPreset(0,document.getElementById('m-p0'));}
-function setView(m){curMode=m;document.getElementById('exam-sec').style.display=m==='exam'?'block':'none';document.getElementById('puz-sec').style.display=m==='puz'?'block':'none';}
+function setBook(b,el){
+  curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+  if(curMode==='puz')initPuz();else if(curMode==='fc')initFc();else if(curMode==='sq')initSq();else loadPreset(0,document.getElementById('m-p0'));
+}
+function setGrade(g,el){
+  curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+  if(curMode==='puz')initPuz();else if(curMode==='fc')initFc();else if(curMode==='sq')initSq();else loadPreset(0,document.getElementById('m-p0'));
+}
+function setView(m){
+  curMode=m;
+  document.getElementById('exam-sec').style.display=m==='exam'?'block':'none';
+  document.getElementById('fc-sec').style.display=m==='fc'?'block':'none';
+  document.getElementById('sq-sec').style.display=m==='sq'?'block':'none';
+  document.getElementById('puz-sec').style.display=m==='puz'?'block':'none';
+}
 
 function spk(t,r=0.95){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;window.speechSynthesis.speak(u);}
 
-const clapAudio=new Audio("applause.mp3");function playFx(ok){try{if(ok){clapAudio.currentTime=0;clapAudio.play();}else{const c=new(window.AudioContext||window.webkitAudioContext)();[330,261.6].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.3);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.32);});}}catch(e){}if(ok){const cols=["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];[0,450,900].forEach((delay,bIdx)=>{setTimeout(()=>{const cx=25+bIdx*25,cy=35+(bIdx%2)*15;for(let i=0;i<36;i++){const d=document.createElement("div");d.style.cssText=`position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9999;left:${cx}%;top:${cy}%;background:`+cols[i%cols.length];document.body.appendChild(d);const a=Math.random()*6.28,r=110+Math.random()*260;d.animate([{transform:"translate(0,0) scale(1.1)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) scale(0.2)`,opacity:0}],{duration:1600,easing:"cubic-bezier(0.16,1,0.3,1)"}).onfinish=()=>d.remove();}},delay);});}}
+const clapAudio=new Audio("applause.mp3");
+function playFx(ok){
+  try{
+    if(ok){clapAudio.currentTime=0;clapAudio.play();}
+    else{
+      const c=new(window.AudioContext||window.webkitAudioContext)();
+      [330,261.6].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.18,c.currentTime+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+i*0.12+0.3);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*0.12);o.stop(c.currentTime+i*0.12+0.32);});
+    }
+  }catch(e){}
+  if(ok){
+    const cols=["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];
+    [0,450,900].forEach((delay,bIdx)=>{
+      setTimeout(()=>{
+        const cx=25+bIdx*25,cy=35+(bIdx%2)*15;
+        for(let i=0;i<36;i++){
+          const d=document.createElement("div");
+          d.style.cssText=`position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9999;left:${cx}%;top:${cy}%;background:`+cols[i%cols.length];
+          document.body.appendChild(d);
+          const a=Math.random()*6.28,r=110+Math.random()*260;
+          d.animate([{transform:"translate(0,0) scale(1.1)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) scale(0.2)`,opacity:0}],{duration:1600,easing:"cubic-bezier(0.16,1,0.3,1)"}).onfinish=()=>d.remove();
+        }
+      },delay);
+    });
+  }
+}
 
+/* 1. DE THI */
 function buildTest(off,title){
   setView('exam');const base=getPool();
   const pool=off>=0?base.slice(off).concat(base.slice(0,off)):shuf(base);
@@ -230,11 +343,9 @@ function buildTest(off,title){
   h+=`<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng)</h2>`+ex4.map((q,i)=>`<div class="q" id="b_e4_${i}"><div class="qt"><span class="tag">${q.u}</span><span>Câu ${i+1}: ${q.pr}</span></div><div class="opts">${q.opts.map(o=>`<button class="opt" onclick="sel('e4_${i}','${o}',this)">${o}</button>`).join('')}</div><div class="exp" id="x_e4_${i}">${q.exp}</div></div>`).join('')+`</div>`;
   document.getElementById('quiz-box').innerHTML=h;
 }
-
 function loadPreset(idx,el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');buildTest(idx===0?0:4,`📘 Đề Chuẩn ${idx+1} • ${curBook} (Lớp ${curGrade})`);}
 function genRandom(el){rndCnt++;document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');buildTest(-1,`🎲 Đề Ngẫu Nhiên #${rndCnt} • ${curBook} (Lớp ${curGrade})`);}
 function sel(id,v,el){uAns[id]=v;el.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
-
 function grade(){
   let tot=0,ok=0;
   ['ex1','ex2','ex3','ex4'].forEach((k,ki)=>{const p='e'+(ki+1);curTest[k].forEach((q,i)=>{tot++;const id=`${p}_${i}`,good=(uAns[id]||'').toLowerCase()===q.ans.toLowerCase();if(good)ok++;
@@ -247,6 +358,63 @@ function grade(){
   sb.scrollIntoView({behavior:'smooth'});
 }
 
+/* 2. FLASHCARDS 3D */
+let fcList=[], fcIdx=0;
+function openFlashcards(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('fc');initFc();}
+function initFc(){fcList=getPool();fcIdx=0;drawFc();}
+function drawFc(){
+  const it=fcList[fcIdx];
+  document.getElementById('fc-card').classList.remove('flipped');
+  document.getElementById('fc-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;
+  document.getElementById('fc-prog').textContent=`Thẻ: ${fcIdx+1} / ${fcList.length}`;
+  document.getElementById('fc-unit').textContent=it.unit;
+  document.getElementById('fc-emo').textContent=it.emo;
+  document.getElementById('fc-word').textContent=it.word.toUpperCase();
+  document.getElementById('fc-vi').textContent=it.vi;
+  document.getElementById('fc-sen').textContent=`"${it.sen}"`;
+  spk(it.word,0.95);
+}
+function flipCard(){document.getElementById('fc-card').classList.toggle('flipped');}
+function nextCard(){fcIdx=(fcIdx+1)%fcList.length;drawFc();}
+function prevCard(){fcIdx=(fcIdx-1+fcList.length)%fcList.length;drawFc();}
+function spkCardWord(){spk(fcList[fcIdx].word,0.9);}
+function spkCardSen(){spk(fcList[fcIdx].sen,0.9);}
+
+/* 3. NGHE & BAT HINH (SPEED QUIZ) */
+let sqScore=0, sqStreak=0, sqTarget=null, sqDone=false;
+function openSpeedQuiz(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('sq');initSq();}
+function initSq(){document.getElementById('sq-info').textContent=`📘 ${curBook} • Lớp ${curGrade}`;nextSq();}
+function nextSq(){
+  sqDone=false;
+  const pool=shuf(getPool());
+  sqTarget=pool[0];
+  const choices=shuf(pool.slice(0,4));
+  document.getElementById('sq-unit').innerHTML=`<span class="tag">${sqTarget.unit}</span>`;
+  document.getElementById('sq-fb').textContent="";
+  document.getElementById('sq-grid').innerHTML=choices.map(c=>`<div class="sq-card" onclick="pickSq('${c.word}',this)"><div style="font-size:56px;">${c.emo}</div><div style="font-size:16px;font-weight:bold;color:#334155;margin-top:6px;">${c.vi}</div></div>`).join('');
+  spk(sqTarget.word,0.95);
+}
+function spkSq(r){if(sqTarget)spk(sqTarget.word,r);}
+function pickSq(w,el){
+  if(sqDone)return;
+  if(w===sqTarget.word){
+    sqDone=true;sqScore+=10;sqStreak++;
+    document.getElementById('sq-sc').textContent=sqScore;
+    document.getElementById('sq-streak').textContent=sqStreak;
+    el.classList.add('ok');
+    document.getElementById('sq-fb').style.color="#16a34a";
+    document.getElementById('sq-fb').textContent=`🎉 Chính xác! "${sqTarget.word.toUpperCase()}" (${sqTarget.vi})`;
+    playFx(true);spk("Awesome! "+sqTarget.word,0.95);
+  }else{
+    sqStreak=0;document.getElementById('sq-streak').textContent=0;
+    el.classList.add('bad');
+    document.getElementById('sq-fb').style.color="#dc2626";
+    document.getElementById('sq-fb').textContent="❌ Chưa đúng rồi, bé nghe lại và chọn hình khác nhé!";
+    playFx(false);spk("Try again!",0.95);
+  }
+}
+
+/* 4. TRO CHOI WORD PUZZLE KHONG TRUNG LAP */
 let pScore=0, pDecks={}, lastW="", curPuz=null, pScram=[], pPick=[];
 function openPuzzle(el){document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setView('puz');initPuz();}
 function initPuz(){
