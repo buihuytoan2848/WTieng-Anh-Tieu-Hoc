@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+<script id="android-auto-browser">
+(function(){
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isInApp = /Zalo|FBAN|FBAV|Messenger|Instagram|Line|wv\)/i.test(ua);
+  if(isAndroid && isInApp){
+    var cleanUrl = window.location.href.replace(/^https?:\/\//i, "");
+    var fallback = encodeURIComponent(window.location.href);
+    var intentUrl = "intent://" + cleanUrl + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + fallback + ";end";
+    window.location.replace(intentUrl);
+  }
+})();
+    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mẫu Câu Cần Nhớ, Ghép Hỏi Đáp &amp; Sắp Xếp Câu (Lớp 1 - Lớp 5)</title>
+<meta name="description" content="Tổng hợp mẫu câu giao tiếp Tiếng Anh Lớp 1 đến Lớp 5 kèm trò chơi luyện phản xạ nối câu hỏi đáp và sắp xếp từ thành câu.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYLDYDBFS0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYLDYDBFS0');</script>
+<style id="boxed-nav-css">
+  .top-nav { background: #0f172a !important; padding: 12px 10px !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 7px !important; border-bottom: 3px solid #1e293b; }
+  .top-nav a { display: inline-flex !important; align-items: center; justify-content: center; background: #1e293b !important; border: 1.5px solid #334155 !important; border-radius: 8px !important; padding: 6px 11px !important; margin: 0 !important; font-size: 13px !important; font-weight: 700 !important; text-decoration: none !important; line-height: 1.3 !important; box-shadow: 0 2px 4px rgba(0,0,0,0.25); transition: 0.15s; }
+  .top-nav a:hover { border-color: #93c5fd !important; background: #26354d !important; transform: translateY(-1px); }
+  .top-nav a.on, .top-nav a.cur-page { border-color: #facc15 !important; background: #1d4ed8 !important; color: #ffffff !important; box-shadow: 0 0 0 2px rgba(250,204,21,0.35); }
+    </style>
+    <style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #fdf4ff; color: #0f172a; line-height: 1.5; }
+  header { background: linear-gradient(135deg, #9333ea, #4f46e5); color: #fff; padding: 16px 14px; text-align: center; }
+  header h1 { margin: 0 0 4px; font-size: 20px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.95; }
+  .wrap { max-width: 960px; margin: 14px auto; padding: 0 12px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid #e9d5ff; }
+  .btn { background: #f1f5f9; border: 2px solid #cbd5e1; color: #1e293b; padding: 7px 14px; border-radius: 10px; font-weight: bold; font-size: 13.5px; cursor: pointer; transition: 0.15s; }
+  .btn.active { background: #7e22ce; border-color: #7e22ce; color: #fff; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid #f3e8ff; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border: 1px solid #e9d5ff; padding: 10px 12px; text-align: left; vertical-align: middle; }
+  th { background: #f3e8ff; color: #581c87; }
+  tr:nth-child(even) { background: #faf5ff; }
+  .spk { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 12.5px; cursor: pointer; margin-top: 4px; }
+  .spk.ans { background: #0284c7; }
+  .q-box { background: linear-gradient(135deg, #eef2ff, #fae8ff); border: 3px solid #a855f7; border-radius: 16px; padding: 20px; margin: 14px auto; max-width: 640px; text-align: center; }
+  .q-badge { display: inline-block; background: #7e22ce; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+  .q-main { font-size: 22px; font-weight: bold; color: #1e1b4b; margin: 8px 0; }
+  .q-sub { font-size: 14.5px; color: #4b5563; }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 14px auto; }
+  .opt-btn { background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 13px 16px; font-size: 16px; font-weight: bold; color: #1e293b; cursor: pointer; text-align: left; transition: 0.15s; }
+  .opt-btn:hover { border-color: #9333ea; background: #faf5ff; }
+  .opt-btn.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
+  .opt-btn.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
+  .ord-box { min-height: 56px; border: 3px dashed #0284c7; border-radius: 14px; background: #f0f9ff; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 12px auto; max-width: 640px; }
+  .ord-bank { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px auto; max-width: 640px; }
+  .w-chip { background: #2563eb; color: #fff; border: none; padding: 9px 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; transition: 0.12s; }
+  .w-chip.placed { background: #059669; box-shadow: 0 3px 0 #065f46; }
+  .w-chip.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
+  .end-punc { font-size: 26px; font-weight: bold; color: #dc2626; margin-left: 4px; }
+  .ad { background: transparent; min-height: 0; margin: 6px 0; }
+  footer { text-align: center; padding: 16px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 22px; background: #fff; }
+    </style>
+    </head>
+    <body>
+<div class="top-nav">
+  <a href="index.html#exam" id="nav-exam" style="color:#ffffff;">📘 Bộ Đề Thi</a>
+  <a href="index.html#fc" id="nav-fc" style="color:#d8b4fe;">🃏 Flashcards</a>
+  <a href="index.html#sq" id="nav-sq" style="color:#f9a8d4;">🎯 Nghe &amp; Bắt Hình</a>
+  <a href="index.html#mm" id="nav-mm" style="color:#5eead4;">🧩 Nối Hình &amp; Từ</a>
+  <a href="index.html#puz" id="nav-puz" style="color:#fcd34d;">🎮 Ghép Chữ</a>
+  <a href="#game" id="nav-pat-game" style="color:#f472b6;">🎯 Ghép Hỏi &amp; Đáp</a>
+  <a href="#ord" id="nav-pat-ord" style="color:#38bdf8;">🧩 Sắp Xếp Câu</a>
+  <a href="tu-vung-tieu-hoc.html" id="nav-basic" style="color:#facc15;">📚 Kho Từ Vựng</a>
+  <a href="tu-vung-nang-cao.html" id="nav-adv" style="color:#4ade80;">🚀 Từ Vựng Nâng Cao</a>
+  <a href="#list" id="nav-pat-list" style="color:#e9d5ff;">💬 Mẫu Câu Cần Nhớ</a>
+  <a href="index.html#bdg" id="nav-bdg" style="color:#fde047;">🏆 Bảng Vàng</a>
+  <a href="gioi-thieu.html" id="nav-about" style="color:#cbd5e1;">Giới thiệu</a>
+  <a href="chinh-sach-bao-mat.html" id="nav-priv" style="color:#cbd5e1;">Bảo mật</a>
+  <a href="lien-he.html" id="nav-contact" style="color:#cbd5e1;">Liên hệ</a>
+    </div>
+
+    <header>
+  <h1 id="page-h1">💬 Mẫu Câu Cần Ghi Nhớ (Lớp 1 – Lớp 5)</h1>
+  <p id="page-sub">Bấm chọn Khối Lớp bên dưới để học mẫu câu &amp; luyện phản xạ trực tiếp</p>
+    </header>
+
+<div class="wrap">
+  <div class="bar" id="g-bar">
+    <button class="btn" onclick="setG(1,this)">🎒 Lớp 1</button>
+    <button class="btn" onclick="setG(2,this)">📚 Lớp 2</button>
+    <button class="btn active" onclick="setG(3,this)">✏️ Lớp 3</button>
+    <button class="btn" onclick="setG(4,this)">🌍 Lớp 4</button>
+    <button class="btn" onclick="setG(5,this)">🎓 Lớp 5</button>
+      </div>
+
+  <div class="ad" id="adsense-pat-top"></div>
+
+  <!-- 1. BANG MAU CAU CAN NHO -->
+  <div id="sec-list" class="card">
+    <h2 id="list-title" style="margin-top:0;color:#6b21a8;">📖 Mẫu Câu Cần Ghi Nhớ Tiếng Anh Lớp 3</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36%;">Mẫu câu hỏi / Đề nghị</th>
+            <th style="width:34%;">Công thức trả lời</th>
+            <th style="width:30%;">Ví dụ thực tế &amp; Phát âm</th>
+          </tr>
+        </thead>
+        <tbody id="pat-tbody"></tbody>
+      </table>
+        </div>
+      </div>
+
+  <!-- 2. TRO CHOI GHEP CAU HOI & DAP -->
+  <div id="sec-game" class="card" style="display:none;text-align:center;">
+    <div style="display:flex;justify-content:space-between;background:#f3e8ff;padding:8px 14px;border-radius:10px;font-weight:bold;color:#6b21a8;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+      <span id="gm-info">✏️ Lớp 3</span>
+      <span id="gm-prog">Câu mới: 1 / 10 (Không lặp)</span>
+      <span>⭐ Tổng điểm bé: <strong id="tot-sc">0</strong></span>
+        </div>
+    <div class="q-box">
+      <div class="q-badge" id="gm-dir">Hiện Câu Hỏi ➔ Chọn Câu Trả Lời Đúng</div>
+      <div class="q-main" id="gm-prompt">What's your name?</div>
+      <div class="q-sub" id="gm-vi">(Tên của bạn là gì?)</div>
+      <button class="spk" style="margin-top:8px;" data-say="" id="gm-spk" onclick="spk(this.dataset.say,0.92)">🔊 Nghe đọc mẫu</button>
+        </div>
+    <div id="gm-fb" style="font-weight:bold;min-height:26px;font-size:16.5px;"></div>
+    <div class="opt-list" id="gm-opts"></div>
+    <button class="spk" style="background:#7e22ce;padding:10px 22px;font-size:15px;" onclick="nextGameQ()">➡️ Câu tiếp theo</button>
+      </div>
+
+  <!-- 3. TRO CHOI SAP XEP TU THANH CAU -->
+  <div id="sec-ord" class="card" style="display:none;text-align:center;">
+    <div style="display:flex;justify-content:space-between;background:#e0f2fe;padding:8px 14px;border-radius:10px;font-weight:bold;color:#0369a1;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+      <span id="ord-info">✏️ Lớp 3</span>
+      <span id="ord-prog">Câu mới: 1 / 10 (Không lặp)</span>
+      <span>⭐ Tổng điểm bé: <strong id="tot-sc-ord">0</strong></span>
+        </div>
+    <div id="ord-emo" style="font-size:64px;margin:6px 0;">🏐</div>
+    <div id="ord-vi" style="font-size:17px;font-weight:bold;color:#1e3a8a;margin-bottom:6px;">(Tớ chơi bóng chuyền vào giờ ra chơi.)</div>
+    <p style="font-size:13.5px;color:#64748b;margin:4px 0;">Chạm từng thẻ từ bên dưới để xếp thành câu hoàn chỉnh (Chạm từ đã xếp để trả lại):</p>
+    <div class="ord-box" id="ord-slots"></div>
+    <div id="ord-fb" style="font-weight:bold;min-height:26px;font-size:16.5px;"></div>
+    <div class="ord-bank" id="ord-tiles"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+      <button class="spk" style="background:#dc2626;" onclick="rstOrd()">↺ Xóa xếp lại</button>
+      <button class="spk" style="background:#d97706;" onclick="spk(ordTarget.en,0.9)">🔊 Nghe gợi ý</button>
+      <button class="spk" style="background:#0284c7;" onclick="nextOrdQ()">➡️ Câu tiếp theo</button>
+        </div>
+      </div>
+
+  <div class="ad" id="adsense-pat-bottom"></div>
+    </div>
+
+    <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (tienganhtieuhoc365.com)</strong></footer>
+
+    <script>
+const PAT_DB = {"1": [["Hello, I'm Nam.", "Xin chào, tớ là Nam.", "Hi, Nam. I'm + tên.", "Hi, Nam. I'm Mai.", "Chào Nam, tớ là Mai."], ["How are you?", "Bạn có khỏe không?", "I'm fine, thank you.", "I'm fine, thank you.", "Tớ khỏe, cảm ơn bạn."], ["What's your name?", "Tên của bạn là gì?", "My name's + tên.", "My name's Minh.", "Tên của tớ là Minh."], ["How old are you?", "Bạn mấy tuổi rồi?", "I'm + số tuổi.", "I'm six years old.", "Tớ sáu tuổi."], ["What is it?", "Nó là cái gì vậy?", "It's a/an + đồ vật.", "It's a red pen.", "Nó là một chiếc bút mực đỏ."], ["Is it a pencil?", "Nó có phải là bút chì không?", "Yes, it is. / No, it isn't.", "Yes, it is.", "Đúng rồi, là bút chì."], ["Is this your bag?", "Đây có phải cặp sách của bạn không?", "Yes, it is. / No, it isn't.", "No, it isn't. It's my brother's.", "Không phải, đó là cặp của anh tớ."], ["What colour is it?", "Nó có màu gì?", "It's + màu sắc.", "It's blue and yellow.", "Nó có màu xanh dương và vàng."], ["Do you like red?", "Bạn có thích màu đỏ không?", "Yes, I do. / No, I don't.", "Yes, I do.", "Có, tớ rất thích."], ["How many balls can you see?", "Bạn nhìn thấy bao nhiêu quả bóng?", "I can see + số lượng.", "I can see three balls.", "Tớ nhìn thấy ba quả bóng."], ["How many books are there?", "Có bao nhiêu quyển sách ở đó?", "There are + số lượng.", "There are five books.", "Có năm quyển sách."], ["Who is this?", "Đây là ai vậy?", "This is my + người thân.", "This is my mother.", "Đây là mẹ của tớ."], ["Is that your father?", "Kia có phải bố của bạn không?", "Yes, he is. / No, he isn't.", "Yes, he is.", "Đúng vậy, đó là bố tớ."], ["What do you like?", "Bạn thích món gì?", "I like + đồ ăn/uống.", "I like chicken and milk.", "Tớ thích thịt gà và sữa."], ["Do you like apples?", "Bạn có thích táo không?", "Yes, I do. / No, I don't.", "Yes, I do. Apples are yummy.", "Có, táo rất ngon."], ["What's your favourite toy?", "Đồ chơi yêu thích của bạn là gì?", "It's a + đồ chơi.", "It's a teddy bear.", "Đó là một chú gấu bông."], ["Have you got a kite?", "Bạn có con diều nào không?", "Yes, I have. / No, I haven't.", "Yes, I have a big kite.", "Có, tớ có một con diều lớn."], ["Where is the cat?", "Con mèo ở đâu?", "It's in/on/under + vị trí.", "It's on the bed.", "Nó ở trên giường."], ["Where is my school bag?", "Cặp sách của tớ ở đâu?", "It's under + đồ vật.", "It's under the desk.", "Nó ở dưới gầm bàn."], ["Can you see a rainbow?", "Bạn có thấy cầu vồng không?", "Yes, I can. / No, I can't.", "Yes, I can.", "Có, tớ có thể thấy."], ["Can you touch your nose?", "Bạn có thể chạm vào mũi không?", "Yes, I can.", "Yes, I can touch my nose.", "Có, tớ chạm được."], ["Open your book, please.", "Làm ơn mở sách ra nào.", "OK, teacher.", "OK, teacher.", "Vâng thưa cô ạ."], ["Stand up, please.", "Mời các em đứng lên.", "Yes, teacher.", "Yes, teacher.", "Vâng ạ."], ["Here you are.", "Của bạn đây nhé.", "Thank you very much.", "Thank you very much.", "Cảm ơn bạn rất nhiều."], ["Goodbye, see you tomorrow!", "Tạm biệt, hẹn gặp lại ngày mai!", "Bye! See you soon.", "Bye! See you soon.", "Tạm biệt! Hẹn sớm gặp lại."]], "2": [["What are you doing?", "Bạn đang làm gì thế?", "I'm + V-ing.", "I'm flying a kite.", "Tớ đang thả diều."], ["What is he doing?", "Cậu ấy đang làm gì vậy?", "He's + V-ing.", "He's riding a bike.", "Cậu ấy đang đi xe đạp."], ["What is she doing?", "Cô ấy đang làm gì thế?", "She's + V-ing.", "She's drawing a picture.", "Cô ấy đang vẽ tranh."], ["Is he swimming in the pool?", "Cậu ấy đang bơi trong bể phải không?", "Yes, he is. / No, he isn't.", "Yes, he is.", "Đúng vậy, cậu ấy đang bơi."], ["Are they running in the yard?", "Họ đang chạy ngoài sân phải không?", "Yes, they are. / No, they aren't.", "Yes, they are.", "Đúng rồi, họ đang chạy."], ["What's she wearing?", "Cô ấy đang mặc trang phục gì?", "She's wearing + trang phục.", "She's wearing a pink skirt.", "Cô ấy đang mặc chân váy hồng."], ["What's he wearing?", "Cậu ấy đang mặc gì thế?", "He's wearing + trang phục.", "He's wearing a blue shirt.", "Cậu ấy đang mặc áo sơ mi xanh."], ["Are you wearing new shoes?", "Bạn đang đi giày mới phải không?", "Yes, I am. / No, I'm not.", "Yes, I am.", "Đúng vậy, tớ đang đi giày mới."], ["Where is the fox?", "Con cáo đang ở đâu?", "It's at/in + địa điểm.", "It's at the farm.", "Nó đang ở nông trại."], ["Where are the zebras?", "Những con ngựa vằn ở đâu?", "They're at + địa điểm.", "They're at the zoo.", "Chúng ở trong sở thú."], ["Do you like the tiger?", "Bạn có thích con hổ không?", "Yes, I do. / No, I don't.", "No, I don't. It's scary.", "Không, nó đáng sợ lắm."], ["Can the frog jump?", "Con ếch có biết nhảy không?", "Yes, it can. / No, it can't.", "Yes, it can jump high.", "Có, nó nhảy rất cao."], ["Can turtles fly?", "Rùa có biết bay không?", "No, they can't.", "No, they can't. They walk slowly.", "Không, chúng bò chậm chạp."], ["What's the weather like today?", "Thời tiết hôm nay thế nào?", "It's + thời tiết.", "It's sunny and warm.", "Hôm nay trời nắng và ấm."], ["Is it rainy outside?", "Ngoài trời đang mưa phải không?", "Yes, it is. / No, it isn't.", "Yes, take your umbrella.", "Đúng rồi, nhớ mang ô nhé."], ["What do you want to eat?", "Bạn muốn ăn món gì?", "I want some + món ăn.", "I want some pizza and pasta.", "Tớ muốn ăn pizza và mì Ý."], ["Do you want some yogurt?", "Bạn có muốn ăn sữa chua không?", "Yes, please. / No, thanks.", "Yes, please. I love yogurt.", "Có, làm ơn. Tớ thích sữa chua."], ["Pass me the jelly, please.", "Làm ơn đưa giúp tớ đĩa thạch.", "Here you are.", "Here you are.", "Của bạn đây nhé."], ["How does the popcorn taste?", "Bỏng ngô có vị thế nào?", "It's + tính từ vị giác.", "It's sweet and yummy.", "Nó ngọt và ngon lắm."], ["Are you hungry now?", "Bây giờ bạn có đói không?", "Yes, I am. / No, I'm not.", "Yes, I am very hungry.", "Có, tớ đang rất đói."], ["Are you thirsty?", "Bạn có khát nước không?", "Yes, I am.", "Yes, give me some water please.", "Có, cho tớ xin ít nước."], ["What shape is the clock?", "Đồng hồ có hình gì?", "It's a + hình khối.", "It's a circle.", "Nó có hình tròn."], ["How many sides has a triangle?", "Hình tam giác có mấy cạnh?", "It has three sides.", "It has three sides.", "Nó có ba cạnh."], ["What can you see in the countryside?", "Bạn thấy gì ở vùng quê?", "I can see + cảnh vật.", "I can see a river and a rainbow.", "Tớ thấy dòng sông và cầu vồng."], ["Can you draw a village?", "Bạn có thể vẽ một ngôi làng không?", "Yes, I can.", "Yes, I can draw it well.", "Có, tớ vẽ đẹp lắm."], ["Look at the sail on the sea!", "Hãy nhìn cánh buồm trên biển kìa!", "Oh, it's white and big!", "Oh, it's white and big!", "Ồ, nó màu trắng và to quá!"], ["How many candles on the cake?", "Có bao nhiêu ngọn nến trên bánh?", "There are + số lượng.", "There are seven candles.", "Có bảy ngọn nến."], ["Happy birthday to you!", "Chúc mừng sinh nhật bạn!", "Thank you so much!", "Thank you so much!", "Cảm ơn bạn nhiều lắm!"], ["Whose watch is this?", "Đồng hồ đeo tay này của ai?", "It's my + người thân.", "It's my grandpa's watch.", "Đó là đồng hồ của ông tớ."], ["Let's play on the slide!", "Chúng mình cùng chơi cầu trượt đi!", "Great idea! Let's go.", "Great idea! Let's go.", "Ý hay đấy! Đi thôi."]], "3": [["What's your name?", "Tên của bạn là gì?", "My name's + tên.", "My name's Linh.", "Tên của tớ là Linh."], ["How do you spell your name?", "Bạn đánh vần tên mình thế nào?", "Từng chữ cái viết hoa.", "L-I-N-H.", "L-I-N-H."], ["How old are you?", "Bạn bao nhiêu tuổi?", "I'm + số tuổi.", "I'm eight years old.", "Tớ tám tuổi."], ["Is this Nam?", "Đây có phải là Nam không?", "Yes, it is. / No, it isn't.", "Yes, it is.", "Đúng rồi, đây là Nam."], ["Is that your teacher?", "Kia có phải giáo viên của bạn không?", "Yes, it is. / No, it isn't.", "Yes, it is. That's Ms Hoa.", "Đúng rồi, đó là cô Hoa."], ["May I go out?", "Em xin phép ra ngoài được không ạ?", "Yes, you can. / No, you can't.", "Yes, you can.", "Được, em ra ngoài đi."], ["May I come in?", "Em xin phép vào lớp được không ạ?", "Yes, you can.", "Yes, you can.", "Được, mời em vào."], ["May I speak Vietnamese?", "Em xin phép nói tiếng Việt được không?", "No, you can't. Speak English please.", "No, you can't. Speak English please.", "Không được, hãy nói tiếng Anh nhé."], ["May I open the book?", "Em mở sách ra được không ạ?", "Yes, you can.", "Yes, you can.", "Được, em mở sách đi."], ["What's this?", "Đây là bộ phận/đồ vật gì?", "It's a/an + danh từ.", "It's a nose.", "Đây là cái mũi."], ["Touch your head, please!", "Hãy chạm vào đầu của bạn nào!", "OK, I touch my head.", "OK, I touch my head.", "Vâng, tớ chạm vào đầu rồi."], ["Open your mouth, please!", "Hãy há miệng ra nào!", "Ah, like this?", "Ah, like this?", "A, như thế này ạ?"], ["What's your hobby?", "Sở thích của bạn là gì?", "I like + V-ing / It's + V-ing.", "I like swimming and singing.", "Tớ thích bơi lội và ca hát."], ["Do you like cooking?", "Bạn có thích nấu ăn không?", "Yes, I do. / No, I don't.", "Yes, I do. Cooking is fun.", "Có, nấu ăn vui lắm."], ["What does your sister like doing?", "Chị gái bạn thích làm gì?", "She likes + V-ing.", "She likes reading and painting.", "Chị ấy thích đọc sách và vẽ."], ["Is that our library?", "Kia có phải thư viện trường mình không?", "Yes, it is. / No, it isn't.", "Yes, it is. It's very quiet.", "Đúng rồi, thư viện yên tĩnh lắm."], ["Let's go to the computer room.", "Chúng mình cùng đến phòng tin học nhé.", "OK, let's go.", "OK, let's go.", "Được thôi, chúng mình đi nào."], ["Let's go to the gym!", "Chúng mình cùng đến phòng thể chất đi!", "Great! Let's play sports.", "Great! Let's play sports.", "Tuyệt! Đi chơi thể thao thôi."], ["Where is the art room?", "Phòng mỹ thuật ở đâu vậy?", "It's on the + tầng.", "It's on the second floor.", "Nó ở trên tầng hai."], ["Do you have a school bag?", "Bạn có cặp sách không?", "Yes, I do. / No, I don't.", "Yes, I have a new school bag.", "Có, tớ có cặp sách mới."], ["Do you have an eraser?", "Bạn có cục tẩy nào không?", "Yes, I do. / No, I don't.", "Yes, here you are.", "Có, của bạn đây."], ["What colour is your pencil case?", "Hộp bút của bạn màu gì?", "It's + màu sắc.", "It's orange and green.", "Nó có màu cam và xanh lá."], ["What colour are your school things?", "Đồ dùng học tập của bạn màu gì?", "They're + màu sắc.", "They're blue and yellow.", "Chúng có màu xanh dương và vàng."], ["What do you do at break time?", "Bạn làm gì vào giờ ra chơi?", "I play + môn thể thao/hoạt động.", "I play badminton and chess.", "Tớ chơi cầu lông và cờ vua."], ["Do you play football at break time?", "Bạn có chơi bóng đá giờ ra chơi không?", "Yes, I do. / No, I don't.", "Yes, I play with my classmates.", "Có, tớ chơi với bạn cùng lớp."], ["What are they doing at break time?", "Các bạn ấy đang làm gì giờ ra chơi?", "They're + V-ing.", "They're skipping and skating.", "Các bạn ấy đang nhảy dây và trượt patin."], ["Who's that man?", "Người đàn ông kia là ai vậy?", "He's my + người thân.", "He's my uncle.", "Chú ấy là chú của tớ."], ["How old is your brother?", "Anh/em trai của bạn bao nhiêu tuổi?", "He's + số tuổi.", "He's twelve years old.", "Anh ấy mười hai tuổi."], ["What's your mother's job?", "Mẹ của bạn làm nghề gì?", "She's a/an + nghề nghiệp.", "She's a nurse.", "Mẹ tớ là y tá."], ["What does your father do?", "Bố của bạn làm nghề gì?", "He's a/an + nghề nghiệp.", "He's a driver.", "Bố tớ là tài xế."], ["Where is the living room?", "Phòng khách ở đâu vậy?", "It's here / over there.", "It's here. Come in please.", "Nó ở đây. Mời bạn vào."], ["Where are the lamps?", "Những chiếc đèn bàn ở đâu?", "They're on + đồ vật.", "They're on the table.", "Chúng ở trên bàn."], ["Are there any posters in your room?", "Có bức áp phích nào trong phòng bạn không?", "Yes, there are. / No, there aren't.", "Yes, there are two posters.", "Có, có hai bức áp phích."], ["How many bedrooms are there in your house?", "Nhà bạn có bao nhiêu phòng ngủ?", "There are + số lượng.", "There are three bedrooms.", "Có ba phòng ngủ."], ["Would you like some water?", "Bạn có muốn uống chút nước không?", "Yes, please. / No, thanks.", "Yes, please.", "Có, làm ơn."], ["What would you like to eat?", "Bạn muốn ăn gì nào?", "I'd like some + đồ ăn.", "I'd like some bread and eggs.", "Tớ muốn ăn bánh mì và trứng."], ["Do you have any pets?", "Bạn có nuôi thú cưng nào không?", "Yes, I do. I have + thú cưng.", "Yes, I have two rabbits.", "Có, tớ nuôi hai chú thỏ."], ["How many parrots do you have?", "Bạn có bao nhiêu con vẹt?", "I have + số lượng.", "I have three colourful parrots.", "Tớ có ba chú vẹt sặc sỡ."], ["Where are your goldfish?", "Những chú cá vàng của bạn ở đâu?", "They're in + vị trí.", "They're in the fish tank.", "Chúng ở trong bể cá."], ["What toys do you like?", "Bạn thích đồ chơi gì?", "I like + đồ chơi.", "I like robots and planes.", "Tớ thích người máy và máy bay."]], "4": [["Where are you from?", "Bạn đến từ nước nào?", "I'm from + tên nước.", "I'm from Vietnam.", "Tớ đến từ Việt Nam."], ["Where is he from?", "Cậu ấy đến từ nước nào?", "He's from + tên nước.", "He's from America.", "Cậu ấy đến từ nước Mỹ."], ["Where is she from?", "Cô ấy đến từ đâu?", "She's from + tên nước.", "She's from Australia.", "Cô ấy đến từ nước Úc."], ["What nationality are you?", "Bạn mang quốc tịch gì?", "I'm + quốc tịch.", "I'm Vietnamese.", "Tớ là người Việt Nam."], ["What time is it now?", "Bây giờ là mấy giờ rồi?", "It's + giờ.", "It's seven fifteen.", "Bây giờ là 7 giờ 15 phút."], ["What time do you get up?", "Bạn thức dậy lúc mấy giờ?", "I get up at + giờ.", "I get up at six o'clock.", "Tớ thức dậy lúc 6 giờ đúng."], ["What time do you have breakfast?", "Bạn ăn sáng lúc mấy giờ?", "I have breakfast at + giờ.", "I have breakfast at six thirty.", "Tớ ăn sáng lúc 6 giờ 30."], ["What time do you go to bed?", "Bạn đi ngủ lúc mấy giờ?", "I go to bed at + giờ.", "I go to bed at nine thirty.", "Tớ đi ngủ lúc 9 giờ 30 tối."], ["What day is it today?", "Hôm nay là thứ mấy?", "It's + thứ trong tuần.", "It's Wednesday.", "Hôm nay là Thứ Tư."], ["What do you do on Mondays?", "Bạn làm gì vào các ngày Thứ Hai?", "I + hoạt động.", "I study at school.", "Tớ học ở trường."], ["What do you do at the weekend?", "Bạn làm gì vào cuối tuần?", "I + hoạt động.", "I visit my grandparents.", "Tớ đi thăm ông bà."], ["When is your birthday?", "Sinh nhật của bạn là khi nào?", "It's in + tháng.", "It's in October.", "Sinh nhật tớ vào tháng Mười."], ["What do you want to drink?", "Bạn muốn uống gì nào?", "I want some + đồ uống.", "I want some lemonade.", "Tớ muốn uống nước chanh."], ["Can you ride a horse?", "Bạn có biết cưỡi ngựa không?", "Yes, I can. / No, I can't.", "No, I can't, but I can ride a bike.", "Không, nhưng tớ biết đi xe đạp."], ["Can she play the guitar?", "Cô ấy có biết chơi đàn ghi-ta không?", "Yes, she can. / No, she can't.", "Yes, she can play very well.", "Có, cô ấy chơi rất hay."], ["Where is your school?", "Trường của bạn nằm ở đâu?", "It's in + tên đường/làng.", "It's in Nguyen Trai Street.", "Trường tớ ở đường Nguyễn Trãi."], ["How many buildings are there at your school?", "Trường bạn có mấy tòa nhà?", "There are + số lượng.", "There are three tall buildings.", "Có ba tòa nhà cao tầng."], ["What subjects do you have today?", "Hôm nay bạn có những môn học nào?", "I have + tên các môn.", "I have Maths, Science and English.", "Tớ có Toán, Khoa học và Tiếng Anh."], ["When do you have Music?", "Khi nào bạn có môn Âm nhạc?", "I have it on + thứ.", "I have it on Tuesday and Friday.", "Tớ có vào Thứ Ba và Thứ Sáu."], ["What's your favourite subject?", "Môn học yêu thích của bạn là gì?", "It's + tên môn học.", "It's Science.", "Đó là môn Khoa học."], ["Why do you like English?", "Tại sao bạn thích môn Tiếng Anh?", "Because I want to + lý do.", "Because I want to be an English teacher.", "Vì tớ muốn làm giáo viên Tiếng Anh."], ["Were you at the beach yesterday?", "Hôm qua bạn có ở bãi biển không?", "Yes, I was. / No, I wasn't.", "Yes, I was there with my family.", "Có, tớ ở đó cùng gia đình."], ["Where were you last summer?", "Mùa hè trước bạn đã ở đâu?", "I was at/in + địa điểm.", "I was at the campsite.", "Tớ đã ở khu cắm trại."], ["What did you do at the campsite?", "Bạn đã làm gì ở khu cắm trại?", "I + động từ quá khứ.", "I danced around the campfire.", "Tớ đã nhảy múa quanh lửa trại."], ["What does your father do?", "Bố của bạn làm nghề gì?", "He's a/an + nghề nghiệp.", "He's a doctor.", "Bố tớ là bác sĩ."], ["Where does a nurse work?", "Y tá làm việc ở đâu?", "A nurse works in a + nơi làm việc.", "A nurse works in a hospital.", "Y tá làm việc ở bệnh viện."], ["Where does a farmer work?", "Nông dân làm việc ở đâu?", "A farmer works on a + nơi làm việc.", "A farmer works on a farm.", "Nông dân làm việc trên cánh đồng."], ["What does your sister look like?", "Chị gái bạn trông như thế nào?", "She's + vóc dáng / She has + đặc điểm.", "She's tall and has long hair.", "Chị ấy cao và có mái tóc dài."], ["Does he have big eyes?", "Cậu ấy có đôi mắt to phải không?", "Yes, he does. / No, he doesn't.", "Yes, he has big round eyes.", "Đúng rồi, cậu ấy có mắt to tròn."], ["When do you watch TV?", "Bạn xem ti vi vào lúc nào?", "I watch TV in the + buổi.", "I watch TV in the evening.", "Tớ xem ti vi vào buổi tối."], ["What do you do in the morning?", "Bạn làm gì vào buổi sáng?", "I + hoạt động buổi sáng.", "I clean the floor and wash dishes.", "Tớ lau nhà và rửa bát."], ["What was the weather like yesterday?", "Thời tiết hôm qua như thế nào?", "It was + tính từ thời tiết.", "It was sunny and windy.", "Hôm qua trời nắng và có gió."], ["Do you want to go to the bakery?", "Bạn có muốn đi đến tiệm bánh không?", "Great! Let's go.", "Great! Let's go. I want some bread.", "Tuyệt! Đi thôi, tớ muốn mua bánh mì."], ["Excuse me, where's the bookshop?", "Xin lỗi, hiệu sách ở đâu ạ?", "Go straight and turn + hướng.", "Go straight and turn left.", "Đi thẳng rồi rẽ trái nhé."], ["How can I get to the supermarket?", "Tôi đi đến siêu thị bằng cách nào?", "Turn right at the + vị trí.", "Turn right at the traffic lights.", "Rẽ phải ở chỗ đèn giao thông."], ["How much is this T-shirt?", "Chiếc áo phông này giá bao nhiêu?", "It's + số tiền.", "It's eighty thousand dong.", "Nó có giá 80 nghìn đồng."], ["How much are those shoes?", "Đôi giày kia giá bao nhiêu tiền?", "They're + số tiền.", "They're two hundred thousand dong.", "Chúng có giá 200 nghìn đồng."], ["Why do you want to go to the zoo?", "Tại sao bạn muốn đi sở thú?", "Because I want to see + con vật.", "Because I want to see giraffes and pandas.", "Vì tớ muốn ngắm hươu cao cổ và gấu trúc."], ["What are the peacocks doing?", "Những con công đang làm gì thế?", "They're + V-ing.", "They're dancing beautifully.", "Chúng đang múa rất đẹp."], ["Do you like kangaroos?", "Bạn có thích chuột túi không?", "Yes, I do. They jump fast.", "Yes, I do. They jump fast.", "Có, chúng nhảy rất nhanh."], ["What are you doing now?", "Bây giờ bạn đang làm gì thế?", "I'm + V-ing.", "I'm putting up a tent.", "Tớ đang dựng lều trại."], ["Are you taking photos?", "Bạn đang chụp ảnh phải không?", "Yes, I am.", "Yes, I am taking photos of waterfalls.", "Đúng vậy, tớ đang chụp ảnh thác nước."], ["Is it noisy in the city?", "Ở thành phố có ồn ào không?", "Yes, it is. It's busy and noisy.", "Yes, it is. It's busy and noisy.", "Có, thành phố rất nhộn nhịp và ồn ào."], ["What is life like in the countryside?", "Cuộc sống ở nông thôn thế nào?", "It's + tính từ.", "It's quiet and peaceful.", "Ở đó yên tĩnh và thanh bình."], ["Have a wonderful summer holiday!", "Chúc bạn có kỳ nghỉ hè tuyệt vời!", "Thank you! You too.", "Thank you! You too.", "Cảm ơn bạn! Bạn cũng vậy nhé."]], "5": [["Can you tell me about yourself?", "Bạn có thể kể về bản thân mình không?", "I'm in Class + lớp + and live in + nơi ở.", "I'm in Class 5A and live in Ha Noi.", "Tớ học lớp 5A và sống ở Hà Nội."], ["What's your address?", "Địa chỉ nhà bạn ở đâu?", "It's + số nhà, tên đường.", "It's 15 Le Loi Street.", "Nhà tớ ở số 15 đường Lê Lợi."], ["What's your flat like?", "Căn hộ của bạn trông thế nào?", "It's + tính từ mô tả.", "It's big, modern and comfortable.", "Nó rộng, hiện đại và thoải mái."], ["Where do you live?", "Bạn sống ở đâu?", "I live in + tòa nhà/ngôi làng.", "I live in Flat 10, Green Tower.", "Tớ sống ở căn hộ 10, Tháp Xanh."], ["What nationality is your new friend?", "Bạn mới của bạn mang quốc tịch gì?", "He's / She's + quốc tịch.", "She's Japanese.", "Bạn ấy là người Nhật Bản."], ["What's he like?", "Cậu ấy có tính cách như thế nào?", "He's + tính từ tính cách.", "He's active and clever.", "Cậu ấy năng động và thông minh."], ["What's your best friend like?", "Bạn thân của bạn tính tình thế nào?", "She's + tính từ tính cách.", "She's friendly and helpful.", "Bạn ấy thân thiện và hay giúp đỡ."], ["What do you like doing in your free time?", "Bạn thích làm gì vào thời gian rảnh?", "I like + V-ing.", "I like playing the violin.", "Tớ thích chơi đàn vi-ô-lông."], ["What do you do at the weekend?", "Bạn thường làm gì vào cuối tuần?", "I usually + hoạt động.", "I usually go hiking and read comics.", "Tớ thường đi leo núi và đọc truyện tranh."], ["What would you like to be in the future?", "Tương lai bạn muốn làm nghề gì?", "I'd like to be a/an + nghề nghiệp.", "I'd like to be an architect.", "Tớ muốn trở thành kiến trúc sư."], ["Why would you like to be a firefighter?", "Tại sao bạn muốn làm lính cứu hỏa?", "Because I'd like to + lý do.", "Because I'd like to save people.", "Vì tớ muốn cứu giúp mọi người."], ["Why would she like to be a writer?", "Tại sao cô ấy muốn làm nhà văn?", "Because she'd like to + lý do.", "Because she'd like to write stories for kids.", "Vì cô ấy muốn viết truyện cho thiếu nhi."], ["Where is the music room?", "Phòng âm nhạc ở đâu vậy?", "It's on the + tầng.", "It's on the third floor.", "Nó ở trên tầng ba."], ["Could you tell me the way to the library?", "Bạn chỉ giúp tớ đường đến thư viện được không?", "Go past the + địa điểm + and turn + hướng.", "Go past the gym and turn right.", "Đi qua phòng thể chất rồi rẽ phải."], ["What school activity does he like?", "Cậu ấy thích hoạt động trường học nào?", "He likes + hoạt động.", "He likes doing science projects.", "Cậu ấy thích làm dự án khoa học."], ["Why does she like solving maths problems?", "Tại sao cô ấy thích giải toán?", "Because she thinks it's + tính từ.", "Because she thinks it's interesting.", "Vì cô ấy thấy nó rất thú vị."], ["Where are the crayons?", "Những chiếc bút sáp màu ở đâu?", "They're + giới từ vị trí.", "They're beside the pencil case.", "Chúng ở bên cạnh hộp bút."], ["Whose glue stick is this?", "Thỏi hồ dán này của ai vậy?", "It's + đại từ sở hữu.", "It's mine / It's Lan's.", "Nó là của tớ / của Lan."], ["Were you at the aquarium yesterday?", "Hôm qua bạn có ở thủy cung không?", "Yes, we were. / No, we weren't.", "Yes, we were. We saw sharks and dolphins.", "Có, chúng tớ đã xem cá mập và cá heo."], ["What did you do on your school trip?", "Bạn đã làm gì trong chuyến tham quan trường?", "We + động từ quá khứ.", "We visited the old pagoda and museum.", "Chúng tớ đã thăm chùa cổ và bảo tàng."], ["Did you go to Hoan Kiem Lake?", "Bạn có đi Hồ Hoàn Kiếm không?", "Yes, I did. / No, I didn't.", "Yes, I did. It was peaceful.", "Có, nơi đó rất yên bình."], ["What did your family do at Tet?", "Gia đình bạn đã làm gì vào dịp Tết?", "We + động từ quá khứ.", "We decorated the house and watched fireworks.", "Chúng tớ trang trí nhà và xem pháo hoa."], ["Where did you go for Tet holiday?", "Bạn đã đi đâu vào kỳ nghỉ Tết?", "I went to + địa điểm.", "I went to my grandparents' hometown.", "Tớ đã về quê ông bà."], ["What will you do on Children's Day?", "Bạn sẽ làm gì vào Ngày Quốc tế Thiếu nhi?", "We'll + động từ nguyên mẫu.", "We'll sing, dance and have a party.", "Chúng tớ sẽ hát, múa và mở tiệc."], ["When is Teachers' Day in Vietnam?", "Ngày Nhà giáo Việt Nam là khi nào?", "It's on November twentieth.", "It's on November twentieth.", "Vào ngày 20 tháng 11."], ["What food and drinks will you have at the party?", "Bạn sẽ có đồ ăn thức uống gì ở bữa tiệc?", "We'll have + món ăn/đồ uống.", "We'll have fruit juice, pizza and cakes.", "Chúng tớ sẽ có nước ép, pizza và bánh ngọt."], ["How does she stay healthy?", "Cô ấy giữ gìn sức khỏe bằng cách nào?", "She + thói quen tốt.", "She does morning exercise every day.", "Cô ấy tập thể dục buổi sáng mỗi ngày."], ["How often do you eat vegetables?", "Bạn có thường xuyên ăn rau xanh không?", "Every day / Three times a week.", "I eat vegetables every day.", "Tớ ăn rau xanh mỗi ngày."], ["What's the matter with you?", "Bạn bị làm sao thế?", "I have a + tên bệnh.", "I have a headache and a fever.", "Tớ bị đau đầu và sốt."], ["I have a bad toothache.", "Tớ bị đau răng dữ dội quá.", "You should + lời khuyên sức khỏe.", "You should go to the dentist.", "Bạn nên đi khám nha sĩ đi."], ["She has a sore throat.", "Cô ấy bị đau họng rồi.", "She shouldn't + điều cần tránh.", "She shouldn't eat ice cream.", "Cô ấy không nên ăn kem."], ["What's the weather like in Ha Noi in winter?", "Thời tiết Hà Nội vào mùa đông thế nào?", "It's usually + thời tiết.", "It's usually cold and cloudy.", "Trời thường lạnh và nhiều mây."], ["What do you usually wear in summer?", "Bạn thường mặc gì vào mùa hè?", "I usually wear + trang phục.", "I usually wear a T-shirt and shorts.", "Tớ thường mặc áo phông và quần đùi."], ["Who are the main characters in the story?", "Các nhân vật chính trong truyện là ai?", "They're + tên nhân vật.", "They're Snow White and seven dwarfs.", "Đó là Bạch Tuyết và bảy chú lùn."], ["How did the tortoise run in the race?", "Chú rùa đã chạy thế nào trong cuộc đua?", "He ran slowly but steadily.", "He ran slowly but steadily.", "Chú chạy chậm nhưng rất kiên trì."], ["Which place would you like to visit?", "Bạn muốn đi thăm địa điểm nào?", "I'd like to visit + địa danh.", "I'd like to visit Hoi An Ancient Town.", "Tớ muốn đi thăm Phố cổ Hội An."], ["What do you think of Ha Long Bay?", "Bạn nghĩ sao về Vịnh Hạ Long?", "I think it's + tính từ.", "I think it's more attractive than I expected.", "Tớ thấy nó hấp dẫn hơn tớ tưởng."], ["How far is it from Ha Noi to Hue?", "Từ Hà Nội đến Huế bao xa?", "It's about + khoảng cách.", "It's about 660 kilometres.", "Khoảng 660 ki-lô-mét."], ["How can I get to Dragon Bridge?", "Tôi đi đến Cầu Rồng bằng cách nào?", "You can go by + phương tiện.", "You can go by bus or taxi.", "Bạn có thể đi bằng xe buýt hoặc taxi."], ["How long does it take to get to Phu Quoc by plane?", "Đi máy bay ra Phú Quốc mất bao lâu?", "It takes about + thời gian.", "It takes about two hours.", "Mất khoảng hai tiếng đồng hồ."], ["Where are you going to visit this summer?", "Mùa hè này bạn dự định đi thăm đâu?", "I'm going to visit + địa điểm.", "I'm going to visit Phu Quoc Island.", "Tớ dự định đi thăm Đảo Phú Quốc."], ["What are you going to do in Nha Trang?", "Bạn dự định làm gì ở Nha Trang?", "I'm going to + hoạt động.", "I'm going to swim in the sea and eat seafood.", "Tớ dự định tắm biển và ăn hải sản."], ["How can we protect our environment?", "Chúng ta bảo vệ môi trường bằng cách nào?", "We should + hành động xanh.", "We should recycle plastic and plant trees.", "Chúng ta nên tái chế nhựa và trồng cây."], ["Why shouldn't we waste water?", "Tại sao chúng ta không nên lãng phí nước?", "Because clean water is precious.", "Because clean water is precious.", "Vì nguồn nước sạch rất quý giá."], ["What are you going to do after graduation?", "Bạn dự định làm gì sau khi tốt nghiệp Tiểu học?", "I'm going to study at + trường THCS.", "I'm going to study at secondary school.", "Tớ sẽ học tiếp lên trường THCS."], ["How do you practice speaking English?", "Bạn luyện nói tiếng Anh bằng cách nào?", "I + cách học tiếng Anh.", "I speak English with my friends every day.", "Tớ nói tiếng Anh với bạn bè mỗi ngày."], ["How do you learn new vocabulary?", "Bạn học từ vựng mới bằng cách nào?", "I + cách học từ.", "I use flashcards and play word games.", "Tớ dùng thẻ từ vựng và chơi trò ghép chữ."], ["What's your favourite fairy tale?", "Truyện cổ tích yêu thích của bạn là gì?", "It's + tên truyện.", "It's The Story of Mai An Tiem.", "Đó là Sự tích Mai An Tiêm."], ["What lesson did you learn from the story?", "Bạn học được bài học gì từ câu chuyện?", "We should be + đức tính tốt.", "We should be hard-working and brave.", "Chúng ta nên chăm chỉ và dũng cảm."], ["Wishing you great success in secondary school!", "Chúc bạn gặt hái nhiều thành công ở cấp 2 nhé!", "Thank you! I will always try my best.", "Thank you! I will always try my best.", "Cảm ơn bạn! Tớ sẽ luôn cố gắng hết mình."]]};
+
+const ORD_EXTRA = {
+  1: [
+    {emo:"⚽",en:"I have a red ball.",vi:"Tớ có một quả bóng màu đỏ."},
+    {emo:"🐱",en:"The cat is on the bed.",vi:"Con mèo đang ở trên giường."},
+    {emo:"🍎",en:"I like apples and milk.",vi:"Tớ thích táo và sữa."}
+  ],
+  2: [
+    {emo:"🪁",en:"He is flying a kite.",vi:"Cậu ấy đang thả diều."},
+    {emo:"🍕",en:"The pizza is very yummy.",vi:"Bánh pizza rất ngon."},
+    {emo:"🌈",en:"I can see a rainbow.",vi:"Tớ có thể nhìn thấy cầu vồng."}
+  ],
+  3: [
+    {emo:"🏐",en:"I play volleyball at break time.",vi:"Tớ chơi bóng chuyền vào giờ ra chơi."},
+    {emo:"🖍️",en:"What colour are they?",vi:"Chúng có màu gì vậy?"},
+    {emo:"📘",en:"Do you have a Math book?",vi:"Bạn có quyển sách Toán không?"},
+    {emo:"🏛️",en:"Let's go to the library.",vi:"Chúng mình cùng đến thư viện nhé."}
+  ],
+  4: [
+    {emo:"🔬",en:"My favourite subject is Science.",vi:"Môn học yêu thích của tớ là Khoa học."},
+    {emo:"👨‍⚕️",en:"My father is a doctor.",vi:"Bố của tớ là một bác sĩ."},
+    {emo:"🏖️",en:"We were at the beach yesterday.",vi:"Hôm qua chúng tớ đã ở bãi biển."}
+  ],
+  5: [
+    {emo:"🚒",en:"I would like to be a firefighter.",vi:"Tớ muốn trở thành lính cứu hỏa."},
+    {emo:"🏝️",en:"We will visit Phu Quoc Island.",vi:"Chúng tớ sẽ đi thăm Đảo Phú Quốc."},
+    {emo:"🐉",en:"You can go there by bus.",vi:"Bạn có thể đến đó bằng xe buýt."}
+  ]
+};
+
+let curG = 3, curMode = 'list';
+let totalScore = parseInt(localStorage.getItem('tath365_score') || '0', 10);
+document.getElementById('tot-sc').textContent = totalScore;
+document.getElementById('tot-sc-ord').textContent = totalScore;
+
+const PRAISES = ["Way to go!","You did it!","Super star!","Amazing job!","Wonderful!","Fantastic!","Well done!"];
+const randPraise = () => PRAISES[Math.floor(Math.random()*PRAISES.length)];
+const shuf = a => [...a].sort(() => Math.random() - 0.5);
+
+function spk(t,r=0.95){
+  if(!('speechSynthesis'in window)||!t)return;
+  const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  if(isAndroid){
+    const uA=new SpeechSynthesisUtterance(txt);
+    uA.lang='en-US';
+    uA.rate=r;
+    window.speechSynthesis.speak(uA);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';
+  u.rate=r;
+  window.speechSynthesis.speak(u);
+}
+
+function celebrate() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    [[523.25,0,0.2],[659.25,0.15,0.2],[783.99,0.3,0.25],[1046.5,0.48,1.3]].forEach(([f,st,dur]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.2, c.currentTime + st);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + st + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(c.currentTime + st); o.stop(c.currentTime + st + dur + 0.05);
+    });
+  } catch(e) {}
+  const cols = ["#ef4444","#f59e0b","#10b981","#3b82f6","#a855f7","#ec4899"];
+  for (let i = 0; i < 32; i++) {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;width:11px;height:11px;border-radius:50%;pointer-events:none;z-index:9999;left:50%;top:45%;background:" + cols[i%cols.length];
+    document.body.appendChild(d);
+    const a = Math.random()*6.28, r = 90 + Math.random()*220;
+    d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r+40)+'px) scale(0.2)',opacity:0}],{duration:1200,easing:"ease-out"}).onfinish = () => d.remove();
+  }
+}
+
+function setG(g, el) {
+  curG = g;
+  document.querySelectorAll('#g-bar .btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (curMode === 'list') renderList();
+  else if (curMode === 'game') initGame();
+  else initOrd();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+function renderList() {
+  document.getElementById('list-title').textContent = '📖 Mẫu Câu Cần Ghi Nhớ Tiếng Anh Lớp ' + curG;
+  const rows = PAT_DB[curG];
+  document.getElementById('pat-tbody').innerHTML = rows.map((r, i) =>
+        '<tr><td><strong style="color:#1d4ed8;font-size:16px;">' + (i+1) + '. ' + r[0] + '</strong><br>' +
+    '<span style="font-size:13.5px;color:#64748b;">(' + r[1] + ')</span><br>' +
+    '<button class="spk" data-say="' + escHtml(r[0]) + '" onclick="spk(this.dataset.say,0.92)">🔊 Nghe câu hỏi</button></td>' +
+        '<td><strong style="color:#047857;">' + r[2] + '</strong></td>' +
+        '<td><strong style="color:#0f172a;">"' + r[3] + '"</strong><br>' +
+    '<span style="font-size:13.5px;color:#64748b;">(' + r[4] + ')</span><br>' +
+    '<button class="spk ans" data-say="' + escHtml(r[3]) + '" onclick="spk(this.dataset.say,0.92)">🗣️ Nghe trả lời</button></td></tr>'
+  ).join('');
+}
+
+let gmDeck = [], gmLast = "", gmCur = null, gmAns = "", gmAskMode = true, gmDone = false;
+
+function initGame() {
+  gmDeck = [];
+  document.getElementById('gm-info').textContent = '📘 Tiếng Anh Lớp ' + curG;
+  document.getElementById('tot-sc').textContent = totalScore;
+  nextGameQ();
+}
+
+function nextGameQ() {
+  gmDone = false;
+  const full = PAT_DB[curG];
+  if (gmDeck.length === 0) {
+    let f = shuf(full);
+    if (f.length > 1 && f[0][0] === gmLast) f.push(f.shift());
+    gmDeck = f;
+  }
+  const doneCnt = full.length - gmDeck.length + 1;
+  document.getElementById('gm-prog').textContent = 'Câu mới: ' + doneCnt + ' / ' + full.length + ' (Không lặp)';
+  gmCur = gmDeck.shift();
+  gmLast = gmCur[0];
+
+  gmAskMode = Math.random() < 0.5;
+  const others = shuf(full.filter(x => x[0] !== gmCur[0])).slice(0, 2);
+
+  let promptTxt, promptVi, options;
+  if (gmAskMode) {
+    document.getElementById('gm-dir').textContent = "❓ Hiện Câu Hỏi ➔ Bé Chọn Câu Trả Lời Đúng";
+    document.getElementById('gm-dir').style.background = "#7e22ce";
+    promptTxt = gmCur[0]; promptVi = '(' + gmCur[1] + ')'; gmAns = gmCur[3];
+    options = shuf([{txt:gmCur[3],vi:gmCur[4]},{txt:others[0][3],vi:others[0][4]},{txt:others[1][3],vi:others[1][4]}]);
+  } else {
+    document.getElementById('gm-dir').textContent = "💬 Hiện Câu Trả Lời ➔ Bé Tìm Câu Hỏi Đúng";
+    document.getElementById('gm-dir').style.background = "#0284c7";
+    promptTxt = gmCur[3]; promptVi = '(' + gmCur[4] + ')'; gmAns = gmCur[0];
+    options = shuf([{txt:gmCur[0],vi:gmCur[1]},{txt:others[0][0],vi:others[0][1]},{txt:others[1][0],vi:others[1][1]}]);
+  }
+
+  document.getElementById('gm-prompt').textContent = promptTxt;
+  document.getElementById('gm-vi').textContent = promptVi;
+  document.getElementById('gm-spk').dataset.say = promptTxt;
+  document.getElementById('gm-fb').textContent = "";
+
+  document.getElementById('gm-opts').innerHTML = options.map(o =>
+    '<button class="opt-btn" data-val="' + escHtml(o.txt) + '" onclick="checkGame(this)">' +
+        '<div>' + o.txt + '</div><div style="font-size:13px;font-weight:normal;color:#64748b;">' + o.vi + '</div></button>'
+  ).join('');
+  spk(promptTxt, 0.92);
+}
+
+function checkGame(el) {
+  if (gmDone) return;
+  if (el.dataset.val === gmAns) {
+    gmDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore);
+    document.getElementById('tot-sc').textContent = totalScore;
+    document.getElementById('tot-sc-ord').textContent = totalScore;
+    el.classList.add('ok');
+    document.getElementById('gm-fb').style.color = "#16a34a";
+    document.getElementById('gm-fb').textContent = '🎉 Tuyệt vời! Cặp chuẩn: "' + gmCur[0] + '" ➔ "' + gmCur[3] + '"';
+    celebrate(); spk(randPraise() + "  " + gmAns, 0.92);
+  } else {
+    el.classList.add('bad');
+    document.getElementById('gm-fb').style.color = "#dc2626";
+    document.getElementById('gm-fb').textContent = "❌ Chưa khớp rồi, bé đọc kỹ nghĩa tiếng Việt và chọn lại nhé!";
+    spk("Try again!", 0.95);
+  }
+}
+
+let ordDeck = [], ordLast = "", ordTarget = null, ordWords = [], ordPicked = [], ordPunct = ".", ordDone = false;
+
+function getOrdPool() {
+  const fromPat = PAT_DB[curG].map(r => ({emo:"💬", en: r[0], vi: r[1]}));
+  return [...(ORD_EXTRA[curG] || []), ...fromPat];
+}
+
+function initOrd() {
+  ordDeck = [];
+  document.getElementById('ord-info').textContent = '📘 Tiếng Anh Lớp ' + curG;
+  document.getElementById('tot-sc-ord').textContent = totalScore;
+  nextOrdQ();
+}
+
+function nextOrdQ() {
+  ordDone = false;
+  const full = getOrdPool();
+  if (ordDeck.length === 0) {
+    let f = shuf(full);
+    if (f.length > 1 && f[0].en === ordLast) f.push(f.shift());
+    ordDeck = f;
+  }
+  const doneCnt = full.length - ordDeck.length + 1;
+  document.getElementById('ord-prog').textContent = 'Câu mới: ' + doneCnt + ' / ' + full.length + ' (Không lặp)';
+  ordTarget = ordDeck.shift();
+  ordLast = ordTarget.en;
+
+  const raw = ordTarget.en.trim();
+  ordPunct = raw.endsWith('?') ? '?' : '.';
+  const clean = raw.replace(/[.?!]+$/, '');
+  const origWords = clean.split(' ');
+  ordWords = shuf(origWords);
+  if (ordWords.join(' ') === origWords.join(' ') && ordWords.length > 1) ordWords.reverse();
+  ordPicked = [];
+
+  document.getElementById('ord-emo').textContent = ordTarget.emo;
+  document.getElementById('ord-vi').textContent = '(' + ordTarget.vi + ')';
+  document.getElementById('ord-fb').textContent = "";
+  renderOrd();
+}
+
+function renderOrd() {
+  const sBox = document.getElementById('ord-slots');
+  const tBox = document.getElementById('ord-tiles');
+  sBox.innerHTML = ordPicked.map((wIdx, pos) => '<button class="w-chip placed" onclick="unpickOrd(' + pos + ')">' + ordWords[wIdx] + '</button>').join('') + '<span class="end-punc">' + ordPunct + '</span>';
+  tBox.innerHTML = ordWords.map((w, idx) => '<button class="w-chip ' + (ordPicked.includes(idx)?'used':'') + '" onclick="pickOrd(' + idx + ')">' + w + '</button>').join('');
+}
+
+function pickOrd(idx) {
+  if (ordDone || ordPicked.includes(idx)) return;
+  ordPicked.push(idx);
+  renderOrd();
+  if (ordPicked.length === ordWords.length) {
+    const built = ordPicked.map(i => ordWords[i]).join(' ') + ordPunct;
+    if (built === ordTarget.en.trim()) {
+      ordDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore);
+      document.getElementById('tot-sc').textContent = totalScore;
+      document.getElementById('tot-sc-ord').textContent = totalScore;
+      document.getElementById('ord-fb').style.color = "#16a34a";
+      document.getElementById('ord-fb').textContent = '🎉 Tuyệt vời! Câu hoàn chỉnh: "' + ordTarget.en + '"';
+      celebrate(); spk(randPraise() + "  " + ordTarget.en, 0.92);
+    } else {
+      document.getElementById('ord-fb').style.color = "#dc2626";
+      document.getElementById('ord-fb').textContent = "❌ Thứ tự từ chưa đúng rồi, bé chạm vào từ để xếp lại nhé!";
+      spk("Try again!", 0.95);
+    }
+  }
+}
+
+function unpickOrd(pos) { if (ordDone) return; ordPicked.splice(pos, 1); document.getElementById('ord-fb').textContent = ""; renderOrd(); }
+function rstOrd() { if (ordDone) return; ordPicked = []; document.getElementById('ord-fb').textContent = ""; renderOrd(); }
+
+function applyPatHash() {
+  const raw = (window.location.hash || '#list').replace('#', '').split('&')[0].split('?')[0];
+  const m = ['list', 'game', 'ord'].includes(raw) ? raw : 'list';
+  curMode = m;
+  if (typeof gtag === "function") { gtag("event", "page_view", {page_path: "/mau-cau-" + m, page_title: "Mau Cau: " + m}); }
+  document.querySelectorAll('.top-nav a').forEach(a => a.classList.remove('cur-page'));
+  const nv = document.getElementById('nav-pat-' + m);
+  if (nv) nv.classList.add('cur-page');
+  document.getElementById('sec-list').style.display = m === 'list' ? 'block' : 'none';
+  document.getElementById('sec-game').style.display = m === 'game' ? 'block' : 'none';
+  document.getElementById('sec-ord').style.display = m === 'ord' ? 'block' : 'none';
+  if (m === 'list') {
+    document.getElementById('page-h1').textContent = "💬 Mẫu Câu Cần Ghi Nhớ (Lớp 1 – Lớp 5)";
+    renderList();
+  } else if (m === 'game') {
+    document.getElementById('page-h1').textContent = "🎯 Trò Chơi Ghép Câu Hỏi & Đáp (Lớp 1 – Lớp 5)";
+    initGame();
+  } else {
+    document.getElementById('page-h1').textContent = "🧩 Trò Chơi Sắp Xếp Từ Thành Câu (Lớp 1 – Lớp 5)";
+    initOrd();
+  }
+}
+window.addEventListener('hashchange', applyPatHash);
+applyPatHash();
+    </script>
+    </body>
+    </html>
