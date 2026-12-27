@@ -254,10 +254,8 @@ async function submitRegister(){
   if(!name){ errEl.textContent = 'Bé hãy nhập Tên hoặc Nickname nhé!'; return; }
   btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra tên...';
   try{
-    const res = await fetch(CLOUD_API, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'register', name: name, grade: grade, zalo: '', devId: getDeviceId() })
-    });
+    const qReg = CLOUD_API + '?action=register&name=' + encodeURIComponent(name) + '&grade=' + encodeURIComponent(grade) + '&devId=' + encodeURIComponent(getDeviceId());
+    const res = await fetch(qReg);
     const data = await res.json();
     if(!data.ok){
       errEl.textContent = '❌ ' + (data.msg || 'Tên đã tồn tại, bé chọn tên khác nhé!');
@@ -287,10 +285,8 @@ async function syncCloudScore(pts){
   saveProfiles(list);
   renderProfileBar();
   try{
-    const res = await fetch(CLOUD_API, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'add', name: u.name, grade: u.grade || '3', zalo: '', devId: getDeviceId(), pts: pts })
-    });
+    const qAdd = CLOUD_API + '?action=add&name=' + encodeURIComponent(u.name) + '&grade=' + encodeURIComponent(u.grade || '3') + '&devId=' + encodeURIComponent(getDeviceId()) + '&pts=' + encodeURIComponent(pts);
+    const res = await fetch(qAdd);
     const data = await res.json();
     if(data.ok && typeof data.score === 'number'){
       u.score = data.score;
