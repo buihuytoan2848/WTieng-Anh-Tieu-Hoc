@@ -42,7 +42,13 @@
   .opt-btn.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
   .ad { background: transparent; min-height: 0; margin: 6px 0; }
   footer { text-align: center; padding: 16px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 22px; background: #fff; }
-    </style>
+      .ord-box { min-height: 54px; border: 3px dashed #0284c7; border-radius: 14px; background: #f0f9ff; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 12px auto; max-width: 640px; }
+  .ord-bank { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px auto; max-width: 640px; }
+  .w-chip { background: #2563eb; color: #fff; border: none; padding: 9px 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; transition: 0.12s; }
+  .w-chip.placed { background: #059669; box-shadow: 0 3px 0 #065f46; }
+  .w-chip.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
+  .end-punc { font-size: 26px; font-weight: bold; color: #dc2626; margin-left: 4px; }
+</style>
     </head>
     <body>
 <div class="top-nav">
@@ -71,6 +77,7 @@
   <div class="bar" id="m-bar">
     <button class="btn active" id="btn-list" onclick="setMode('list',this)">📖 Bảng Mẫu Câu Cần Ghi Nhớ</button>
     <button class="btn game" id="btn-game" onclick="setMode('game',this)">🎯 Trò Chơi Ghép Câu Hỏi &amp; Đáp (2 Chiều)</button>
+    <button class="btn" style="background:#0284c7;border-color:#0369a1;color:#fff;" id="btn-ord" onclick="setMode('ord',this)">🧩 Sắp Xếp Từ Thành Câu</button>
       </div>
 
   <div class="ad" id="adsense-pat-top"></div>
@@ -110,6 +117,25 @@
     <div id="gm-fb" style="font-weight:bold;min-height:26px;font-size:16.5px;"></div>
     <div class="opt-list" id="gm-opts"></div>
     <button class="spk" style="background:#7e22ce;padding:10px 22px;font-size:15px;" onclick="nextGameQ()">➡️ Câu tiếp theo</button>
+      </div>
+
+    <div id="sec-ord" class="card" style="display:none;text-align:center;">
+    <div style="display:flex;justify-content:space-between;background:#e0f2fe;padding:8px 14px;border-radius:10px;font-weight:bold;color:#0369a1;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+      <span id="ord-info">✏️ Lớp 3</span>
+      <span id="ord-prog">Câu mới: 1 / 10 (Không lặp)</span>
+      <span>⭐ Tổng điểm bé: <strong id="tot-sc-ord">0</strong></span>
+        </div>
+    <div id="ord-emo" style="font-size:64px;margin:6px 0;">🏐</div>
+    <div id="ord-vi" style="font-size:17px;font-weight:bold;color:#1e3a8a;margin-bottom:6px;">(Tớ chơi bóng chuyền vào giờ ra chơi.)</div>
+    <p style="font-size:13.5px;color:#64748b;margin:4px 0;">Chạm từng thẻ từ bên dưới để xếp thành câu hoàn chỉnh (Chạm từ đã xếp để trả lại):</p>
+    <div class="ord-box" id="ord-slots"></div>
+    <div id="ord-fb" style="font-weight:bold;min-height:26px;font-size:16.5px;"></div>
+    <div class="ord-bank" id="ord-tiles"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+      <button class="spk" style="background:#dc2626;" onclick="rstOrd()">↺ Xóa xếp lại</button>
+      <button class="spk" style="background:#d97706;" onclick="spk(ordTarget.en,0.9)">🔊 Nghe gợi ý</button>
+      <button class="spk" style="background:#0284c7;" onclick="nextOrdQ()">➡️ Câu tiếp theo</button>
+        </div>
       </div>
 
   <div class="ad" id="adsense-pat-bottom"></div>
@@ -212,8 +238,125 @@ function setG(g, el) {
   curG = g;
   document.querySelectorAll('#g-bar .btn').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
-  if (curMode === 'list') renderList();
-  else initGame();
+  if (curMode === 'list') 
+const ORD_EXTRA = {
+  1: [
+    {emo:"⚽",en:"I have a red ball.",vi:"Tớ có một quả bóng màu đỏ."},
+    {emo:"🐱",en:"The cat is on the bed.",vi:"Con mèo đang ở trên giường."},
+    {emo:"🍎",en:"I like apples and milk.",vi:"Tớ thích táo và sữa."}
+  ],
+  2: [
+    {emo:"🪁",en:"He is flying a kite.",vi:"Cậu ấy đang thả diều."},
+    {emo:"🍕",en:"The pizza is very yummy.",vi:"Bánh pizza rất ngon."},
+    {emo:"🌈",en:"I can see a rainbow.",vi:"Tớ có thể nhìn thấy cầu vồng."}
+  ],
+  3: [
+    {emo:"🏐",en:"I play volleyball at break time.",vi:"Tớ chơi bóng chuyền vào giờ ra chơi."},
+    {emo:"🖍️",en:"What colour are they?",vi:"Chúng có màu gì vậy?"},
+    {emo:"📘",en:"Do you have a Math book?",vi:"Bạn có quyển sách Toán không?"},
+    {emo:"🏛️",en:"Let's go to the library.",vi:"Chúng mình cùng đến thư viện nhé."}
+  ],
+  4: [
+    {emo:"🔬",en:"My favourite subject is Science.",vi:"Môn học yêu thích của tớ là Khoa học."},
+    {emo:"👨‍⚕️",en:"My father is a doctor.",vi:"Bố của tớ là một bác sĩ."},
+    {emo:"🏖️",en:"We were at the beach yesterday.",vi:"Hôm qua chúng tớ đã ở bãi biển."}
+  ],
+  5: [
+    {emo:"🚒",en:"I would like to be a firefighter.",vi:"Tớ muốn trở thành lính cứu hỏa."},
+    {emo:"🏝️",en:"We will visit Phu Quoc Island.",vi:"Chúng tớ sẽ đi thăm Đảo Phú Quốc."},
+    {emo:"🐉",en:"You can go there by bus.",vi:"Bạn có thể đến đó bằng xe buýt."}
+  ]
+};
+
+let ordDeck = [], ordLast = "", ordTarget = null, ordWords = [], ordPicked = [], ordPunct = ".", ordDone = false;
+
+function getOrdPool() {
+  const fromPat = PAT_DB[curG].map(r => ({emo:"💬", en: r[0], vi: r[1]}));
+  return [...(ORD_EXTRA[curG] || []), ...fromPat];
+}
+
+function initOrd() {
+  ordDeck = [];
+  document.getElementById('ord-info').textContent = `📘 Tiếng Anh Lớp ${curG}`;
+  document.getElementById('tot-sc-ord').textContent = totalScore;
+  nextOrdQ();
+}
+
+function nextOrdQ() {
+  ordDone = false;
+  const full = getOrdPool();
+  if (ordDeck.length === 0) {
+    let f = shuf(full);
+    if (f.length > 1 && f[0].en === ordLast) f.push(f.shift());
+    ordDeck = f;
+  }
+  const doneCnt = full.length - ordDeck.length + 1;
+  document.getElementById('ord-prog').textContent = `Câu mới: ${doneCnt} / ${full.length} (Không lặp)`;
+  ordTarget = ordDeck.shift();
+  ordLast = ordTarget.en;
+
+  const raw = ordTarget.en.trim();
+  ordPunct = raw.endsWith('?') ? '?' : '.';
+  const clean = raw.replace(/[.?!]+$/, '');
+  const origWords = clean.split(' ');
+  ordWords = shuf(origWords);
+  if (ordWords.join(' ') === origWords.join(' ') && ordWords.length > 1) ordWords.reverse();
+  ordPicked = [];
+
+  document.getElementById('ord-emo').textContent = ordTarget.emo;
+  document.getElementById('ord-vi').textContent = `(${ordTarget.vi})`;
+  document.getElementById('ord-fb').textContent = "";
+  renderOrd();
+}
+
+function renderOrd() {
+  const sBox = document.getElementById('ord-slots');
+  const tBox = document.getElementById('ord-tiles');
+  sBox.innerHTML = ordPicked.map((wIdx, pos) => `<button class="w-chip placed" onclick="unpickOrd(${pos})">${ordWords[wIdx]}</button>`).join('') + `<span class="end-punc">${ordPunct}</span>`;
+  tBox.innerHTML = ordWords.map((w, idx) => `<button class="w-chip ${ordPicked.includes(idx)?'used':''}" onclick="pickOrd(${idx})">${w}</button>`).join('');
+}
+
+function pickOrd(idx) {
+  if (ordDone || ordPicked.includes(idx)) return;
+  ordPicked.push(idx);
+  renderOrd();
+  if (ordPicked.length === ordWords.length) {
+    const built = ordPicked.map(i => ordWords[i]).join(' ') + ordPunct;
+    if (built === ordTarget.en.trim()) {
+      ordDone = true;
+      totalScore += 10;
+      localStorage.setItem('tath365_score', totalScore);
+      document.getElementById('tot-sc').textContent = totalScore;
+      document.getElementById('tot-sc-ord').textContent = totalScore;
+      document.getElementById('ord-fb').style.color = "#16a34a";
+      document.getElementById('ord-fb').textContent = `🎉 Tuyệt vời! Câu hoàn chỉnh: "${ordTarget.en}"`;
+      celebrate();
+      spk(randPraise() + "  " + ordTarget.en, 0.92, 1.2);
+    } else {
+      document.getElementById('ord-fb').style.color = "#dc2626";
+      document.getElementById('ord-fb').textContent = "❌ Thứ tự từ chưa đúng rồi, bé chạm vào từ để xếp lại nhé!";
+      spk("Try again!", 0.95, 1.0);
+    }
+  }
+}
+
+function unpickOrd(pos) {
+  if (ordDone) return;
+  ordPicked.splice(pos, 1);
+  document.getElementById('ord-fb').textContent = "";
+  renderOrd();
+}
+
+function rstOrd() {
+  if (ordDone) return;
+  ordPicked = [];
+  document.getElementById('ord-fb').textContent = "";
+  renderOrd();
+}
+
+renderList();
+  else if (curMode === 'game') initGame();
+  else initOrd();
 }
 
 function setMode(m, el) {
@@ -222,8 +365,10 @@ function setMode(m, el) {
   if (el) el.classList.add('active');
   document.getElementById('sec-list').style.display = m === 'list' ? 'block' : 'none';
   document.getElementById('sec-game').style.display = m === 'game' ? 'block' : 'none';
+  document.getElementById('sec-ord').style.display = m === 'ord' ? 'block' : 'none';
   if (m === 'list') renderList();
-  else initGame();
+  else if (m === 'game') initGame();
+  else initOrd();
 }
 
 function escHtml(str) {
