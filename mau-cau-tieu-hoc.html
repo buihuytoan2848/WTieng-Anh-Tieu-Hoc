@@ -230,79 +230,35 @@ const randPraise = () => PRAISES[Math.floor(Math.random()*PRAISES.length)];
 const shuf = a => [...a].sort(() => Math.random() - 0.5);
 
 window._utt = null;
-let spkAudio = new Audio(), spkTimer = null, audioUnlocked = false;
-function unlockMobileAudio(){
-  if(audioUnlocked) return;
-  audioUnlocked = true;
-  try{
-    spkAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
-    spkAudio.play().then(()=>{ spkAudio.pause(); }).catch(()=>{});
-  }catch(e){}
-}
-document.addEventListener('touchstart', unlockMobileAudio, {once:true, passive:true});
-document.addEventListener('click', unlockMobileAudio, {once:true, passive:true});
-
-function playAndroidMp3(txt, r){
-  try{
-    spkAudio.pause();
-    const clean = txt.replace(/\s+/g, ' ').trim();
-    if(!clean) return;
-    const singleWord = clean.replace(/^Number (?:one|two|three|four)\.\s*/i,'').replace(/[.?!]+$/,'').trim().toLowerCase();
-    const u1 = "https://youdao.com" + encodeURIComponent(clean);
-    const u2 = "https://dictionaryapi.dev" + encodeURIComponent(singleWord) + "-us.mp3";
-    spkAudio.onerror = function(){
-      spkAudio.onerror = null;
-      if(singleWord && !singleWord.includes(' ')){
-        spkAudio.src = u2;
-        spkAudio.load();
-        spkAudio.play().catch(()=>{});
-      }
-    };
-    spkAudio.src = u1;
-    spkAudio.playbackRate = r < 0.8 ? 0.82 : 1.0;
-    spkAudio.load();
-    spkAudio.play().catch(()=>{});
-  }catch(e){}
-}
-
 function spk(t, r=0.92, p=1.0){
-  if(!t) return;
-  clearTimeout(spkTimer);
-  try{ spkAudio.pause(); }catch(e){}
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if(!('speechSynthesis' in window) || !t) return;
+  const isMobile = /Android|iPad|iPhone|iPod/i.test(navigator.userAgent);
   const m = t.match(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i);
-  const speakText = m ? (m[1] + " , , " + m[2]) : t;
-
-  if(isAndroid){
-    playAndroidMp3(t, r);
-    return;
-  }
-  if(!('speechSynthesis' in window)){
-    playAndroidMp3(t, r);
-    return;
-  }
+  const cleanTxt = m ? (m[1] + " , , " + m[2]) : t;
+  let isBusy = false;
   try{
     if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-    if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
-      window.speechSynthesis.cancel();
-    }
+    isBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+    if(isBusy) window.speechSynthesis.cancel();
   }catch(e){}
-
-  const u = new SpeechSynthesisUtterance(speakText);
+  const u = new SpeechSynthesisUtterance(cleanTxt);
   window._utt = u;
-  if(!isIOS){
+  if(!isMobile){
     const vs = window.speechSynthesis.getVoices();
     const best = vs.find(v => /Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
     if(best) u.voice = best;
   }
   u.lang = 'en-US';
-  u.rate = isIOS ? Math.min(r, 0.92) : r;
+  u.rate = r;
   u.pitch = 1.0;
   u.volume = 1.0;
   u.onend = () => { window._utt = null; };
-  u.onerror = () => { window._utt = null; playAndroidMp3(t, r); };
-  window.speechSynthesis.speak(u);
+  u.onerror = () => { window._utt = null; };
+  if(isBusy){
+    setTimeout(() => window.speechSynthesis.speak(u), 45);
+  }else{
+    window.speechSynthesis.speak(u);
+  }
 }
 
 function celebrate() {
