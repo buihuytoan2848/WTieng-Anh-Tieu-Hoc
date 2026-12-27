@@ -182,36 +182,14 @@ function renderTopics() {
   document.getElementById('topic-bar').innerHTML = h;
 }
 
-window._utt = null;
-function spk(t, r=0.92, p=1.0){
-  if(!('speechSynthesis' in window) || !t) return;
-  const isMobile = /Android|iPad|iPhone|iPod/i.test(navigator.userAgent);
-  const m = t.match(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i);
-  const cleanTxt = m ? (m[1] + " , , " + m[2]) : t;
-  let isBusy = false;
-  try{
-    if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-    isBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-    if(isBusy) window.speechSynthesis.cancel();
-  }catch(e){}
-  const u = new SpeechSynthesisUtterance(cleanTxt);
-  window._utt = u;
-  if(!isMobile){
-    const vs = window.speechSynthesis.getVoices();
-    const best = vs.find(v => /Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
-    if(best) u.voice = best;
-  }
-  u.lang = 'en-US';
-  u.rate = r;
-  u.pitch = 1.0;
-  u.volume = 1.0;
-  u.onend = () => { window._utt = null; };
-  u.onerror = () => { window._utt = null; };
-  if(isBusy){
-    setTimeout(() => window.speechSynthesis.speak(u), 45);
-  }else{
-    window.speechSynthesis.speak(u);
-  }
+function spk(t,r=0.95){
+  if(!('speechSynthesis'in window)||!t)return;
+  window.speechSynthesis.cancel();
+  const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='en-US';
+  u.rate=r;
+  window.speechSynthesis.speak(u);
 }
 
 function renderCards() {
