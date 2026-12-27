@@ -320,18 +320,7 @@ function setG(g, el) {
   curG = g;
   document.querySelectorAll('#g-bar .btn').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
-  if (curMode === 'list') function applyPatHash(){
-  const raw=(window.location.hash||'#list').replace('#','').split('&')[0];
-  const m=['list','game','ord'].includes(raw)?raw:'list';
-  if(typeof gtag==="function"){ gtag("event","page_view",{page_path:"/mau-cau-"+m,page_title:"Mau Cau: "+m}); }
-  document.querySelectorAll('.top-nav a').forEach(a=>a.classList.remove('cur-page'));
-  const nv=document.getElementById('nav-pat-'+m);
-  if(nv)nv.classList.add('cur-page');
-  const btnMap={list:'btn-list',game:'btn-game',ord:'btn-ord'};
-  setMode(m, document.getElementById(btnMap[m]));
-}
-window.addEventListener('hashchange',applyPatHash);
-applyPatHash();
+  if (curMode === 'list') renderList();
   else if (curMode === 'game') initGame();
   else initOrd();
 }
