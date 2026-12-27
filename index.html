@@ -341,7 +341,7 @@ function buildTest(off, title){
     ex2.push({u:it.unit, au:it.sen, vis:'<div class="vis-card"><span class="vis-emo">' + show.emo + '</span><span class="vis-lbl">' + show.vi + '</span></div>', ans:ok?"True":"False", exp:'[' + it.unit + '] Đọc "' + it.sen + '" -> ' + (ok?"True":"False")});
   }
   for(let i = 7; i < 11; i++){
-    const it = pool[i % pool.length]; const cleanW = it.word.toLowerCase().replace(/\s+/g,''); let sc = fyShuf(cleanW.split(''));
+    const it = pool[i % pool.length]; const cleanW = it.word.toLowerCase().replace(/[^a-z]/g,''); let sc = fyShuf(cleanW.split(''));
     if(sc.join('') === cleanW && sc.length > 1) sc.reverse();
     ex3.push({u:it.unit, emo:it.emo, vi:it.vi, letters:sc, picked:[], ans:cleanW, exp:'[' + it.unit + '] ' + it.word + ': ' + it.vi});
   }
@@ -452,7 +452,7 @@ function nextMm(){
   const raw = [];
   picked.forEach(it => {
     raw.push({word: it.word, label: '<span style="font-size:32px;">' + it.emo + '</span><span>' + it.vi + '</span>'});
-    raw.push({word: it.word, label: '<span style="font-size:18px;text-transform:uppercase;">' + it.word + '</span>'});
+    raw.push({word: it.word, label: '<span style="font-size:' + (it.word.length > 10 ? '13.5px' : '18px') + ';text-transform:uppercase;">' + it.word + '</span>'});
   });
   mmCards = shuf(raw); drawMm();
 }
@@ -476,32 +476,34 @@ function flipMm(i){
 }
 
 let curPuz = null, pScram = [], pPick = [];
+function getPuzTarget(){ return curPuz.word.toLowerCase().replace(/[^a-z]/g, ''); }
 function nxtPuz(){
   const d = drawUnique('puz'); curPuz = d.item;
   document.getElementById('p-info').textContent = '📘 ' + curBook + ' • Lớp ' + curGrade;
-  document.getElementById('p-prog').textContent = 'Từ mới: ' + d.done + ' / ' + d.total;
-  const w = curPuz.word.toLowerCase(); pScram = shuf(w.split('')); if(pScram.join('') === w && w.length > 1) pScram.reverse(); pPick = [];
+  document.getElementById('p-prog').textContent = 'Từ mới: ' + d.done + ' / ' + d.total + ' (Đã cập nhật đủ chủ đề)';
+  const w = getPuzTarget(); pScram = shuf(w.split('')); if(pScram.join('') === w && w.length > 1) pScram.reverse(); pPick = [];
   document.getElementById('p-unit').innerHTML = '<span class="tag">' + curPuz.unit + '</span>';
   document.getElementById('p-emo').textContent = curPuz.emo;
-  document.getElementById('p-vi').textContent = curPuz.vi;
+  document.getElementById('p-vi').textContent = curPuz.vi + (curPuz.word.includes(' ') ? ' (Cụm từ ghép)' : '');
   document.getElementById('p-fb').textContent = "";
   drawPuz(false);
 }
 function drawPuz(win){
-  const w = curPuz.word.toLowerCase();
-  document.getElementById('p-slots').innerHTML = Array.from({length: w.length}, (_, i) => '<div class="slot ' + (win ? 'win' : (i < pPick.length ? 'fill' : '')) + '">' + (i < pPick.length ? pScram[pPick[i]] : '') + '</div>').join('');
-  document.getElementById('p-tiles').innerHTML = pScram.map((c, i) => '<button class="tile ' + (pPick.includes(i) ? 'used' : '') + '" onclick="pickPuz(' + i + ')">' + c + '</button>').join('');
+  const w = getPuzTarget();
+  const sz = w.length > 10 ? 'width:34px;height:38px;font-size:19px;' : '';
+  document.getElementById('p-slots').innerHTML = Array.from({length: w.length}, (_, i) => '<div class="slot ' + (win ? 'win' : (i < pPick.length ? 'fill' : '')) + '" style="' + sz + '">' + (i < pPick.length ? pScram[pPick[i]] : '') + '</div>').join('');
+  document.getElementById('p-tiles').innerHTML = pScram.map((c, i) => '<button class="tile ' + (pPick.includes(i) ? 'used' : '') + '" style="' + sz + '" onclick="pickPuz(' + i + ')">' + c + '</button>').join('');
 }
 function pickPuz(i){
-  const w = curPuz.word.toLowerCase(); if(pPick.includes(i) || pPick.length >= w.length) return;
+  const w = getPuzTarget(); if(pPick.includes(i) || pPick.length >= w.length) return;
   pPick.push(i); const f = pPick.map(x => pScram[x]).join('');
   if(f.length === w.length){
-    if(f === w){ addScore(10); document.getElementById('p-fb').style.color = "#16a34a"; document.getElementById('p-fb').textContent = '🎉 Tuyệt vời! "' + w.toUpperCase() + '" (' + curPuz.sen + ')'; drawPuz(true); playFx(true); spk(randPraise() + ", " + w, 0.96, 1.22); }
+    if(f === w){ addScore(10); document.getElementById('p-fb').style.color = "#16a34a"; document.getElementById('p-fb').textContent = '🎉 Tuyệt vời! "' + curPuz.word.toUpperCase() + '" (' + curPuz.sen + ')'; drawPuz(true); playFx(true); spk(randPraise() + ", " + curPuz.word, 0.96, 1.22); }
     else{ document.getElementById('p-fb').style.color = "#dc2626"; document.getElementById('p-fb').textContent = "❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!"; drawPuz(false); playFx(false); spk("Try again!", 0.95, 1.0); }
   }else drawPuz(false);
 }
 function rstPuz(){ pPick = []; document.getElementById('p-fb').textContent = ""; drawPuz(false); }
-function hintPuz(){ const w = curPuz.word.toLowerCase(); if(pPick.length >= w.length) return; let ok = []; for(let i = 0; i < pPick.length; i++){ if(pScram[pPick[i]] === w[i]) ok.push(pPick[i]); else break; } pPick = ok; const idx = pScram.findIndex((c, i) => c === w[pPick.length] && !pPick.includes(i)); if(idx !== -1) pickPuz(idx); }
+function hintPuz(){ const w = getPuzTarget(); if(pPick.length >= w.length) return; let ok = []; for(let i = 0; i < pPick.length; i++){ if(pScram[pPick[i]] === w[i]) ok.push(pPick[i]); else break; } pPick = ok; const idx = pScram.findIndex((c, i) => c === w[pPick.length] && !pPick.includes(i)); if(idx !== -1) pickPuz(idx); }
 
 function renderBadges(){
   const list = [{min:10,emo:"🌱",name:"Mầm Non Tiếng Anh",desc:"Đạt 10 điểm đầu tiên"},{min:50,emo:"🥉",name:"Ong Chăm Chỉ",desc:"Tích lũy từ 50 điểm"},{min:150,emo:"🥈",name:"Hiệp Sĩ Từ Vựng",desc:"Tích lũy từ 150 điểm"},{min:300,emo:"🥇",name:"Siêu Sao Tiểu Học",desc:"Tích lũy từ 300 điểm"}];
