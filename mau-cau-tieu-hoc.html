@@ -133,7 +133,7 @@
       </div>
     </div>
     <script>
-const CLOUD_API = "https://google.com";
+const CLOUD_API = "https://google.com/macros/s/AKfycbwLVzSeyQWLAQJ_o1FXi46_dYnBbquDl9zhaWIAg0F8f9oeHnxcxFi9kbPXUmERy7K6/exec";
 function getCurCycleKey(){
   const now = new Date();
   const vn = new Date(now.getTime() + 7 * 3600 * 1000);
@@ -200,6 +200,23 @@ function openRegModal(allowClose){
   document.getElementById('reg-modal').style.display = 'flex';
 }
 function closeRegModal(){ document.getElementById('reg-modal').style.display = 'none'; }
+function callCloudJSONP(params){
+  return new Promise((resolve, reject) => {
+    const cbName = '_tathCb_' + Date.now() + '_' + Math.floor(Math.random()*10000);
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 12000);
+    function cleanup(){
+      clearTimeout(timer);
+      delete window[cbName];
+      if(s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cbName] = function(data){ cleanup(); resolve(data); };
+    s.onerror = function(){ cleanup(); reject(new Error('Network error')); };
+    const qs = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&');
+    s.src = CLOUD_API + '?' + qs + '&callback=' + cbName;
+    document.body.appendChild(s);
+  });
+}
 async function submitRegister(){
   const name = document.getElementById('reg-name').value.trim();
   const grade = document.getElementById('reg-grade').value;
@@ -208,10 +225,7 @@ async function submitRegister(){
   if(!name){ errEl.textContent = 'Bé hãy nhập Tên hoặc Nickname nhé!'; return; }
   btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra tên...';
   try{
-    const url = CLOUD_API + '?action=register&name=' + encodeURIComponent(name) + '&grade=' + encodeURIComponent(grade) + '&devId=' + encodeURIComponent(getDeviceId()) + '&_t=' + Date.now();
-    const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-    const txt = await res.text();
-    const data = JSON.parse(txt);
+    const data = await callCloudJSONP({ action: 'register', name: name, grade: grade, devId: getDeviceId() });
     if(!data.ok){
       errEl.textContent = '❌ ' + (data.msg || 'Tên đã tồn tại, bé chọn tên khác nhé!');
       btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
@@ -225,7 +239,7 @@ async function submitRegister(){
     setActiveUser(name);
     closeRegModal();
   }catch(e){
-    errEl.textContent = '⚠️ Lỗi kết nối: ' + (e.message || 'Vui lòng thử lại!');
+    errEl.textContent = '⚠️ Không kết nối được máy chủ, vui lòng kiểm tra mạng!';
   }
   btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
 }
@@ -240,9 +254,7 @@ async function syncCloudScore(pts){
   saveProfiles(list);
   renderProfileBar();
   try{
-    const qAdd = CLOUD_API + '?action=add&name=' + encodeURIComponent(u.name) + '&grade=' + encodeURIComponent(u.grade || '3') + '&devId=' + encodeURIComponent(getDeviceId()) + '&pts=' + encodeURIComponent(pts);
-    const res = await fetch(qAdd);
-    const data = await res.json();
+    const data = await callCloudJSONP({ action: 'add', name: u.name, grade: u.grade || '3', devId: getDeviceId(), pts: pts });
     if(data.ok && typeof data.score === 'number'){
       u.score = data.score;
       if(idx !== -1) list[idx].score = data.score;
