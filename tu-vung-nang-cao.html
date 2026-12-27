@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="vi">
     <head>
+<script id="android-auto-browser">
+(function(){
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isInApp = /Zalo|FBAN|FBAV|Messenger|Instagram|Line|wv\)/i.test(ua);
+  if(isAndroid && isInApp){
+    var cleanUrl = window.location.href.replace(/^https?:\/\//i, "");
+    var fallback = encodeURIComponent(window.location.href);
+    var intentUrl = "intent://" + cleanUrl + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + fallback + ";end";
+    window.addEventListener("DOMContentLoaded", function(){
+      var box = document.createElement("div");
+      box.style.cssText = "background:#fef08a;color:#854d0e;padding:12px;text-align:center;border-bottom:2px solid #eab308;font-family:sans-serif;";
+      box.innerHTML = '<div style="font-weight:bold;font-size:14px;margin-bottom:8px;">🔊 Đang chuyển sang trình duyệt ngoài để bật giọng đọc tiếng Anh...</div>' +
+        '<a href="' + intentUrl + '" style="display:inline-block;background:#16a34a;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;">🚀 Bấm Vào Đây Để Mở Bằng Trình Duyệt</a>';
+      document.body.insertBefore(box, document.body.firstChild);
+    });
+    window.location.replace(intentUrl);
+  }
+})();
+    </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Từ Vựng Tiếng Anh Nâng Cao Theo 20 Chủ Đề (Lớp 1 - Lớp 5)</title>
@@ -49,10 +69,6 @@
     </style>
 </head>
     <body>
-<div id="zalo-tip" style="display:none;background:#fef08a;color:#854d0e;padding:9px 12px;text-align:center;font-size:13.5px;font-weight:bold;border-bottom:2px solid #eab308;line-height:1.4;">
-  🔊 Để nghe rõ tiếng trên điện thoại: Bấm dấu <b>⋮</b> góc trên bên phải và chọn <b>Mở bằng trình duyệt (Chrome)</b> nhé!
-    </div>
-    <script>if(/Android/i.test(navigator.userAgent)&&/Zalo|FBAN|FBAV|Messenger|wv\)/i.test(navigator.userAgent)){document.getElementById('zalo-tip').style.display='block';}</script>
 <div class="top-nav">
   <a href="index.html#exam" id="nav-exam" style="color:#ffffff;">📘 Bộ Đề Thi</a>
   <a href="index.html#fc" id="nav-fc" style="color:#d8b4fe;">🃏 Flashcards</a>
