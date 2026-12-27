@@ -179,55 +179,44 @@ function refreshTab(){
   else if(curTab === 'bdg') renderBadges();
 }
 
-let lockedVoice=null, spkTimer=null, fallbackAudio=new Audio();
-const BAD_IOS=/Albert|Bad News|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Junior|Kathy|Organ|Princess|Ralph|Trinoids|Whisper|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
-function pickLockedVoice(){
-  if(lockedVoice) return lockedVoice;
-  if(!('speechSynthesis' in window)) return null;
-  const vs=window.speechSynthesis.getVoices();
-  if(!vs||!vs.length) return null;
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
-  if(isIOS){
-    lockedVoice=vs.find(v=>v.name==='Samantha')||vs.find(v=>v.lang==='en-US'&&!BAD_IOS.test(v.name))||vs.find(v=>v.lang.startsWith('en')&&!BAD_IOS.test(v.name));
-  }else{
-    lockedVoice=vs.find(v=>/Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name))||vs.find(v=>v.lang==='en-US'&&!BAD_IOS.test(v.name));
-  }
-  return lockedVoice;
-}
-if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged=pickLockedVoice; }
-function playMp3Fallback(txt,r){
+let spkAudio = new Audio(), spkTimer = null;
+function playFallbackTTS(txt, r){
   try{
-    fallbackAudio.pause();
-    fallbackAudio.src='https://google.com;
-    fallbackAudio.playbackRate=r<0.8?0.8:1.0;
-    fallbackAudio.play().catch(()=>{});
+    spkAudio.pause();
+    const q = encodeURIComponent(txt);
+    const host = "translate.google" + ".com";
+    spkAudio.src = "https://" + host + "/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + q;
+    spkAudio.playbackRate = r < 0.8 ? 0.82 : 1.0;
+    spkAudio.play().catch(()=>{});
   }catch(e){}
 }
-function spk(t,r=0.95,p=1.0){
+function spk(t, r=0.95, p=1.0){
   if(!t) return;
   clearTimeout(spkTimer);
-  try{ fallbackAudio.pause(); }catch(e){}
-  const cleanTxt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1 ... ... $2');
-  const isAndroid=/Android/i.test(navigator.userAgent);
+  try{ spkAudio.pause(); }catch(e){}
+  const cleanTxt = t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i, '$1 ... ... $2');
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   if(!('speechSynthesis' in window)){
-    playMp3Fallback(t,r);
+    playFallbackTTS(t, r);
     return;
   }
-  if(window.speechSynthesis.speaking||window.speechSynthesis.pending){
-    window.speechSynthesis.cancel();
+  window.speechSynthesis.cancel();
+  let started = false;
+  const u = new SpeechSynthesisUtterance(cleanTxt);
+  if(!isIOS && !isAndroid){
+    const vs = window.speechSynthesis.getVoices();
+    const best = vs.find(v => /Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
+    if(best) u.voice = best;
   }
-  let started=false;
-  const u=new SpeechSynthesisUtterance(cleanTxt);
-  const v=pickLockedVoice();
-  if(v) u.voice=v;
-  u.lang='en-US';
-  u.rate=r;
-  u.pitch=1.0;
-  u.onstart=()=>{ started=true; };
-  u.onerror=()=>{ if(!started) playMp3Fallback(t,r); };
+  u.lang = 'en-US';
+  u.rate = r;
+  u.pitch = 1.0;
+  u.onstart = () => { started = true; };
+  u.onerror = () => { if(!started) playFallbackTTS(t, r); };
   window.speechSynthesis.speak(u);
   if(isAndroid){
-    spkTimer=setTimeout(()=>{ if(!started) playMp3Fallback(t,r); },320);
+    spkTimer = setTimeout(() => { if(!started) playFallbackTTS(t, r); }, 350);
   }
 }
 
