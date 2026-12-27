@@ -231,12 +231,22 @@ const shuf = a => [...a].sort(() => Math.random() - 0.5);
 
 window._utt = null;
 let spkAudio = new Audio(), spkTimer = null;
-function playDictAudio(txt, r){
+function playAndroidFallback(txt, r){
   try{
-    const w = txt.replace(/[.?!]+$/,'').trim().toLowerCase();
-    if(!w || w.includes(' ')) return;
     spkAudio.pause();
-    spkAudio.src = "https://dictionaryapi.dev" + encodeURIComponent(w) + "-us.mp3";
+    const clean = txt.replace(/^Number (?:one|two|three|four)\.\s*/i,'').replace(/[.?!]+$/,'').trim();
+    if(!clean) return;
+    const isSingle = !clean.includes(' ');
+    if(isSingle){
+      spkAudio.src = "https://dictionaryapi.dev" + encodeURIComponent(clean.toLowerCase()) + "-us.mp3";
+      spkAudio.onerror = function(){
+        spkAudio.onerror = null;
+        spkAudio.src = "https://googleapis.com" + encodeURIComponent(txt);
+        spkAudio.play().catch(()=>{});
+      };
+    }else{
+      spkAudio.src = "https://googleapis.com" + encodeURIComponent(txt);
+    }
     spkAudio.playbackRate = r < 0.8 ? 0.82 : 1.0;
     spkAudio.play().catch(()=>{});
   }catch(e){}
@@ -247,15 +257,27 @@ function spk(t, r=0.92, p=1.0){
   try{ spkAudio.pause(); }catch(e){}
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  if(!('speechSynthesis' in window)){ playDictAudio(t, r); return; }
+  const m = t.match(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i);
+  const speakText = m ? (m[1] + " , , " + m[2]) : t;
+
+  if(isAndroid){
+    playAndroidFallback(t, r);
+    return;
+  }
+  if(!('speechSynthesis' in window)){
+    playAndroidFallback(t, r);
+    return;
+  }
   try{
     if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-    if(window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+    if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+      window.speechSynthesis.cancel();
+    }
   }catch(e){}
-  let started = false;
-  const u = new SpeechSynthesisUtterance(t);
+
+  const u = new SpeechSynthesisUtterance(speakText);
   window._utt = u;
-  if(!isIOS && !isAndroid){
+  if(!isIOS){
     const vs = window.speechSynthesis.getVoices();
     const best = vs.find(v => /Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
     if(best) u.voice = best;
@@ -264,11 +286,9 @@ function spk(t, r=0.92, p=1.0){
   u.rate = isIOS ? Math.min(r, 0.92) : r;
   u.pitch = 1.0;
   u.volume = 1.0;
-  u.onstart = () => { started = true; };
   u.onend = () => { window._utt = null; };
-  u.onerror = () => { window._utt = null; if(!started) playDictAudio(t, r); };
+  u.onerror = () => { window._utt = null; playAndroidFallback(t, r); };
   window.speechSynthesis.speak(u);
-  if(isAndroid) spkTimer = setTimeout(() => { if(!started) playDictAudio(t, r); }, 350);
 }
 
 function celebrate() {
