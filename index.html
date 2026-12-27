@@ -188,27 +188,41 @@ function refreshTab(){
 }
 
 window._utt = null;
-let spkAudio = new Audio(), spkTimer = null;
-function playAndroidFallback(txt, r){
+let spkAudio = new Audio(), spkTimer = null, audioUnlocked = false;
+function unlockMobileAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
+  try{
+    spkAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    spkAudio.play().then(()=>{ spkAudio.pause(); }).catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('touchstart', unlockMobileAudio, {once:true, passive:true});
+document.addEventListener('click', unlockMobileAudio, {once:true, passive:true});
+
+function playAndroidMp3(txt, r){
   try{
     spkAudio.pause();
-    const clean = txt.replace(/^Number (?:one|two|three|four)\.\s*/i,'').replace(/[.?!]+$/,'').trim();
+    const clean = txt.replace(/\s+/g, ' ').trim();
     if(!clean) return;
-    const isSingle = !clean.includes(' ');
-    if(isSingle){
-      spkAudio.src = "https://dictionaryapi.dev" + encodeURIComponent(clean.toLowerCase()) + "-us.mp3";
-      spkAudio.onerror = function(){
-        spkAudio.onerror = null;
-        spkAudio.src = "https://googleapis.com" + encodeURIComponent(txt);
+    const singleWord = clean.replace(/^Number (?:one|two|three|four)\.\s*/i,'').replace(/[.?!]+$/,'').trim().toLowerCase();
+    const u1 = "https://youdao.com" + encodeURIComponent(clean);
+    const u2 = "https://dictionaryapi.dev" + encodeURIComponent(singleWord) + "-us.mp3";
+    spkAudio.onerror = function(){
+      spkAudio.onerror = null;
+      if(singleWord && !singleWord.includes(' ')){
+        spkAudio.src = u2;
+        spkAudio.load();
         spkAudio.play().catch(()=>{});
-      };
-    }else{
-      spkAudio.src = "https://googleapis.com" + encodeURIComponent(txt);
-    }
+      }
+    };
+    spkAudio.src = u1;
     spkAudio.playbackRate = r < 0.8 ? 0.82 : 1.0;
+    spkAudio.load();
     spkAudio.play().catch(()=>{});
   }catch(e){}
 }
+
 function spk(t, r=0.92, p=1.0){
   if(!t) return;
   clearTimeout(spkTimer);
@@ -219,11 +233,11 @@ function spk(t, r=0.92, p=1.0){
   const speakText = m ? (m[1] + " , , " + m[2]) : t;
 
   if(isAndroid){
-    playAndroidFallback(t, r);
+    playAndroidMp3(t, r);
     return;
   }
   if(!('speechSynthesis' in window)){
-    playAndroidFallback(t, r);
+    playAndroidMp3(t, r);
     return;
   }
   try{
@@ -245,7 +259,7 @@ function spk(t, r=0.92, p=1.0){
   u.pitch = 1.0;
   u.volume = 1.0;
   u.onend = () => { window._utt = null; };
-  u.onerror = () => { window._utt = null; playAndroidFallback(t, r); };
+  u.onerror = () => { window._utt = null; playAndroidMp3(t, r); };
   window.speechSynthesis.speak(u);
 }
 
