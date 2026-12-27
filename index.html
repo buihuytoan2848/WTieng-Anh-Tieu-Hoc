@@ -749,6 +749,11 @@ async function loadCloudBoard(){
   if(!tb) return;
   tb.innerHTML = '<tr><td colspan="4" style="padding:12px;">⏳ Đang đồng bộ điểm từ máy chủ...</td></tr>';
   try{
+    const curSync = getActiveUser();
+    if(curSync && (curSync.score || 0) > 0){
+      await callCloudJSONP({ action: 'register', name: curSync.name, grade: curSync.grade || '3', devId: getDeviceId() });
+      await callCloudJSONP({ action: 'add', name: curSync.name, grade: curSync.grade || '3', devId: getDeviceId(), pts: 0, forceScore: curSync.score });
+    }
     const data = await callCloudJSONP({ action: 'board' });
     if(data.ok){
       document.getElementById('bdg-cycle-title').textContent = '🏆 Bảng Xếp Hạng Đua Top Kỳ ' + data.cycle;
