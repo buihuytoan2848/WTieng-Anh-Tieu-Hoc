@@ -130,6 +130,206 @@
       <h1>🎧 Luyện Nghe, Bộ Đề Thi &amp; Trò Chơi Tiếng Anh (Lớp 1 – Lớp 5)</h1>
       <p>Bám sát Global Success • Family &amp; Friends • i-Learn Smart Start</p>
     </header>
+<style id="cloud-profile-css">
+  .prof-bar { background: #fefce8; border-bottom: 2px solid #facc15; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13.5px; }
+  .prof-chip { background: #fff; border: 2px solid #cbd5e1; color: #1e293b; padding: 5px 12px; border-radius: 20px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .prof-chip.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .prof-add { background: #16a34a; border: none; color: #fff; padding: 6px 13px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 99999; align-items: center; justify-content: center; padding: 14px; }
+  .modal-card { background: #fff; border-radius: 18px; max-width: 440px; width: 100%; padding: 20px; border: 3px solid #eab308; box-shadow: 0 12px 30px rgba(0,0,0,0.25); text-align: center; }
+  .m-inp { width: 100%; padding: 10px 12px; border: 2px solid #94a3b8; border-radius: 10px; font-size: 15px; font-weight: bold; margin: 6px 0; }
+    </style>
+<div id="top-event-banner" style="background:linear-gradient(90deg,#fef08a,#fde047,#fef08a);color:#713f12;padding:9px 14px;text-align:center;font-size:13.5px;border-bottom:2px solid #eab308;line-height:1.45;">
+      🎁 <b>THÔNG BÁO ĐUA TOP THÁNG:</b> Bé hãy nhập <b>Tên/Nickname duy nhất</b> để cộng dồn điểm mỗi ngày! Hệ thống chốt điểm lúc <b>21:00 ngày 27 hàng tháng</b> — <b>Top 3 bạn cao điểm nhất</b> sẽ nhận quà tặng từ BQT!
+  <button onclick="document.getElementById('rule-modal').style.display='flex'" style="background:#b45309;color:#fff;border:none;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:6px;">📜 Xem Thể Lệ</button>
+    </div>
+<div class="prof-bar" id="prof-bar"></div>
+<div class="modal-bg" id="rule-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-card" style="text-align:left;max-width:480px;">
+    <h3 style="margin:0 0 8px;color:#b45309;text-align:center;">📜 THỂ LỆ ĐUA TOP &amp; TRAO QUÀ HÀNG THÁNG</h3>
+    <ul style="padding-left:18px;margin:8px 0;font-size:13.5px;color:#1e293b;line-height:1.6;">
+          <li><b>Đối tượng:</b> Tất cả học sinh Tiểu học (Lớp 1 – Lớp 5) học tập miễn phí trên website.</li>
+          <li><b>Cách tính điểm:</b> Mỗi câu đúng trong Bộ Đề Thi được <b>+5 điểm</b>; mỗi ván thắng trong các trò chơi được <b>+10 điểm</b>. Điểm tự động cộng dồn mỗi ngày.</li>
+          <li><b>Dùng chung thiết bị:</b> Một điện thoại/máy tính có thể tạo nhiều tài khoản cho 2–3 anh em bằng nút <b>➕ Thêm bạn học</b> (tên không được trùng nhau, không cần mật khẩu).</li>
+          <li><b>Thời gian chốt giải:</b> Đúng <b>21:00 ngày 27 hàng tháng</b>. Sau giờ này điểm tự động reset về 0 để tính sang kỳ tháng mới.</li>
+          <li><b>Giải thưởng:</b> <b>Top 3 học sinh cao điểm nhất tháng</b> được vinh danh trên <b>🏆 Bảng Vàng</b> và nhận quà tặng từ BQT! <b>Phụ huynh của 3 bé đạt giải chủ động gửi email về: <span style="color:#dc2626;">tienganhtieuhoc365@gmail.com</span></b> (ghi rõ Tên/Nickname của bé) để nhận quà (hoàn toàn không yêu cầu SĐT/Zalo).</li>
+        </ul>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="prof-add" style="padding:8px 20px;font-size:14px;" onclick="document.getElementById('rule-modal').style.display='none'">✅ Đã Hiểu Thể Lệ</button>
+        </div>
+      </div>
+    </div>
+<div class="modal-bg" id="reg-modal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px;color:#1e3a8a;">🏆 Đăng Ký Tên Đua Top Tháng</h3>
+    <p style="margin:0 0 10px;font-size:13px;color:#475569;">Điền tên/nickname duy nhất của bé để cộng dồn điểm mỗi ngày. Top 3 cao nhất lúc <b>21:00 ngày 27 hàng tháng</b> sẽ nhận quà từ BQT!</p>
+    <input id="reg-name" class="m-inp" placeholder="Tên / Nickname của bé (VD: Minh Khôi 4A)">
+    <select id="reg-grade" class="m-inp">
+      <option value="1">🎒 Khối Lớp 1</option>
+      <option value="2">📚 Khối Lớp 2</option>
+      <option value="3" selected>✏️ Khối Lớp 3</option>
+      <option value="4">🌍 Khối Lớp 4</option>
+      <option value="5">🎓 Khối Lớp 5</option>
+    </select>
+    <div id="reg-err" style="color:#dc2626;font-size:13px;font-weight:bold;min-height:20px;margin:4px 0;"></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+      <button id="reg-submit-btn" class="prof-add" style="padding:10px 20px;font-size:15px;" onclick="submitRegister()">✅ Lưu &amp; Bắt Đầu Học</button>
+      <button id="reg-close-btn" class="prof-chip" style="padding:10px 16px;" onclick="closeRegModal()">Để sau</button>
+        </div>
+      </div>
+    </div>
+    <script>
+const CLOUD_API = "https://google.com";
+function getCurCycleKey(){
+  const now = new Date();
+  const vn = new Date(now.getTime() + 7 * 3600 * 1000);
+  let y = vn.getUTCFullYear(), m = vn.getUTCMonth() + 1, d = vn.getUTCDate(), h = vn.getUTCHours();
+      if(d > 27 || (d === 27 && h >= 21)){
+    m += 1;
+        if(m > 12){ m = 1; y += 1; }
+  }
+  return y + '-' + (m < 10 ? '0' + m : m);
+}
+function getDeviceId(){
+  let d = localStorage.getItem('tath365_devid');
+  if(!d){ d = 'DEV-' + Math.random().toString(36).slice(2,10) + '-' + Date.now().toString(36); localStorage.setItem('tath365_devid', d); }
+  return d;
+}
+function getProfiles(){
+  try{ return JSON.parse(localStorage.getItem('tath365_profiles') || '[]'); }catch(e){ return []; }
+}
+function saveProfiles(list){ localStorage.setItem('tath365_profiles', JSON.stringify(list)); }
+function checkCycleReset(){
+  const ck = getCurCycleKey();
+  if(localStorage.getItem('tath365_cycle_key') !== ck){
+    saveProfiles(getProfiles().map(u => ({...u, score: 0})));
+    totalScore = 0;
+    localStorage.setItem('tath365_score', '0');
+    localStorage.setItem('tath365_cycle_key', ck);
+  }
+}
+checkCycleReset();
+function getActiveUser(){
+  const list = getProfiles();
+  const curName = localStorage.getItem('tath365_cur_user') || '';
+  return list.find(x => x.name === curName) || list[0] || null;
+}
+function setActiveUser(name){
+  localStorage.setItem('tath365_cur_user', name);
+  const u = getActiveUser();
+  if(u){
+    totalScore = u.score || 0;
+    localStorage.setItem('tath365_score', totalScore);
+    document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(e => e.textContent = totalScore);
+    const kn = document.getElementById('kid-name');
+    if(kn) kn.value = u.name;
+  }
+  renderProfileBar();
+  if(typeof renderBadges === 'function') renderBadges();
+}
+function renderProfileBar(){
+  const bar = document.getElementById('prof-bar');
+  if(!bar) return;
+  const list = getProfiles();
+  const cur = getActiveUser();
+  if(!list.length){
+    bar.innerHTML = '<span>🎁 <b>Đua Top Tháng (Chốt 21:00 ngày 27):</b> Bé chưa đăng ký tên!</span><button class="prof-add" onclick="openRegModal(true)">✍️ Nhập Tên Bé Để Tích Điểm</button>';
+    return;
+  }
+  const chips = list.map(u => '<button class="prof-chip ' + (cur && cur.name === u.name ? 'active' : '') + '" onclick="setActiveUser('' + u.name.replace(/'/g,"\'") + '')">👤 ' + u.name + ' (' + (u.score||0) + 'đ)</button>').join('');
+  bar.innerHTML = '<span style="font-weight:bold;color:#854d0e;">Đang học:</span>' + chips + '<button class="prof-add" onclick="openRegModal(true)">➕ Thêm bạn học</button><a href="index.html#bdg" style="background:#f59e0b;color:#fff;padding:5px 11px;border-radius:20px;text-decoration:none;font-weight:bold;">🏆 Xem Top 3</a>';
+}
+function openRegModal(allowClose){
+  document.getElementById('reg-err').textContent = '';
+  document.getElementById('reg-name').value = '';
+  document.getElementById('reg-close-btn').style.display = allowClose ? 'inline-flex' : 'none';
+  document.getElementById('reg-modal').style.display = 'flex';
+}
+function closeRegModal(){ document.getElementById('reg-modal').style.display = 'none'; }
+async function submitRegister(){
+  const name = document.getElementById('reg-name').value.trim();
+  const grade = document.getElementById('reg-grade').value;
+  const errEl = document.getElementById('reg-err');
+  const btn = document.getElementById('reg-submit-btn');
+  if(!name){ errEl.textContent = 'Bé hãy nhập Tên hoặc Nickname nhé!'; return; }
+  btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra tên...';
+  try{
+    const res = await fetch(CLOUD_API, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'register', name: name, grade: grade, zalo: '', devId: getDeviceId() })
+    });
+    const data = await res.json();
+    if(!data.ok){
+      errEl.textContent = '❌ ' + (data.msg || 'Tên đã tồn tại, bé chọn tên khác nhé!');
+      btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
+      return;
+    }
+    const list = getProfiles();
+    const exist = list.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if(exist){ exist.score = data.score || 0; exist.grade = grade; }
+    else{ list.push({ name: name, grade: grade, score: data.score || 0 }); }
+    saveProfiles(list);
+    setActiveUser(name);
+    closeRegModal();
+  }catch(e){
+    errEl.textContent = '⚠️ Lỗi kết nối mạng, vui lòng thử lại!';
+  }
+  btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
+}
+async function syncCloudScore(pts){
+  if(pts <= 0) return;
+  const u = getActiveUser();
+  if(!u) return;
+  u.score = (u.score || 0) + pts;
+  const list = getProfiles();
+  const idx = list.findIndex(x => x.name === u.name);
+  if(idx !== -1) list[idx].score = u.score;
+  saveProfiles(list);
+  renderProfileBar();
+  try{
+    const res = await fetch(CLOUD_API, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'add', name: u.name, grade: u.grade || '3', zalo: '', devId: getDeviceId(), pts: pts })
+    });
+    const data = await res.json();
+    if(data.ok && typeof data.score === 'number'){
+      u.score = data.score;
+      if(idx !== -1) list[idx].score = data.score;
+      saveProfiles(list);
+      totalScore = data.score;
+      localStorage.setItem('tath365_score', totalScore);
+      document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(e => e.textContent = totalScore);
+      renderProfileBar();
+    }
+  }catch(e){}
+}
+function getDeadlineCountdown(){
+  const now = new Date();
+  const vnNow = new Date(now.getTime() + 7 * 3600 * 1000);
+  let y = vnNow.getUTCFullYear(), m = vnNow.getUTCMonth();
+  let targetUtc = Date.UTC(y, m, 27, 14, 0, 0);
+  if(now.getTime() >= targetUtc){
+    targetUtc = Date.UTC(y, m + 1, 27, 14, 0, 0);
+  }
+  const diff = Math.max(0, targetUtc - now.getTime());
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  return days + ' ngày ' + hrs + ' giờ ' + mins + ' phút ' + secs + ' giây';
+}
+window.addEventListener('DOMContentLoaded', function(){
+  const u = getActiveUser();
+  if(u){
+    totalScore = u.score || 0;
+    localStorage.setItem('tath365_score', totalScore);
+    document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(e => e.textContent = totalScore);
+  }else{
+    setTimeout(() => openRegModal(true), 600);
+  }
+  renderProfileBar();
+});
+    </script>
 <div class="wrap">
   <div class="bar" id="book-bar">
     <button class="btn active" onclick="setBook('Global Success',this)">📘 Global Success</button>
@@ -154,7 +354,36 @@
   <div id="sec-sq" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#fce7f3;color:#9d174d;"><span id="sq-info"></span><span id="sq-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><div id="sq-unit"></div><h3 style="margin:8px 0;">Bé hãy nghe và chọn đúng hình nhé!</h3><button class="spk" onclick="spk(sqTarget.word,0.95)">🔊 Nghe lại</button><button class="spk slow" onclick="spk(sqTarget.word,0.65)">🐢 Nghe chậm</button><div id="sq-fb" style="font-weight:bold;min-height:24px;margin-top:6px;"></div><div class="sq-grid" id="sq-grid"></div><button class="spk" style="background:#2563eb;" onclick="nextSq()">➡️ Câu mới tiếp theo</button></div></div>
   <div id="sec-mm" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#ccfbf1;color:#115e59;"><span id="mm-info"></span><span id="mm-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><p style="margin:4px 0;font-weight:bold;color:#0f766e;">Lật 2 thẻ bất kỳ để ghép đúng cặp Hình + Từ tiếng Anh!</p><div id="mm-fb" style="font-weight:bold;min-height:24px;color:#16a34a;"></div><div class="mm-grid" id="mm-grid"></div><button class="spk" style="background:#0d9488;margin-top:8px;" onclick="nextMm()">🔄 Ván mới</button></div></div>
   <div id="sec-puz" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#fef3c7;color:#92400e;"><span id="p-info"></span><span id="p-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><div id="p-unit"></div><div id="p-emo" style="font-size:60px;margin:6px 0;"></div><div id="p-vi" style="font-size:20px;font-weight:bold;color:#1e3a8a;"></div><div style="margin:6px 0;"><button class="spk" onclick="spk(curPuz.word,0.95)">🔊 Nghe từ</button> <button class="spk slow" onclick="spk(curPuz.word,0.65)">🐢 Nghe chậm</button></div><div class="slots" id="p-slots"></div><div id="p-fb" style="font-weight:bold;min-height:24px;"></div><div class="tiles" id="p-tiles"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;"><button class="spk" style="background:#dc2626;" onclick="rstPuz()">↺ Xóa ghép lại</button><button class="spk" style="background:#d97706;" onclick="hintPuz()">💡 Gợi ý 1 chữ</button><button class="spk" style="background:#16a34a;" onclick="nxtPuz()">➡️ Từ mới tiếp theo</button></div></div></div>
-  <div id="sec-bdg" class="sec" style="display:none;"><div class="card" style="text-align:center;"><h2>🏆 Bảng Vàng Thành Tích &amp; Bằng Khen Của Bé</h2><p style="font-size:16px;">Tổng điểm tích lũy của bé: <strong class="tot-sc" style="font-size:24px;color:#d97706;">0</strong> điểm</p><div class="badge-grid" id="badge-list"></div><div style="background:#f0fdf4;border:2px dashed #16a34a;padding:16px;border-radius:14px;margin-top:14px;"><h3 style="margin-top:0;color:#15803d;">🎓 In / Tải Bằng Khen Điện Tử Cho Bé</h3><input id="kid-name" class="inp" placeholder="Nhập họ tên của bé..."><button class="spk" style="margin-left:8px;padding:9px 18px;" onclick="makeCert()">🖼️ Xuất &amp; Tải Bằng Khen</button><div id="cert-preview" style="margin-top:14px;"></div></div></div></div>
+  <div id="sec-bdg" class="sec" style="display:none;">
+  <div class="card" style="text-align:center;">
+    <div style="background:linear-gradient(135deg,#fef08a,#fde047);border:2px solid #eab308;border-radius:14px;padding:14px;margin-bottom:14px;">
+      <div style="font-size:18px;font-weight:bold;color:#854d0e;">🎁 ĐUA TOP THÁNG — CHỐT GIẢI LÚC 21:00 NGÀY 27 HÀNG THÁNG</div>
+      <div style="font-size:14px;color:#713f12;margin-top:4px;">Top 3 bạn tích lũy điểm cao nhất kỳ sẽ nhận quà tặng từ BQT!</div>
+      <div style="margin-top:8px;font-size:15px;font-weight:bold;color:#dc2626;background:#fff;display:inline-block;padding:6px 14px;border-radius:20px;border:1.5px solid #ef4444;">⏰ Thời gian còn lại: <span id="cd-timer">Đang tính...</span></div>
+        </div>
+    <h2 id="bdg-cycle-title">🏆 Bảng Xếp Hạng Đua Top Tháng</h2>
+    <p style="font-size:16px;">Tài khoản đang học: <strong id="cur-kid-lbl" style="color:#1d4ed8;">Chưa đăng ký</strong> • Điểm kỳ này: <strong class="tot-sc" style="font-size:24px;color:#dc2626;">0</strong> điểm</p>
+    <div style="margin-bottom:10px;"><button class="spk" style="background:#2563eb;" onclick="loadCloudBoard()">🔄 Cập Nhật Bảng Xếp Hạng Mới Nhất</button></div>
+    <div style="overflow-x:auto;margin:10px 0;">
+      <table style="width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid #fde047;">
+        <thead><tr style="background:#fef9c3;color:#854d0e;"><th style="padding:8px;border:1px solid #fde047;">Hạng</th><th style="padding:8px;border:1px solid #fde047;">Học sinh (Nickname)</th><th style="padding:8px;border:1px solid #fde047;">Khối</th><th style="padding:8px;border:1px solid #fde047;">Tổng điểm</th></tr></thead>
+        <tbody id="top-board"><tr><td colspan="4" style="padding:12px;">⏳ Đang tải bảng xếp hạng trực tuyến...</td></tr></tbody>
+      </table>
+        </div>
+    <div id="prev-winners-box" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px;margin:14px 0;">
+      <h3 style="margin:0 0 8px;color:#15803d;" id="prev-cycle-title">🎖️ Vinh Danh Top 3 Kỳ Trước</h3>
+      <div id="prev-winners-list" style="font-weight:bold;color:#0f172a;font-size:15px;"></div>
+      <div style="margin-top:8px;font-size:13.5px;color:#1e3a8a;">🎉 Chúc mừng 3 bé xuất sắc nhất! Phụ huynh vui lòng chủ động liên hệ qua Gmail: <b><a href="mailto:tienganhtieuhoc365@gmail.com" style="color:#dc2626;">tienganhtieuhoc365@gmail.com</a></b> để nhận quà từ BQT nhé!</div>
+        </div>
+    <div class="badge-grid" id="badge-list"></div>
+    <div style="background:#f0fdf4;border:2px dashed #16a34a;padding:16px;border-radius:14px;margin-top:14px;">
+      <h3 style="margin-top:0;color:#15803d;">🎓 In / Tải Bằng Khen Điện Tử Cho Bé</h3>
+      <input id="kid-name" class="inp" placeholder="Nhập họ tên của bé...">
+      <button class="spk" style="margin-left:8px;padding:9px 18px;" onclick="makeCert()">🖼️ Xuất &amp; Tải Bằng Khen</button>
+      <div id="cert-preview" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
   <div class="ad" id="adsense-bottom"></div>
     </div>
 <div class="side-ad side-left" id="adsense-left"></div>
@@ -169,7 +398,7 @@ let totalScore = parseInt(localStorage.getItem('tath365_score') || '0', 10);
 const shuf = a => [...a].sort(() => Math.random() - 0.5);
 const getPool = () => DB[curBook][curGrade].map(x => ({unit:x[0], word:x[1], vi:x[2], emo:x[3], sen:x[4]}));
 
-function addScore(pts){ totalScore += pts; localStorage.setItem('tath365_score', totalScore); document.querySelectorAll('.tot-sc').forEach(e => e.textContent = totalScore); }
+function addScore(pts){ totalScore += pts; localStorage.setItem('tath365_score', totalScore); document.querySelectorAll('.tot-sc').forEach(e => e.textContent = totalScore); if(pts > 0) syncCloudScore(pts); }
 addScore(0);
 
 const decks = {}, lastUsed = {};
@@ -505,9 +734,50 @@ function pickPuz(i){
 function rstPuz(){ pPick = []; document.getElementById('p-fb').textContent = ""; drawPuz(false); }
 function hintPuz(){ const w = getPuzTarget(); if(pPick.length >= w.length) return; let ok = []; for(let i = 0; i < pPick.length; i++){ if(pScram[pPick[i]] === w[i]) ok.push(pPick[i]); else break; } pPick = ok; const idx = pScram.findIndex((c, i) => c === w[pPick.length] && !pPick.includes(i)); if(idx !== -1) pickPuz(idx); }
 
+let cdInterval = null;
+async function loadCloudBoard(){
+  const tb = document.getElementById('top-board');
+  if(!tb) return;
+  tb.innerHTML = '<tr><td colspan="4" style="padding:12px;">⏳ Đang đồng bộ điểm từ máy chủ...</td></tr>';
+  try{
+    const res = await fetch(CLOUD_API + '?action=board');
+    const data = await res.json();
+    if(data.ok){
+      document.getElementById('bdg-cycle-title').textContent = '🏆 Bảng Xếp Hạng Đua Top Kỳ ' + data.cycle;
+      const curU = getActiveUser();
+      const rows = data.topCur || [];
+      if(!rows.length){
+        tb.innerHTML = '<tr><td colspan="4" style="padding:12px;">Chưa có học sinh nào ghi điểm trong kỳ mới. Bé hãy làm bài ngay để dẫn đầu Top 1 nhé!</td></tr>';
+      }else{
+        tb.innerHTML = rows.map((p, idx) => {
+          const medal = idx === 0 ? '🥇 Top 1' : (idx === 1 ? '🥈 Top 2' : (idx === 2 ? '🥉 Top 3' : '#' + (idx+1)));
+          const isMe = curU && p.name.toLowerCase() === curU.name.toLowerCase();
+          const bg = isMe ? 'background:#dcfce7;font-weight:bold;color:#15803d;' : (idx < 3 ? 'background:#fefce8;font-weight:bold;' : '');
+          return '<tr style="' + bg + '"><td style="padding:8px;border:1px solid #fde047;">' + medal + '</td><td style="padding:8px;border:1px solid #fde047;text-align:left;">' + p.name + (isMe ? ' ⭐' : '') + '</td><td style="padding:8px;border:1px solid #fde047;">Lớp ' + p.grade + '</td><td style="padding:8px;border:1px solid #fde047;"><strong>' + p.score + '</strong> đ</td></tr>';
+        }).join('');
+      }
+      if(data.top3Prev && data.top3Prev.length > 0){
+        document.getElementById('prev-winners-box').style.display = 'block';
+        document.getElementById('prev-cycle-title').textContent = '🎖️ Vinh Danh Top 3 Xuất Sắc Kỳ ' + data.prevCycle + ' (Nhận Quà BQT)';
+        const icons = ['🥇', '🥈', '🥉'];
+        document.getElementById('prev-winners-list').innerHTML = data.top3Prev.map((w, i) => icons[i] + ' ' + w.name + ' (Lớp ' + w.grade + ' - ' + w.score + ' điểm)').join(' &nbsp;|&nbsp; ');
+      }
+    }
+  }catch(e){
+    tb.innerHTML = '<tr><td colspan="4" style="padding:12px;color:#dc2626;">⚠️ Không tải được bảng xếp hạng, bấm Cập Nhật lại nhé!</td></tr>';
+  }
+}
 function renderBadges(){
   const list = [{min:10,emo:"🌱",name:"Mầm Non Tiếng Anh",desc:"Đạt 10 điểm đầu tiên"},{min:50,emo:"🥉",name:"Ong Chăm Chỉ",desc:"Tích lũy từ 50 điểm"},{min:150,emo:"🥈",name:"Hiệp Sĩ Từ Vựng",desc:"Tích lũy từ 150 điểm"},{min:300,emo:"🥇",name:"Siêu Sao Tiểu Học",desc:"Tích lũy từ 300 điểm"}];
   document.getElementById('badge-list').innerHTML = list.map(b => '<div class="badge ' + (totalScore >= b.min ? 'unlocked' : '') + '"><div style="font-size:40px;">' + b.emo + '</div><div style="font-weight:bold;margin:4px 0;">' + b.name + '</div><div style="font-size:12px;">' + b.desc + '</div></div>').join('');
+  const u = getActiveUser();
+  const lbl = document.getElementById('cur-kid-lbl');
+  if(lbl) lbl.textContent = u ? (u.name + ' (Lớp ' + u.grade + ')') : 'Chưa đăng ký (Bấm nút xanh phía trên)';
+  if(u && document.getElementById('kid-name')) document.getElementById('kid-name').value = u.name;
+  clearInterval(cdInterval);
+  const tick = () => { const el = document.getElementById('cd-timer'); if(el) el.textContent = getDeadlineCountdown(); };
+  tick(); cdInterval = setInterval(tick, 1000);
+  loadCloudBoard();
 }
 function makeCert(){
   const name = (document.getElementById('kid-name').value || "Học Sinh Xuất Sắc").trim();
