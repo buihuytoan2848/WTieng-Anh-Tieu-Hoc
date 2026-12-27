@@ -208,9 +208,10 @@ async function submitRegister(){
   if(!name){ errEl.textContent = 'Bé hãy nhập Tên hoặc Nickname nhé!'; return; }
   btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra tên...';
   try{
-    const qReg = CLOUD_API + '?action=register&name=' + encodeURIComponent(name) + '&grade=' + encodeURIComponent(grade) + '&devId=' + encodeURIComponent(getDeviceId());
-    const res = await fetch(qReg);
-    const data = await res.json();
+    const url = CLOUD_API + '?action=register&name=' + encodeURIComponent(name) + '&grade=' + encodeURIComponent(grade) + '&devId=' + encodeURIComponent(getDeviceId()) + '&_t=' + Date.now();
+    const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+    const txt = await res.text();
+    const data = JSON.parse(txt);
     if(!data.ok){
       errEl.textContent = '❌ ' + (data.msg || 'Tên đã tồn tại, bé chọn tên khác nhé!');
       btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
@@ -224,7 +225,7 @@ async function submitRegister(){
     setActiveUser(name);
     closeRegModal();
   }catch(e){
-    errEl.textContent = '⚠️ Lỗi kết nối mạng, vui lòng thử lại!';
+    errEl.textContent = '⚠️ Lỗi kết nối: ' + (e.message || 'Vui lòng thử lại!');
   }
   btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
 }
