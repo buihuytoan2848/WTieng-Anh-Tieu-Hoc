@@ -108,95 +108,351 @@
 
     <script>
 const ADV_DB = {
-  1: [
-    ["Shapes & Patterns","circle","(n) hình tròn","⭕","The sun looks like a big circle."],
-    ["Shapes & Patterns","square","(n) hình vuông","🟧","A chessboard has many squares."],
-    ["Shapes & Patterns","triangle","(n) hình tam giác","🔺","A slice of pizza is a triangle."],
-    ["Shapes & Patterns","rectangle","(n) hình chữ nhật","▭","The classroom door is a rectangle."],
-    ["Baby Animals","puppy","(n) chó con","🐶","The little puppy is sleeping."],
-    ["Baby Animals","kitten","(n) mèo con","🐱","A soft kitten drinks warm milk."],
-    ["Baby Animals","duckling","(n) vịt con","🐤","Three yellow ducklings swim together."],
-    ["Baby Animals","bunny","(n) thỏ con","🐰","The bunny loves eating carrots."],
-    ["Musical Instruments","piano","(n) đàn dương cầm","🎹","She can play the piano."],
-    ["Musical Instruments","guitar","(n) đàn ghi-ta","🎸","My father plays the guitar."],
-    ["Musical Instruments","drum","(n) cái trống","🥁","Hit the drum with two sticks."],
-    ["Musical Instruments","flute","(n) cây sáo","🎶","He plays a sweet tune on the flute."],
-    ["Sky & Space","astronaut","(n) phi hành gia","👩‍🚀","An astronaut flies to the moon."],
-    ["Sky & Space","rocket","(n) tên lửa vũ trụ","🚀","The rocket goes up into the sky."],
-    ["Sky & Space","planet","(n) hành tinh","🪐","Earth is our beautiful planet."],
-    ["Sky & Space","telescope","(n) kính thiên văn","🔭","Look at the stars with a telescope."]
+  "1": [
+    [
+      "Adjectives",
+      "happy",
+      "vui vẻ",
+      "😊",
+      "I am very happy today."
+    ],
+    [
+      "Adjectives",
+      "hungry",
+      "đói bụng",
+      "😋",
+      "The little cat is hungry."
+    ],
+    [
+      "Adjectives",
+      "thirsty",
+      "khát nước",
+      "🥤",
+      "I am thirsty, give me water."
+    ],
+    [
+      "Adjectives",
+      "big",
+      "to lớn",
+      "🐘",
+      "The elephant is very big."
+    ],
+    [
+      "Adjectives",
+      "small",
+      "nhỏ bé",
+      "🐭",
+      "The mouse is small."
+    ],
+    [
+      "Nature",
+      "sun",
+      "mặt trời",
+      "☀️",
+      "The sun is bright."
+    ],
+    [
+      "Nature",
+      "moon",
+      "mặt trăng",
+      "🌙",
+      "Look at the yellow moon."
+    ],
+    [
+      "Nature",
+      "star",
+      "ngôi sao",
+      "⭐",
+      "I can see a shining star."
+    ],
+    [
+      "Nature",
+      "cloud",
+      "đám mây",
+      "☁️",
+      "The cloud is white."
+    ]
   ],
-  2: [
-    ["Feelings & Manners","cheerful","(adj) vui vẻ, phấn khởi","😄","She is always cheerful at school."],
-    ["Feelings & Manners","polite","(adj) lễ phép, lịch sự","🙇","Good children are polite to teachers."],
-    ["Feelings & Manners","brave","(adj) dũng cảm","🦸","The little boy is very brave."],
-    ["Feelings & Manners","thirsty","(adj) khát nước","🥤","He is thirsty after running."],
-    ["Wild Animals","crocodile","(n) con cá sấu","🐊","A crocodile has sharp teeth."],
-    ["Wild Animals","giraffe","(n) hươu cao cổ","🦒","The giraffe has a long neck."],
-    ["Wild Animals","kangaroo","(n) chuột túi","🦘","A kangaroo can jump very high."],
-    ["Wild Animals","penguin","(n) chim cánh cụt","🐧","Penguins live in cold places."],
-    ["Sweet Treats","delicious","(adj) ngon tuyệt","😋","My mother cooks delicious food."],
-    ["Sweet Treats","strawberry","(n) quả dâu tây","🍓","Strawberries are sweet and red."],
-    ["Sweet Treats","watermelon","(n) quả dưa hấu","🍉","We eat watermelon in summer."],
-    ["Sweet Treats","honey","(n) mật ong","🍯","Bears love sweet honey."],
-    ["Daily Actions","whisper","(v) nói thì thầm","🤫","Please whisper in the library."],
-    ["Daily Actions","climb","(v) leo trèo","🧗","Do not climb that tall tree."],
-    ["Daily Actions","catch","(v) bắt lấy","🤾","Can you catch the red ball?"],
-    ["Daily Actions","skip","(v) nhảy dây","🪢","The girls are skipping in the yard."]
+  "2": [
+    [
+      "Feelings",
+      "excited",
+      "hào hứng",
+      "🤩",
+      "We are excited about the party."
+    ],
+    [
+      "Feelings",
+      "tired",
+      "mệt mỏi",
+      "😫",
+      "He is tired after running."
+    ],
+    [
+      "Feelings",
+      "scared",
+      "sợ hãi",
+      "😨",
+      "She is scared of the dark."
+    ],
+    [
+      "Daily Objects",
+      "umbrella",
+      "cái ô/dù",
+      "☂️",
+      "Take an umbrella when it rains."
+    ],
+    [
+      "Daily Objects",
+      "camera",
+      "máy ảnh",
+      "📷",
+      "He takes photos with a camera."
+    ],
+    [
+      "Daily Objects",
+      "watch",
+      "đồng hồ đeo tay",
+      "⌚",
+      "My new watch is blue."
+    ],
+    [
+      "Animals",
+      "crocodile",
+      "cá sấu",
+      "🐊",
+      "The crocodile has sharp teeth."
+    ],
+    [
+      "Animals",
+      "penguin",
+      "chim cánh cụt",
+      "🐧",
+      "The penguin lives in cold places."
+    ]
   ],
-  3: [
-    ["School Equipment","dictionary","(n) cuốn từ điển","📕","Use a dictionary to check new words."],
-    ["School Equipment","timetable","(n) thời khóa biểu","📅","Look at our new timetable."],
-    ["School Equipment","uniform","(n) đồng phục","👔","We wear school uniforms on Monday."],
-    ["School Equipment","calculator","(n) máy tính cầm tay","🧮","Use a calculator in Maths club."],
-    ["Sports & Games","badminton","(n) môn cầu lông","🏸","They play badminton after school."],
-    ["Sports & Games","basketball","(n) môn bóng rổ","🏀","He is tall and plays basketball."],
-    ["Sports & Games","volleyball","(n) môn bóng chuyền","🏐","Girls like playing volleyball."],
-    ["Sports & Games","origami","(n) nghệ thuật gấp giấy","🦢","She is good at making origami."],
-    ["Extended Family","grandparents","(n) ông bà","👴","We visit our grandparents every week."],
-    ["Extended Family","cousin","(n) anh/chị/em họ","🧒","My cousin lives in Ho Chi Minh City."],
-    ["Extended Family","neighbour","(n) người hàng xóm","🏘️","Our neighbours are very friendly."],
-    ["Extended Family","relatives","(n) họ hàng, người thân","👨‍👩‍👧‍👦","All our relatives gather at Tet."],
-    ["Home Furniture","refrigerator","(n) tủ lạnh","🧊","Keep the milk in the refrigerator."],
-    ["Home Furniture","bookshelf","(n) giá sách","📚","Put your storybooks on the bookshelf."],
-    ["Home Furniture","curtain","(n) rèm cửa","🪟","Close the curtains at night."],
-    ["Home Furniture","waterfall","(n) thác nước","🏞️","The waterfall looks amazing."]
+  "3": [
+    [
+      "School & Subjects",
+      "timetable",
+      "thời khóa biểu",
+      "📅",
+      "Look at our new timetable."
+    ],
+    [
+      "School & Subjects",
+      "break time",
+      "giờ ra chơi",
+      "🔔",
+      "We chat with friends at break time."
+    ],
+    [
+      "School & Subjects",
+      "uniform",
+      "đồng phục",
+      "👕",
+      "We wear school uniform on Mondays."
+    ],
+    [
+      "School & Subjects",
+      "principal",
+      "hiệu trưởng",
+      "👨‍💼",
+      "Mr Loc is our school principal."
+    ],
+    [
+      "Descriptions",
+      "spacious",
+      "rộng rãi",
+      "🏟️",
+      "Our school playground is spacious."
+    ],
+    [
+      "Descriptions",
+      "modern",
+      "hiện đại",
+      "🏢",
+      "The computer room is very modern."
+    ],
+    [
+      "Descriptions",
+      "favourite",
+      "yêu thích nhất",
+      "❤️",
+      "Painting is my favourite hobby."
+    ],
+    [
+      "Descriptions",
+      "together",
+      "cùng nhau",
+      "👫",
+      "Let us play badminton together."
+    ],
+    [
+      "Household",
+      "wardrobe",
+      "tủ quần áo",
+      "🚪",
+      "The coat is in the wardrobe."
+    ],
+    [
+      "Household",
+      "cupboard",
+      "tủ chén bát",
+      "🗄️",
+      "The cups are in the cupboard."
+    ],
+    [
+      "Household",
+      "poster",
+      "áp phích tranh",
+      "🖼️",
+      "There is a poster on the wall."
+    ]
   ],
-  4: [
-    ["Academic Skills","geography","(n) môn Địa lý","🗺️","We learn about countries in Geography."],
-    ["Academic Skills","experiment","(n) thí nghiệm khoa học","🧪","We do science experiments in the lab."],
-    ["Academic Skills","pronunciation","(n) cách phát âm","🗣️","Practice English pronunciation daily."],
-    ["Academic Skills","competition","(n) cuộc thi đấu","🏆","He won the English speaking competition."],
-    ["Modern Careers","engineer","(n) kỹ sư","👷","An engineer designs bridges and machines."],
-    ["Modern Careers","journalist","(n) nhà báo","📰","A journalist writes news articles."],
-    ["Modern Careers","scientist","(n) nhà khoa học","🔬","Marie Curie was a famous scientist."],
-    ["Modern Careers","librarian","(n) thủ thư","📚","Ask the librarian for that storybook."],
-    ["City Navigation","stadium","(n) sân vận động","🏟️","Thousands of fans are at the stadium."],
-    ["City Navigation","pharmacy","(n) hiệu thuốc","💊","Buy some medicine at the pharmacy."],
-    ["City Navigation","crossroads","(n) ngã tư đường","🚦","Turn right at the next crossroads."],
-    ["City Navigation","roundabout","(n) vòng xuyến","🔄","Go straight past the roundabout."],
-    ["Extreme Weather","thunderstorm","(n) giông bão có sấm","⛈️","Stay indoors during a thunderstorm."],
-    ["Extreme Weather","temperature","(n) nhiệt độ","🌡️","The temperature today is 28 degrees."],
-    ["Extreme Weather","forecast","(n) dự báo thời tiết","📺","Watch the weather forecast before trips."],
-    ["Extreme Weather","excursion","(n) chuyến tham quan","🚌","Our class had an excursion to the zoo."]
+  "4": [
+    [
+      "Geography",
+      "countryside",
+      "vùng nông thôn",
+      "🌾",
+      "My grandparents live in the countryside."
+    ],
+    [
+      "Geography",
+      "capital",
+      "thủ đô",
+      "🏙️",
+      "Ha Noi is the capital of Vietnam."
+    ],
+    [
+      "Geography",
+      "hometown",
+      "quê hương",
+      "🏡",
+      "Hai Phong is my beloved hometown."
+    ],
+    [
+      "Geography",
+      "waterfall",
+      "thác nước",
+      "🌊",
+      "The waterfall is magnificent."
+    ],
+    [
+      "Time & Frequency",
+      "usually",
+      "thường xuyên",
+      "🔄",
+      "I usually read books in the evening."
+    ],
+    [
+      "Time & Frequency",
+      "sometimes",
+      "thỉnh thoảng",
+      "⏳",
+      "Sometimes we go to the cinema."
+    ],
+    [
+      "Time & Frequency",
+      "weekend",
+      "cuối tuần",
+      "🎉",
+      "What do you do at the weekend?"
+    ],
+    [
+      "Jobs & Skills",
+      "engineer",
+      "kỹ sư",
+      "👷",
+      "My brother wants to be an engineer."
+    ],
+    [
+      "Jobs & Skills",
+      "reporter",
+      "phóng viên",
+      "🎙️",
+      "The reporter is interviewing people."
+    ],
+    [
+      "Jobs & Skills",
+      "delicious",
+      "ngon tuyệt",
+      "🍲",
+      "My mother cooks delicious food."
+    ]
   ],
-  5: [
-    ["Future Professions","architect","(n) kiến trúc sư","📐","An architect designs modern buildings."],
-    ["Future Professions","programmer","(n) lập trình viên","💻","A computer programmer writes software."],
-    ["Future Professions","veterinarian","(n) bác sĩ thú y","🩺","A veterinarian takes care of sick animals."],
-    ["Future Professions","entrepreneur","(n) doanh nhân","💼","He dreams of becoming an entrepreneur."],
-    ["Health & Wellness","symptom","(n) triệu chứng","🩺","A cough is a common cold symptom."],
-    ["Health & Wellness","nutrition","(n) dinh dưỡng","🥗","Good nutrition helps children grow tall."],
-    ["Health & Wellness","energetic","(adj) tràn đầy năng lượng","⚡","Regular exercise keeps you energetic."],
-    ["Health & Wellness","vaccination","(n) tiêm chủng vắc-xin","💉","Vaccination protects us from diseases."],
-    ["World Heritage","destination","(n) điểm đến du lịch","📍","Ha Long Bay is a famous destination."],
-    ["World Heritage","itinerary","(n) lịch trình chuyến đi","🗓️","Check our travel itinerary carefully."],
-    ["World Heritage","spectacular","(adj) ngoạn mục, hùng vĩ","🌄","The mountain view is spectacular."],
-    ["World Heritage","heritage","(n) di sản văn hóa","🏮","Hoi An Ancient Town is a world heritage."],
-    ["Green Environment","environment","(n) môi trường","🌍","Everyone must protect the environment."],
-    ["Green Environment","pollution","(n) sự ô nhiễm","🏭","Planting trees reduces air pollution."],
-    ["Green Environment","recycle","(v) tái chế","♻️","We should recycle plastic bottles."],
-    ["Green Environment","pedestrian","(n) người đi bộ","🚶","Pedestrians must use the zebra crossing."]
+  "5": [
+    [
+      "Environment",
+      "environment",
+      "môi trường",
+      "🌍",
+      "We must protect our environment."
+    ],
+    [
+      "Environment",
+      "recycle",
+      "tái chế",
+      "♻️",
+      "Students should recycle plastic bottles."
+    ],
+    [
+      "Environment",
+      "pollution",
+      "sự ô nhiễm",
+      "🏭",
+      "Air pollution is harmful to health."
+    ],
+    [
+      "Travel & Culture",
+      "souvenir",
+      "quà lưu niệm",
+      "🎁",
+      "I bought a souvenir in Hoi An."
+    ],
+    [
+      "Travel & Culture",
+      "historical",
+      "thuộc lịch sử",
+      "🏰",
+      "We visited a historical museum."
+    ],
+    [
+      "Travel & Culture",
+      "peaceful",
+      "yên bình",
+      "🕊️",
+      "Life in the village is peaceful."
+    ],
+    [
+      "Travel & Culture",
+      "attractive",
+      "hấp dẫn",
+      "✨",
+      "Phu Quoc Island is very attractive."
+    ],
+    [
+      "Health & Advice",
+      "temperature",
+      "nhiệt độ/sốt",
+      "🌡️",
+      "You should take your temperature."
+    ],
+    [
+      "Health & Advice",
+      "medicine",
+      "thuốc uống",
+      "💊",
+      "Take this medicine twice a day."
+    ],
+    [
+      "Health & Advice",
+      "dentist",
+      "bác sĩ nha khoa",
+      "🦷",
+      "You should go to the dentist."
+    ]
   ]
 };
 

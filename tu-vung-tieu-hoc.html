@@ -112,60 +112,1296 @@
 
     <script>
 const TOPIC_DB = {
-  1: [
-    ["School things","book","quyển sách","📖","Open your book."],["School things","pen","bút mực","🖊️","This is my pen."],["School things","pencil","bút chì","✏️","I have a pencil."],["School things","ruler","thước kẻ","📏","It is a ruler."],["School things","rubber","cục tẩy","🧼","I have a rubber."],["School things","school bag","cặp sách","🎒","That is my school bag."],
-    ["Colours","red","màu đỏ","🔴","It is red."],["Colours","blue","màu xanh dương","🔵","My bag is blue."],["Colours","yellow","màu vàng","🟡","The sun is yellow."],["Colours","green","màu xanh lá","🟢","The leaf is green."],["Colours","black","màu đen","⚫","It is a black cat."],["Colours","orange","màu cam","🟠","It is an orange."],
-    ["Body parts","head","cái đầu","🗣️","Touch your head."],["Body parts","hand","bàn tay","✋","Wash your hands."],["Body parts","ear","cái tai","👂","Touch your ears."],["Body parts","eye","con mắt","👁️","Open your eyes."],["Body parts","nose","cái mũi","👃","Point to your nose."],["Body parts","mouth","cái miệng","👄","Open your mouth."],
-    ["Numbers","one","số một (1)","1️⃣","I have one pen."],["Numbers","two","số hai (2)","2️⃣","Two red apples."],["Numbers","three","số ba (3)","3️⃣","Three little ducks."],["Numbers","four","số bốn (4)","4️⃣","Four blue balls."],["Numbers","five","số năm (5)","5️⃣","Five yellow stars."],["Numbers","six to ten","số 6 đến 10","🔟","Six, seven, eight, nine, ten."],
-    ["Animals","cat","con mèo","🐱","I have a cat."],["Animals","dog","con chó","🐶","This is my dog."],["Animals","duck","con vịt","🦆","There is a duck."],["Animals","fish","con cá","🐟","Look at the fish."],["Animals","goat","con dê","🐐","The goat is white."],["Animals","monkey","con khỉ","🐒","Look at the monkey."],
-    ["Food & Drinks","apple","quả táo","🍎","I have a red apple."],["Food & Drinks","banana","quả chuối","🍌","I like bananas."],["Food & Drinks","cake","bánh kem","🎂","I like birthday cake."],["Food & Drinks","milk","sữa tươi","🥛","I like drinking milk."],["Food & Drinks","chicken","thịt gà","🍗","I like chicken."],["Food & Drinks","chips","khoai tây chiên","🍟","I like chips."],
-    ["Toys","ball","quả bóng","⚽","I have a ball."],["Toys","bike","xe đạp","🚲","This is my bike."],["Toys","car","xe ô tô","🚗","It is a red car."],["Toys","doll","búp bê","🪆","She has a doll."],["Toys","kite","con diều","🪁","Fly a kite."],
-    ["Family","mother","mẹ","👩","This is my mother."],["Family","father","bố","👨","This is my father."],["Family","sister","chị/em gái","👧","She is my sister."],["Family","brother","anh/em trai","👦","He is my brother."],["Family","baby","em bé","👶","The baby is cute."],
-    ["Home","door","cái cửa","🚪","Open the door."],["Home","window","cửa sổ","🪟","Close the window."],["Home","bed","cái giường","🛏️","Go to bed."],["Home","desk","bàn học","🪑","Touch your desk."],["Home","cup","cái tách","☕","This is a cup."]
+  "1": [
+    [
+      "School & Classroom",
+      "pen",
+      "bút mực",
+      "🖊️",
+      "It is a red pen."
+    ],
+    [
+      "School & Classroom",
+      "pencil",
+      "bút chì",
+      "✏️",
+      "I have a pencil."
+    ],
+    [
+      "School & Classroom",
+      "book",
+      "quyển sách",
+      "📖",
+      "Open your book."
+    ],
+    [
+      "School & Classroom",
+      "bag",
+      "cặp sách",
+      "🎒",
+      "That is my bag."
+    ],
+    [
+      "School & Classroom",
+      "desk",
+      "bàn học",
+      "🪑",
+      "It is a brown desk."
+    ],
+    [
+      "School & Classroom",
+      "ruler",
+      "thước kẻ",
+      "📏",
+      "This is my ruler."
+    ],
+    [
+      "Toys & Playground",
+      "ball",
+      "quả bóng",
+      "⚽",
+      "I have a ball."
+    ],
+    [
+      "Toys & Playground",
+      "bike",
+      "xe đạp",
+      "🚲",
+      "This is my bike."
+    ],
+    [
+      "Toys & Playground",
+      "car",
+      "xe ô tô",
+      "🚗",
+      "I have a red car."
+    ],
+    [
+      "Toys & Playground",
+      "kite",
+      "con diều",
+      "🪁",
+      "Look at my kite."
+    ],
+    [
+      "Toys & Playground",
+      "doll",
+      "búp bê",
+      "🪆",
+      "She has a cute doll."
+    ],
+    [
+      "Toys & Playground",
+      "robot",
+      "người máy",
+      "🤖",
+      "Is it a robot?"
+    ],
+    [
+      "Body parts",
+      "head",
+      "cái đầu",
+      "🗣️",
+      "Touch your head."
+    ],
+    [
+      "Body parts",
+      "hand",
+      "bàn tay",
+      "✋",
+      "Wash your hands."
+    ],
+    [
+      "Body parts",
+      "eye",
+      "con mắt",
+      "👁️",
+      "Open your eyes."
+    ],
+    [
+      "Body parts",
+      "ear",
+      "cái tai",
+      "👂",
+      "Touch your ears."
+    ],
+    [
+      "Body parts",
+      "nose",
+      "cái mũi",
+      "👃",
+      "Point to your nose."
+    ],
+    [
+      "Body parts",
+      "mouth",
+      "cái miệng",
+      "👄",
+      "Open your mouth."
+    ],
+    [
+      "Family",
+      "mother",
+      "người mẹ",
+      "👩",
+      "This is my mother."
+    ],
+    [
+      "Family",
+      "father",
+      "người bố",
+      "👨",
+      "This is my father."
+    ],
+    [
+      "Family",
+      "brother",
+      "anh/em trai",
+      "👦",
+      "He is my brother."
+    ],
+    [
+      "Family",
+      "sister",
+      "chị/em gái",
+      "👧",
+      "She is my sister."
+    ],
+    [
+      "Animals",
+      "cat",
+      "con mèo",
+      "🐱",
+      "I have a cat."
+    ],
+    [
+      "Animals",
+      "dog",
+      "con chó",
+      "🐶",
+      "This is my dog."
+    ],
+    [
+      "Animals",
+      "duck",
+      "con vịt",
+      "🦆",
+      "There is a duck."
+    ],
+    [
+      "Animals",
+      "goat",
+      "con dê",
+      "🐐",
+      "Look at the goat."
+    ],
+    [
+      "Animals",
+      "monkey",
+      "con khỉ",
+      "🐒",
+      "It is a monkey."
+    ],
+    [
+      "Animals",
+      "elephant",
+      "con voi",
+      "🐘",
+      "Look at the elephant."
+    ],
+    [
+      "Food & Drink",
+      "apple",
+      "quả táo",
+      "🍎",
+      "There is an apple."
+    ],
+    [
+      "Food & Drink",
+      "banana",
+      "quả chuối",
+      "🍌",
+      "I like bananas."
+    ],
+    [
+      "Food & Drink",
+      "cake",
+      "bánh kem",
+      "🎂",
+      "I have a cake."
+    ],
+    [
+      "Food & Drink",
+      "chicken",
+      "thịt gà",
+      "🍗",
+      "I like chicken."
+    ],
+    [
+      "Food & Drink",
+      "chips",
+      "khoai tây chiên",
+      "🍟",
+      "I like chips."
+    ],
+    [
+      "Food & Drink",
+      "fish",
+      "con cá",
+      "🐟",
+      "I like fish."
+    ],
+    [
+      "Food & Drink",
+      "milk",
+      "sữa tươi",
+      "🥛",
+      "I like milk."
+    ],
+    [
+      "Food & Drink",
+      "cup",
+      "cái tách",
+      "☕",
+      "This is a cup."
+    ]
   ],
-  2: [
-    ["Food & Party","pasta","mì Ý","🍝","The pasta is yummy."],["Food & Party","pizza","bánh pizza","🍕","The pizza is yummy."],["Food & Party","popcorn","bỏng ngô","🍿","He is eating popcorn."],["Food & Party","jelly","thạch rau câu","🍮","Pass me the jelly."],["Food & Party","yogurt","sữa chua","🍨","I want some yogurt."],
-    ["Nature & Outdoor","rainbow","cầu vồng","🌈","I can see a rainbow."],["Nature & Outdoor","river","dòng sông","🏞️","Look at the long river."],["Nature & Outdoor","road","con đường","🛣️","The car is on the road."],["Nature & Outdoor","sea","biển cả","🌊","We are at the seaside."],["Nature & Outdoor","village","ngôi làng","🏡","Can you draw a village?"],
-    ["Clothes","shirt","áo sơ mi","👔","He is wearing a shirt."],["Clothes","shoes","đôi giày","👟","Where are my shoes?"],["Clothes","shorts","quần soóc","🩳","I wear shorts in summer."],["Clothes","skirt","chân váy","👗","She has a pink skirt."],["Clothes","socks","đôi tất","🧦","Put on your socks."],
-    ["Farm & Zoo","fox","con cáo","🦊","There is a red fox."],["Farm & Zoo","zebra","ngựa vằn","🦓","Do you like the zebra?"],["Farm & Zoo","zoo","sở thú","🦁","We are at the zoo."],["Farm & Zoo","tiger","con hổ","🐯","Look at the tiger."],["Farm & Zoo","horse","con ngựa","🐴","There is a brown horse."],
-    ["Backyard & Play","slide","cầu trượt","🛝","She is on the slide."],["Backyard & Play","swing","xích đu","🎠","Playing on the swing."],["Backyard & Play","sandbox","hố cát","🏖️","Playing in the sandbox."],["Backyard & Play","tent","cái lều","⛺","Sleeping in a tent."],
-    ["Kitchen","bowl","cái bát","🥣","Pass me the bowl."],["Kitchen","spoon","cái thìa","🥄","I need a spoon."],["Kitchen","plate","cái đĩa","🍽️","Put the cake on the plate."],["Kitchen","water","nước lọc","💧","Drink some water."],
-    ["Numbers 11-20","eleven","số 11","1️⃣","Eleven apples."],["Numbers 11-20","twelve","số 12","2️⃣","Twelve stars."],["Numbers 11-20","fifteen","số 15","5️⃣","Fifteen pencils."],["Numbers 11-20","twenty","số 20","🔟","Count to twenty."],
-    ["Days of Week","Monday","Thứ Hai","📅","Today is Monday."],["Days of Week","Wednesday","Thứ Tư","📅","We have English on Wednesday."],["Days of Week","Friday","Thứ Sáu","📅","I like Friday."],["Days of Week","Sunday","Chủ Nhật","☀️","No school on Sunday."],
-    ["Actions","drawing","vẽ tranh","🎨","She is drawing."],["Actions","singing","ca hát","🎤","He is singing."],["Actions","running","chạy bộ","🏃","They are running."],["Actions","swimming","bơi lội","🏊","I am swimming."]
+  "2": [
+    [
+      "Birthday & Food",
+      "pasta",
+      "mì Ý",
+      "🍝",
+      "The pasta is yummy."
+    ],
+    [
+      "Birthday & Food",
+      "pizza",
+      "bánh pizza",
+      "🍕",
+      "The pizza is yummy."
+    ],
+    [
+      "Birthday & Food",
+      "popcorn",
+      "bỏng ngô",
+      "🍿",
+      "The popcorn is yummy."
+    ],
+    [
+      "Birthday & Food",
+      "jelly",
+      "thạch rau câu",
+      "🍮",
+      "Pass me the jelly."
+    ],
+    [
+      "Birthday & Food",
+      "yogurt",
+      "sữa chua",
+      "🍨",
+      "I want some yogurt."
+    ],
+    [
+      "Birthday & Food",
+      "ice cream",
+      "kem tươi",
+      "🍦",
+      "She likes ice cream."
+    ],
+    [
+      "Birthday & Food",
+      "water",
+      "nước lọc",
+      "💧",
+      "Drink some water."
+    ],
+    [
+      "Nature & Seaside",
+      "rainbow",
+      "cầu vồng",
+      "🌈",
+      "I can see a rainbow."
+    ],
+    [
+      "Nature & Seaside",
+      "river",
+      "dòng sông",
+      "🏞️",
+      "I can see a river."
+    ],
+    [
+      "Nature & Seaside",
+      "road",
+      "con đường",
+      "🛣️",
+      "I can see a road."
+    ],
+    [
+      "Nature & Seaside",
+      "sail",
+      "cánh buồm",
+      "⛵",
+      "Look at the sail."
+    ],
+    [
+      "Nature & Seaside",
+      "village",
+      "ngôi làng",
+      "🏡",
+      "Can you draw a village?"
+    ],
+    [
+      "Nature & Seaside",
+      "tree",
+      "cái cây",
+      "🌳",
+      "There is a big tree."
+    ],
+    [
+      "Nature & Seaside",
+      "flower",
+      "bông hoa",
+      "🌸",
+      "Look at the pink flower."
+    ],
+    [
+      "Farm & Zoo",
+      "box",
+      "cái hộp",
+      "📦",
+      "Is there a box?"
+    ],
+    [
+      "Farm & Zoo",
+      "fox",
+      "con cáo",
+      "🦊",
+      "Is there a fox?"
+    ],
+    [
+      "Farm & Zoo",
+      "zebra",
+      "ngựa vằn",
+      "🦓",
+      "Do you like the zebra?"
+    ],
+    [
+      "Farm & Zoo",
+      "zoo",
+      "sở thú",
+      "🦁",
+      "We are at the zoo."
+    ],
+    [
+      "Farm & Zoo",
+      "tiger",
+      "con hổ",
+      "🐯",
+      "Look at the tiger."
+    ],
+    [
+      "Farm & Zoo",
+      "giraffe",
+      "hươu cao cổ",
+      "🦒",
+      "The giraffe is tall."
+    ],
+    [
+      "Clothes",
+      "shirt",
+      "áo sơ mi",
+      "👔",
+      "He is wearing a shirt."
+    ],
+    [
+      "Clothes",
+      "skirt",
+      "chân váy",
+      "👗",
+      "She is wearing a skirt."
+    ],
+    [
+      "Clothes",
+      "shoes",
+      "đôi giày",
+      "👟",
+      "Put on your shoes."
+    ],
+    [
+      "Clothes",
+      "hat",
+      "cái mũ",
+      "🎩",
+      "That is a hat."
+    ],
+    [
+      "Actions",
+      "flying a kite",
+      "thả diều",
+      "🪁",
+      "He is flying a kite."
+    ],
+    [
+      "Actions",
+      "riding a bike",
+      "đi xe đạp",
+      "🚴",
+      "She is riding a bike."
+    ],
+    [
+      "Actions",
+      "swimming",
+      "bơi lội",
+      "🏊",
+      "They are swimming."
+    ],
+    [
+      "Actions",
+      "running",
+      "chạy bộ",
+      "🏃",
+      "He is running fast."
+    ]
   ],
-  3: [
-    ["School things","book","quyển sách","📖","Open your book."],["School things","pen","bút mực","🖊️","This is my pen."],["School things","pencil","bút chì","✏️","I have a pencil."],["School things","ruler","thước kẻ","📏","It is a ruler."],["School things","rubber","cục tẩy","🧼","I have a rubber."],["School things","school bag","cặp sách","🎒","That is my school bag."],
-    ["Classroom","classroom","phòng học","🏫","This is my classroom."],["Classroom","computer room","phòng tin học","💻","Let us go to the computer room."],["Classroom","gym","nhà thể chất","🤸","We play in the gym."],["Classroom","library","thư viện","🏛️","Read books in the library."],["Classroom","playground","sân chơi","🛝","Is that our playground?"],
-    ["Colours","red","màu đỏ","🔴","It is red."],["Colours","blue","màu xanh dương","🔵","My bag is blue."],["Colours","yellow","màu vàng","🟡","The sun is yellow."],["Colours","green","màu xanh lá","🟢","The leaf is green."],["Colours","black","màu đen","⚫","It is a black cat."],["Colours","orange","màu cam","🟠","It is an orange."],
-    ["Body parts","head","cái đầu","🗣️","Touch your head."],["Body parts","hand","bàn tay","✋","Wash your hands."],["Body parts","ear","cái tai","👂","Touch your ears."],["Body parts","eye","con mắt","👁️","Open your eyes."],["Body parts","nose","cái mũi","👃","Point to your nose."],["Body parts","mouth","cái miệng","👄","Open your mouth."],
-    ["Hobbies","cooking","nấu ăn","🍳","My hobby is cooking."],["Hobbies","swimming","bơi lội","🏊","My hobby is swimming."],["Hobbies","dancing","nhảy múa","💃","I like dancing."],["Hobbies","singing","ca hát","🎤","She likes singing."],
-    ["Sports","football","bóng đá","⚽","I play football at break time."],["Sports","basketball","bóng rổ","🏀","He likes playing basketball."],["Sports","badminton","cầu lông","🏸","They play badminton."],
-    ["Activities","reading","đọc sách","📚","I am reading a book."],["Activities","drawing","vẽ tranh","🎨","She is drawing a picture."],["Activities","listening to music","nghe nhạc","🎧","He is listening to music."],
-    ["Numbers","one to five","số 1 đến 5","5️⃣","One, two, three, four, five."],["Numbers","six to ten","số 6 đến 10","🔟","Six, seven, eight, nine, ten."],
-    ["Rooms & Pets","bedroom","phòng ngủ","🛏️","It is in the bedroom."],["Rooms & Pets","kitchen","nhà bếp","🍳","Mother is in the kitchen."],["Rooms & Pets","parrot","con vẹt","🦜","Do you have any parrots?"],["Rooms & Pets","rabbit","con thỏ","🐇","I have two rabbits."]
+  "3": [
+    [
+      "Body parts",
+      "head",
+      "cái đầu",
+      "🗣️",
+      "Touch your head."
+    ],
+    [
+      "Body parts",
+      "hand",
+      "bàn tay",
+      "✋",
+      "Clap your hands."
+    ],
+    [
+      "Body parts",
+      "eye",
+      "con mắt",
+      "👁️",
+      "Open your eyes."
+    ],
+    [
+      "Body parts",
+      "ear",
+      "cái tai",
+      "👂",
+      "Touch your ears."
+    ],
+    [
+      "Body parts",
+      "nose",
+      "cái mũi",
+      "👃",
+      "Touch your nose."
+    ],
+    [
+      "Body parts",
+      "mouth",
+      "cái miệng",
+      "👄",
+      "Open your mouth."
+    ],
+    [
+      "Body parts",
+      "face",
+      "khuôn mặt",
+      "😊",
+      "Wash your face."
+    ],
+    [
+      "Body parts",
+      "hair",
+      "mái tóc",
+      "💇",
+      "Comb your hair."
+    ],
+    [
+      "Hobbies",
+      "swimming",
+      "bơi lội",
+      "🏊",
+      "My hobby is swimming."
+    ],
+    [
+      "Hobbies",
+      "dancing",
+      "nhảy múa",
+      "💃",
+      "I like dancing."
+    ],
+    [
+      "Hobbies",
+      "painting",
+      "vẽ tranh",
+      "🎨",
+      "My hobby is painting."
+    ],
+    [
+      "Hobbies",
+      "reading",
+      "đọc sách",
+      "📖",
+      "My hobby is reading."
+    ],
+    [
+      "Hobbies",
+      "cooking",
+      "nấu ăn",
+      "🍳",
+      "My hobby is cooking."
+    ],
+    [
+      "Hobbies",
+      "walking",
+      "đi bộ",
+      "🚶",
+      "I like walking in the park."
+    ],
+    [
+      "Hobbies",
+      "singing",
+      "ca hát",
+      "🎤",
+      "My hobby is singing."
+    ],
+    [
+      "Hobbies",
+      "running",
+      "chạy bộ",
+      "🏃",
+      "He likes running."
+    ],
+    [
+      "School rooms",
+      "classroom",
+      "phòng học",
+      "🏫",
+      "This is my classroom."
+    ],
+    [
+      "School rooms",
+      "library",
+      "thư viện",
+      "🏛️",
+      "Let us go to the library."
+    ],
+    [
+      "School rooms",
+      "gym",
+      "phòng thể chất",
+      "🤸",
+      "Let us go to the gym."
+    ],
+    [
+      "School rooms",
+      "art room",
+      "phòng mỹ thuật",
+      "🖼️",
+      "That is the art room."
+    ],
+    [
+      "School rooms",
+      "music room",
+      "phòng âm nhạc",
+      "🎼",
+      "Let us go to the music room."
+    ],
+    [
+      "School rooms",
+      "computer room",
+      "phòng tin học",
+      "💻",
+      "Is that the computer room?"
+    ],
+    [
+      "School rooms",
+      "playground",
+      "sân chơi",
+      "🛝",
+      "Our playground is large."
+    ],
+    [
+      "School things",
+      "school bag",
+      "cặp sách",
+      "🎒",
+      "I have a new school bag."
+    ],
+    [
+      "School things",
+      "book",
+      "quyển sách",
+      "📚",
+      "Open your book please."
+    ],
+    [
+      "School things",
+      "pen",
+      "bút mực",
+      "🖊️",
+      "Do you have a pen?"
+    ],
+    [
+      "School things",
+      "pencil",
+      "bút chì",
+      "✏️",
+      "I have a pencil."
+    ],
+    [
+      "School things",
+      "pencil case",
+      "hộp bút",
+      "👝",
+      "That is my pencil case."
+    ],
+    [
+      "School things",
+      "ruler",
+      "thước kẻ",
+      "📏",
+      "I have a ruler."
+    ],
+    [
+      "School things",
+      "eraser",
+      "cục tẩy",
+      "🧼",
+      "Do you have an eraser?"
+    ],
+    [
+      "School things",
+      "notebook",
+      "quyển vở",
+      "📓",
+      "I have two notebooks."
+    ],
+    [
+      "Colours",
+      "red",
+      "màu đỏ",
+      "🔴",
+      "My school bag is red."
+    ],
+    [
+      "Colours",
+      "blue",
+      "màu xanh dương",
+      "🔵",
+      "The pen is blue."
+    ],
+    [
+      "Colours",
+      "yellow",
+      "màu vàng",
+      "🟡",
+      "The ruler is yellow."
+    ],
+    [
+      "Colours",
+      "orange",
+      "màu cam",
+      "🟠",
+      "My pencil case is orange."
+    ],
+    [
+      "Colours",
+      "green",
+      "màu xanh lá",
+      "🟢",
+      "The book is green."
+    ],
+    [
+      "Colours",
+      "black",
+      "màu đen",
+      "⚫",
+      "My shoes are black."
+    ],
+    [
+      "Colours",
+      "white",
+      "màu trắng",
+      "⚪",
+      "The eraser is white."
+    ],
+    [
+      "Colours",
+      "brown",
+      "màu nâu",
+      "🟤",
+      "The desk is brown."
+    ],
+    [
+      "Sports",
+      "badminton",
+      "cầu lông",
+      "🏸",
+      "I play badminton at break time."
+    ],
+    [
+      "Sports",
+      "football",
+      "bóng đá",
+      "⚽",
+      "He plays football at break time."
+    ],
+    [
+      "Sports",
+      "basketball",
+      "bóng rổ",
+      "🏀",
+      "They play basketball."
+    ],
+    [
+      "Sports",
+      "volleyball",
+      "bóng chuyền",
+      "🏐",
+      "We play volleyball."
+    ],
+    [
+      "Sports",
+      "table tennis",
+      "bóng bàn",
+      "🏓",
+      "She plays table tennis."
+    ],
+    [
+      "Sports",
+      "chess",
+      "cờ vua",
+      "♟️",
+      "I play chess with my friend."
+    ],
+    [
+      "Activities",
+      "drawing",
+      "vẽ tranh",
+      "🖍️",
+      "She is drawing a picture."
+    ],
+    [
+      "Activities",
+      "listening to music",
+      "nghe nhạc",
+      "🎧",
+      "He is listening to music."
+    ],
+    [
+      "Activities",
+      "skating",
+      "trượt pa-tanh",
+      "🛼",
+      "They are skating."
+    ],
+    [
+      "Activities",
+      "skipping",
+      "nhảy dây",
+      "🪢",
+      "The girls are skipping."
+    ],
+    [
+      "Activities",
+      "cycling",
+      "đạp xe",
+      "🚴",
+      "We are cycling in the park."
+    ],
+    [
+      "House & Pets",
+      "bedroom",
+      "phòng ngủ",
+      "🛏️",
+      "It is in the bedroom."
+    ],
+    [
+      "House & Pets",
+      "kitchen",
+      "nhà bếp",
+      "🍳",
+      "She is in the kitchen."
+    ],
+    [
+      "House & Pets",
+      "living room",
+      "phòng khách",
+      "🛋️",
+      "We are in the living room."
+    ],
+    [
+      "House & Pets",
+      "bathroom",
+      "phòng tắm",
+      "🛁",
+      "The bathroom is clean."
+    ],
+    [
+      "House & Pets",
+      "parrot",
+      "con vẹt",
+      "🦜",
+      "Do you have any parrots?"
+    ],
+    [
+      "House & Pets",
+      "rabbit",
+      "con thỏ",
+      "🐇",
+      "I have two rabbits."
+    ],
+    [
+      "House & Pets",
+      "goldfish",
+      "cá vàng",
+      "🐠",
+      "She has three goldfish."
+    ]
   ],
-  4: [
-    ["Subjects","science","môn Khoa học","🔬","My favourite subject is Science."],["Subjects","vietnamese","môn Tiếng Việt","🇻🇳","I like Vietnamese."],["Subjects","music","môn Âm nhạc","🎵","I have Music today."],["Subjects","maths","môn Toán","📐","I study Maths on Mondays."],["Subjects","history","môn Lịch sử","📜","History is interesting."],
-    ["Jobs","doctor","bác sĩ","👨‍⚕️","He is a doctor."],["Jobs","farmer","nông dân","👨‍🌾","The farmer works on a farm."],["Jobs","driver","tài xế","🚌","My uncle is a bus driver."],["Jobs","nurse","y tá","👩‍⚕️","She works in a hospital."],["Jobs","worker","công nhân","👷","He is a factory worker."],
-    ["Weather","sunny","trời nắng","☀️","It was sunny yesterday."],["Weather","rainy","trời mưa","🌧️","It is rainy today."],["Weather","windy","trời gió","💨","It is cool and windy."],["Weather","cloudy","nhiều mây","☁️","The sky is cloudy."],
-    ["Places","bakery","tiệm bánh","🥖","Let us go to the bakery."],["Places","supermarket","siêu thị","🛒","Where is the supermarket?"],["Places","cinema","rạp chiếu phim","🎬","Go to the cinema."],["Places","campsite","khu cắm trại","🏕️","We were at the campsite."],
-    ["Countries","Vietnam","Việt Nam","🇻🇳","I am from Vietnam."],["Countries","America","Nước Mỹ","🇺🇸","He is from America."],["Countries","England","Nước Anh","🇬🇧","She is from England."],["Countries","Japan","Nhật Bản","🇯🇵","They are from Japan."],
-    ["Daily Routines","get up","thức dậy","⏰","I get up at six o'clock."],["Daily Routines","have breakfast","ăn sáng","🍞","I have breakfast at six thirty."],["Daily Routines","go to school","đi học","🏫","I go to school at seven."],["Daily Routines","go to bed","đi ngủ","🛌","I go to bed at nine."],
-    ["Food & Drinks","lemonade","nước chanh","🍋","I want some lemonade."],["Food & Drinks","noodles","mì, phở","🍜","My favourite food is noodles."],["Food & Drinks","grape","quả nho","🍇","I like sweet grapes."],["Food & Drinks","coconut","quả dừa","🥥","Coconut water is fresh."],
-    ["Animals at Zoo","crocodile","cá sấu","🐊","I saw a crocodile at the zoo."],["Animals at Zoo","giraffe","hươu cao cổ","🦒","The giraffe is very tall."],["Animals at Zoo","peacock","con công","🦚","The peacock is dancing."],["Animals at Zoo","hippo","hà mã","🦛","The hippo is big."],
-    ["Appearance","tall","cao","📏","My brother is tall."],["Appearance","slim","mảnh mai","🧍","My sister is slim."],["Appearance","strong","khỏe mạnh","💪","The farmer is strong."],["Appearance","young","trẻ trung","😊","My teacher is young."]
+  "4": [
+    [
+      "Countries",
+      "Vietnam",
+      "Việt Nam",
+      "🇻🇳",
+      "I am from Vietnam."
+    ],
+    [
+      "Countries",
+      "America",
+      "Nước Mỹ",
+      "🇺🇸",
+      "He is from America."
+    ],
+    [
+      "Countries",
+      "Britain",
+      "Nước Anh",
+      "🇬🇧",
+      "She is from Britain."
+    ],
+    [
+      "Countries",
+      "Australia",
+      "Nước Úc",
+      "🇦🇺",
+      "They are from Australia."
+    ],
+    [
+      "Countries",
+      "Japan",
+      "Nhật Bản",
+      "🇯🇵",
+      "My friend is from Japan."
+    ],
+    [
+      "Daily routines",
+      "get up",
+      "thức dậy",
+      "⏰",
+      "I get up at six o'clock."
+    ],
+    [
+      "Daily routines",
+      "have breakfast",
+      "ăn sáng",
+      "🥪",
+      "I have breakfast at six thirty."
+    ],
+    [
+      "Daily routines",
+      "go to school",
+      "đi học",
+      "🏫",
+      "We go to school at seven."
+    ],
+    [
+      "Daily routines",
+      "go to bed",
+      "đi ngủ",
+      "🛌",
+      "He goes to bed at nine."
+    ],
+    [
+      "Subjects",
+      "science",
+      "môn Khoa học",
+      "🔬",
+      "My favourite subject is Science."
+    ],
+    [
+      "Subjects",
+      "vietnamese",
+      "môn Tiếng Việt",
+      "🇻🇳",
+      "I like Vietnamese."
+    ],
+    [
+      "Subjects",
+      "music",
+      "môn Âm nhạc",
+      "🎵",
+      "I have Music today."
+    ],
+    [
+      "Subjects",
+      "maths",
+      "môn Toán",
+      "📐",
+      "I study Maths on Mondays."
+    ],
+    [
+      "Subjects",
+      "english",
+      "môn Tiếng Anh",
+      "🔤",
+      "We have English on Fridays."
+    ],
+    [
+      "Subjects",
+      "art",
+      "môn Mỹ thuật",
+      "🎨",
+      "She likes Art very much."
+    ],
+    [
+      "Jobs",
+      "doctor",
+      "bác sĩ",
+      "👨‍⚕️",
+      "He is a doctor."
+    ],
+    [
+      "Jobs",
+      "farmer",
+      "nông dân",
+      "👨‍🌾",
+      "The farmer works on a farm."
+    ],
+    [
+      "Jobs",
+      "driver",
+      "tài xế",
+      "🚌",
+      "My uncle is a bus driver."
+    ],
+    [
+      "Jobs",
+      "nurse",
+      "y tá",
+      "👩‍⚕️",
+      "She is a nurse."
+    ],
+    [
+      "Jobs",
+      "teacher",
+      "giáo viên",
+      "👩‍🏫",
+      "My mother is a teacher."
+    ],
+    [
+      "Jobs",
+      "cook",
+      "đầu bếp",
+      "👨‍🍳",
+      "His father is a cook."
+    ],
+    [
+      "Weather",
+      "sunny",
+      "trời nắng",
+      "☀️",
+      "It was sunny yesterday."
+    ],
+    [
+      "Weather",
+      "rainy",
+      "trời mưa",
+      "🌧️",
+      "It is rainy today."
+    ],
+    [
+      "Weather",
+      "windy",
+      "trời gió",
+      "💨",
+      "It is cool and windy."
+    ],
+    [
+      "Weather",
+      "cloudy",
+      "trời nhiều mây",
+      "☁️",
+      "It is cloudy in Ha Noi."
+    ],
+    [
+      "Places & Holidays",
+      "beach",
+      "bãi biển",
+      "🏖️",
+      "We were at the beach."
+    ],
+    [
+      "Places & Holidays",
+      "campsite",
+      "khu cắm trại",
+      "🏕️",
+      "We were at the campsite."
+    ],
+    [
+      "Places & Holidays",
+      "mountain",
+      "ngọn núi",
+      "⛰️",
+      "It is in the mountains."
+    ],
+    [
+      "Places & Holidays",
+      "bakery",
+      "tiệm bánh",
+      "🥖",
+      "Let us go to the bakery."
+    ],
+    [
+      "Places & Holidays",
+      "supermarket",
+      "siêu thị",
+      "🛒",
+      "Where is the supermarket?"
+    ],
+    [
+      "Places & Holidays",
+      "bookshop",
+      "hiệu sách",
+      "📚",
+      "I want to go to the bookshop."
+    ],
+    [
+      "Places & Holidays",
+      "lemonade",
+      "nước chanh",
+      "🍋",
+      "I want some lemonade."
+    ]
   ],
-  5: [
-    ["Future Jobs","firefighter","lính cứu hỏa","🚒","I would like to be a firefighter."],["Future Jobs","gardener","người làm vườn","🧑‍🌾","He would like to be a gardener."],["Future Jobs","writer","nhà văn","✍️","She would like to be a writer."],["Future Jobs","astronaut","phi hành gia","👩‍🚀","Fly to the moon."],["Future Jobs","architect","kiến trúc sư","📐","Design tall buildings."],
-    ["Health","headache","đau đầu","🤕","I have a headache."],["Health","toothache","đau răng","🦷","Go to the dentist."],["Health","fever","bị sốt","🤒","Drink warm water."],["Health","stomach ache","đau bụng","🤢","Do not eat too much."],["Health","exercise","tập thể dục","🏃","Do morning exercise."],
-    ["Travel & Holidays","aquarium","thủy cung","🐬","We saw dolphins at the aquarium."],["Travel & Holidays","pagoda","ngôi chùa","⛩️","Visit Thien Mu Pagoda."],["Travel & Holidays","museum","bảo tàng","🏛️","The museum is interesting."],["Travel & Holidays","island","hòn đảo","🏝️","Visit Phu Quoc Island."],["Travel & Holidays","fireworks","pháo hoa","🎆","Watch fireworks at Tet."],
-    ["Homes & Addresses","building","tòa nhà","🏢","Do you live in this building?"],["Homes & Addresses","tower","tòa tháp","🗼","I live on the tenth floor of Ha Noi Tower."],["Homes & Addresses","flat","căn hộ chung cư","🏠","My family lives in a flat."],["Homes & Addresses","address","địa chỉ nhà","📍","What is your address?"],
-    ["Free Time","violin","đàn vi-ô-lông","🎻","I like playing the violin."],["Free Time","surf the internet","lướt mạng","💻","He surfs the internet."],["Free Time","go camping","đi cắm trại","🏕️","We often go camping."],["Free Time","watch cartoons","xem hoạt hình","📺","She watches cartoons."],
-    ["School Activities","solve maths problems","giải toán","🧮","He likes solving maths problems."],["School Activities","read stories","đọc truyện","📚","She likes reading English stories."],["School Activities","do projects","làm dự án","📊","We do projects together."],["School Activities","play games","chơi trò chơi","🎮","They play games at break time."],
-    ["Transport","underground","tàu điện ngầm","🚇","Go by underground."],["Transport","coach","xe khách đường dài","🚌","Travel to Da Nang by coach."],["Transport","ferry","phà qua sông","⛴️","Cross the river by ferry."],["Transport","bridge","cây cầu","🌉","Walk across Dragon Bridge."],
-    ["Seasons & Weather","spring","mùa xuân","🌸","It is warm in spring."],["Seasons & Weather","summer","mùa hè","☀️","It is hot and sunny in summer."],["Seasons & Weather","autumn","mùa thu","🍂","It is cool in autumn."],["Seasons & Weather","winter","mùa đông","❄️","It is cold in winter."],
-    ["Festivals","Children's Day","Tết Thiếu nhi","🎈","We sing and dance on Children's Day."],["Festivals","Teachers' Day","Ngày Nhà giáo","💐","Give flowers on Teachers' Day."],["Festivals","Mid-Autumn Festival","Tết Trung thu","🏮","Eat mooncakes at Mid-Autumn Festival."],["Festivals","Sports Day","Ngày hội Thể thao","🏅","Play football on Sports Day."]
+  "5": [
+    [
+      "Future jobs",
+      "firefighter",
+      "lính cứu hỏa",
+      "🚒",
+      "I would like to be a firefighter."
+    ],
+    [
+      "Future jobs",
+      "gardener",
+      "người làm vườn",
+      "🧑‍🌾",
+      "He would like to be a gardener."
+    ],
+    [
+      "Future jobs",
+      "writer",
+      "nhà văn",
+      "✍️",
+      "She would like to be a writer."
+    ],
+    [
+      "Future jobs",
+      "architect",
+      "kiến trúc sư",
+      "📐",
+      "I would like to be an architect."
+    ],
+    [
+      "Future jobs",
+      "pilot",
+      "phi công",
+      "✈️",
+      "He would like to be a pilot."
+    ],
+    [
+      "Future jobs",
+      "dentist",
+      "nha sĩ",
+      "🦷",
+      "She would like to be a dentist."
+    ],
+    [
+      "Personality",
+      "active",
+      "năng động",
+      "⚡",
+      "He is an active boy."
+    ],
+    [
+      "Personality",
+      "clever",
+      "thông minh",
+      "🧠",
+      "She is very clever."
+    ],
+    [
+      "Personality",
+      "friendly",
+      "thân thiện",
+      "🤝",
+      "Our classmates are friendly."
+    ],
+    [
+      "Personality",
+      "helpful",
+      "hay giúp đỡ",
+      "💖",
+      "Lan is kind and helpful."
+    ],
+    [
+      "School trips & Places",
+      "aquarium",
+      "thủy cung",
+      "🐬",
+      "We went to the aquarium."
+    ],
+    [
+      "School trips & Places",
+      "pagoda",
+      "ngôi chùa",
+      "⛩️",
+      "We visited the old pagoda."
+    ],
+    [
+      "School trips & Places",
+      "museum",
+      "bảo tàng",
+      "🏛️",
+      "The museum is interesting."
+    ],
+    [
+      "School trips & Places",
+      "theatre",
+      "nhà hát",
+      "🎭",
+      "We went to the puppet theatre."
+    ],
+    [
+      "School trips & Places",
+      "island",
+      "hòn đảo",
+      "🏝️",
+      "We will visit Phu Quoc Island."
+    ],
+    [
+      "School trips & Places",
+      "building",
+      "tòa nhà",
+      "🏢",
+      "Do you live in this building?"
+    ],
+    [
+      "Festivals",
+      "fireworks",
+      "pháo hoa",
+      "🎆",
+      "We will watch fireworks."
+    ],
+    [
+      "Festivals",
+      "Teachers' Day",
+      "Ngày Nhà giáo",
+      "💐",
+      "We sing on Teachers' Day."
+    ],
+    [
+      "Festivals",
+      "Children's Day",
+      "Ngày Thiếu nhi",
+      "🎈",
+      "We have a party on Children's Day."
+    ],
+    [
+      "Festivals",
+      "Mid-Autumn",
+      "Tết Trung thu",
+      "🏮",
+      "We eat mooncakes at Mid-Autumn."
+    ],
+    [
+      "Health",
+      "headache",
+      "đau đầu",
+      "🤕",
+      "I have a headache."
+    ],
+    [
+      "Health",
+      "toothache",
+      "đau răng",
+      "🦷",
+      "She has a toothache."
+    ],
+    [
+      "Health",
+      "fever",
+      "bị sốt",
+      "🤒",
+      "He has a fever."
+    ],
+    [
+      "Health",
+      "stomach ache",
+      "đau bụng",
+      "🤢",
+      "I have a stomach ache."
+    ],
+    [
+      "Health",
+      "sore throat",
+      "đau họng",
+      "🧣",
+      "She has a sore throat."
+    ],
+    [
+      "Health",
+      "exercise",
+      "tập thể dục",
+      "🏃",
+      "He does morning exercise."
+    ],
+    [
+      "Transport & Free time",
+      "dragon",
+      "Cầu Rồng",
+      "🐉",
+      "Get to Dragon Bridge by bus."
+    ],
+    [
+      "Transport & Free time",
+      "underground",
+      "tàu điện ngầm",
+      "🚇",
+      "You can go by underground."
+    ],
+    [
+      "Transport & Free time",
+      "violin",
+      "đàn vi-ô-lông",
+      "🎻",
+      "I like playing the violin."
+    ],
+    [
+      "Transport & Free time",
+      "crayon",
+      "bút sáp màu",
+      "🖍️",
+      "Whose crayon is this?"
+    ]
   ]
 };
 
