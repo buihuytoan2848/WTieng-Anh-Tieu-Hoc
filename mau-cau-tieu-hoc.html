@@ -190,7 +190,7 @@ function renderProfileBar(){
     bar.innerHTML = '<span>🎁 <b>Đua Top Tháng (Chốt 21:00 ngày 27):</b> Bé chưa đăng ký tên!</span><button class="prof-add" onclick="openRegModal(true)">✍️ Nhập Tên Bé Để Tích Điểm</button>';
     return;
   }
-  const chips = list.map(u => '<button class="prof-chip ' + (cur && cur.name === u.name ? 'active' : '') + '" onclick="setActiveUser('' + u.name.replace(/'/g,"\'") + '')">👤 ' + u.name + ' (' + (u.score||0) + 'đ)</button>').join('');
+  const chips = list.map(u => '<button class="prof-chip ' + (cur && cur.name === u.name ? 'active' : '') + '" data-uname="' + u.name.replace(/"/g,'&quot;') + '" onclick="setActiveUser(this.dataset.uname)">👤 ' + u.name + ' (' + (u.score||0) + 'đ)</button>').join('');
   bar.innerHTML = '<span style="font-weight:bold;color:#854d0e;">Đang học:</span>' + chips + '<button class="prof-add" onclick="openRegModal(true)">➕ Thêm bạn học</button><a href="index.html#bdg" style="background:#f59e0b;color:#fff;padding:5px 11px;border-radius:20px;text-decoration:none;font-weight:bold;">🏆 Xem Top 3</a>';
 }
 function openRegModal(allowClose){
