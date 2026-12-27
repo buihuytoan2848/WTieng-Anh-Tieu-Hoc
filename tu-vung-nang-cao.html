@@ -30,14 +30,12 @@
   .v-top { display: flex; align-items: center; gap: 12px; }
   .v-emo { font-size: 40px; background: #ecfdf5; width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .v-word { font-size: 19px; font-weight: bold; color: #047857; text-transform: capitalize; }
-  .v-pos { font-size: 12px; color: #64748b; font-weight: normal; }
   .v-vi { font-size: 15px; font-weight: 600; color: #1e293b; }
   .v-topic { font-size: 11.5px; background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 6px; display: inline-block; margin-top: 3px; font-weight: 600; }
   .v-sen { font-size: 13.5px; color: #475569; background: #f8fafc; padding: 7px 10px; border-radius: 8px; margin: 10px 0; border-left: 3px solid #10b981; }
   .v-acts { display: flex; gap: 6px; }
   .spk { flex: 1; background: #059669; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-weight: bold; font-size: 12.5px; cursor: pointer; }
   .spk.sen { background: #0284c7; }
-  .ad { background: transparent; min-height: 0; margin: 6px 0; }
   footer { text-align: center; padding: 18px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 24px; background: #fff; }
     </style>
     </head>
@@ -45,7 +43,7 @@
 <div class="top-nav">
   <a href="index.html">Trang chủ</a>|
   <a href="tu-vung-tieu-hoc.html" class="hl">Kho Từ Vựng Cơ Bản</a>|
-  <a href="tu-vung-nang-cao.html" style="color:#4ade80;font-weight:bold;">Từ Vựng Nâng Cao</a>|
+  <a href="tu-vung-nang-cao.html" style="color:#fff;font-weight:bold;">Từ Vựng Nâng Cao</a>|
   <a href="gioi-thieu.html">Giới thiệu</a>|
   <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>|
   <a href="lien-he.html">Liên hệ</a>
@@ -69,16 +67,13 @@
     <a href="tu-vung-tieu-hoc.html" style="background:#f59e0b;color:#0f172a;padding:9px 14px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;">📖 Kho Từ Cơ Bản</a>
       </div>
 
-  <div class="ad" id="adsense-adv-top"></div>
   <div id="count-info" style="font-weight:bold;color:#047857;margin-bottom:10px;font-size:14px;"></div>
   <div class="v-grid" id="v-grid"></div>
-  <div class="ad" id="adsense-adv-bottom"></div>
     </div>
 
     <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (tienganhtieuhoc365.com)</strong></footer>
 
     <script>
-// 100% TU VUNG NANG CAO RIENG BIET CHO TUNG KHOI LOP 2, 3, 4, 5
 const ADV_DB = {
   2: [
     ["Cảm xúc & Tính cách","cheerful","(adj) vui vẻ, phấn khởi","😄","She is always cheerful at school."],
@@ -231,20 +226,20 @@ function spk(txt, rate = 0.9) {
 
 function renderList() {
   const q = document.getElementById('q-inp').value.trim().toLowerCase();
-  const list = ADV_DB[curG].filter(item =>
-    item[1].toLowerCase().includes(q) ||
-    item[3].toLowerCase().includes(q) ||
-    item[0].toLowerCase().includes(q)
+  const list = ADV_DB[curG].filter(it =>
+    it[1].toLowerCase().includes(q) ||
+    it[2].toLowerCase().includes(q) ||
+    it[0].toLowerCase().includes(q)
   );
   document.getElementById('count-info').textContent = `Hiển thị ${list.length} / ${ADV_DB[curG].length} từ vựng nâng cao chuyên sâu Lớp ${curG}`;
   document.getElementById('v-grid').innerHTML = list.map((it, i) => `
     <div class="v-card" id="vc_${i}">
       <div>
         <div class="v-top">
-          <div class="v-emo">${it[2]}</div>
+          <div class="v-emo">${it[3]}</div>
           <div>
-            <div class="v-word">${i+1}. ${it[1]} <span class="v-pos">${it[2]}</span></div>
-            <div class="v-vi">${it[3]}</div>
+            <div class="v-word">${i+1}. ${it[1]}</div>
+            <div class="v-vi">${it[2]}</div>
             <span class="v-topic">${it[0]}</span>
           </div>
         </div>
@@ -252,7 +247,7 @@ function renderList() {
       </div>
       <div class="v-acts">
         <button class="spk" onclick="spk('${it[1].replace(/'/g,"\'")}', 0.9)">🔊 Nghe từ</button>
-        <button class="spk sen" onclick="spk('${it[5].replace(/'/g,"\'")}', 0.9)">🗣️ Nghe câu</button>
+        <button class="spk sen" onclick="spk('${it[4].replace(/'/g,"\'")}', 0.9)">🗣️ Nghe câu</button>
       </div>
         </div>
   `).join('');
@@ -284,7 +279,7 @@ function stepAuto() {
   const curCard = cards[autoIdx];
   curCard.classList.add('speaking');
   curCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const wRaw = curCard.querySelector('.v-word').childNodes[0].textContent.replace(/^\d+\.\s*/, '').trim();
+  const wRaw = curCard.querySelector('.v-word').textContent.replace(/^\d+\.\s*/, '').trim();
   const sRaw = curCard.querySelector('.v-sen').textContent.replace(/"/g, '').trim();
   spk(wRaw + ". " + sRaw, 0.88);
   autoIdx++;
