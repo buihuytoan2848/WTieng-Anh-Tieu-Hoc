@@ -179,15 +179,44 @@ function refreshTab(){
   else if(curTab === 'bdg') renderBadges();
 }
 
-function spk(t, r=0.95, p=1.0){
-  if(!('speechSynthesis' in window) || !t) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t);
-  const vs = window.speechSynthesis.getVoices();
-  const best = vs.find(v => /Google US English|Jenny|Aria|Zira|Samantha/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
-  if(best) u.voice = best;
-  u.lang = 'en-US'; u.rate = r; u.pitch = p;
+let lockedVoice=null, spkTimer=null;
+function pickLockedVoice(){
+  if(lockedVoice) return lockedVoice;
+  const vs=window.speechSynthesis.getVoices();
+  if(!vs||!vs.length) return null;
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  if(isAndroid) return null;
+  if(isIOS){
+    lockedVoice=vs.find(v=>v.name==='Samantha')||vs.find(v=>v.lang==='en-US'&&v.localService)||vs.find(v=>v.lang.startsWith('en'));
+  }else{
+    lockedVoice=vs.find(v=>/Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name))||vs.find(v=>v.lang==='en-US');
+  }
+  return lockedVoice;
+}
+if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged=pickLockedVoice; }
+function sayOne(txt,r,p,onDone){
+  const u=new SpeechSynthesisUtterance(txt);
+  const v=pickLockedVoice();
+  if(v) u.voice=v;
+  u.lang='en-US';
+  u.rate=r;
+  u.pitch=/Android/i.test(navigator.userAgent)?1.0:p;
+  if(onDone) u.onend=onDone;
   window.speechSynthesis.speak(u);
+}
+function spk(t,r=0.95,p=1.0){
+  if(!('speechSynthesis' in window)||!t) return;
+  clearTimeout(spkTimer);
+  window.speechSynthesis.cancel();
+  const m=t.match(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i);
+  setTimeout(()=>{
+    if(m){
+      sayOne(m[1],r,p,()=>{ spkTimer=setTimeout(()=>sayOne(m[2],r,p,null),1000); });
+    }else{
+      sayOne(t,r,p,null);
+    }
+  },60);
 }
 
 const PRAISES = ["Way to go!","You did it!","Super star!","Amazing job!","Wonderful!","Fantastic!","Well done!"];
