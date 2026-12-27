@@ -188,8 +188,16 @@ function renderTopics() {
 
 function spk(t,r=0.95){
   if(!('speechSynthesis'in window)||!t)return;
-  window.speechSynthesis.cancel();
   const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  if(isAndroid){
+    const uA=new SpeechSynthesisUtterance(txt);
+    uA.lang='en-US';
+    uA.rate=r;
+    window.speechSynthesis.speak(uA);
+    return;
+  }
+  window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(txt);
   u.lang='en-US';
   u.rate=r;
