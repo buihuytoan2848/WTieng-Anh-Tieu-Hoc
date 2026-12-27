@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mẫu Câu Cần Ghi Nhớ &amp; Trò Chơi Hỏi Đáp Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
-<meta name="description" content="Tổng hợp mẫu câu giao tiếp trọng tâm Tiếng Anh Lớp 1 đến Lớp 5 kèm trò chơi luyện phản xạ nối câu hỏi và câu trả lời có giọng đọc bản xứ.">
+<meta name="description" content="Tổng hợp mẫu câu giao tiếp trọng tâm Tiếng Anh Lớp 1 đến Lớp 5 kèm trò chơi luyện phản xạ nối câu hỏi đáp và sắp xếp từ thành câu.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYLDYDBFS0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYLDYDBFS0');</script>
     <style>
@@ -22,6 +22,8 @@
   .btn.active { background: #7e22ce; border-color: #7e22ce; color: #fff; }
   .btn.game { background: #ec4899; border-color: #db2777; color: #fff; }
   .btn.game.active { background: #be185d; }
+  .btn.ord { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .btn.ord.active { background: #1e40af; }
   .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid #f3e8ff; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th, td { border: 1px solid #e9d5ff; padding: 10px 12px; text-align: left; vertical-align: middle; }
@@ -29,8 +31,6 @@
   tr:nth-child(even) { background: #faf5ff; }
   .spk { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 12.5px; cursor: pointer; margin-top: 4px; }
   .spk.ans { background: #0284c7; }
-  
-  /* GAME NOI CAU HOI & DAP */
   .q-box { background: linear-gradient(135deg, #eef2ff, #fae8ff); border: 3px solid #a855f7; border-radius: 16px; padding: 20px; margin: 14px auto; max-width: 640px; text-align: center; }
   .q-badge { display: inline-block; background: #7e22ce; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
   .q-main { font-size: 22px; font-weight: bold; color: #1e1b4b; margin: 8px 0; }
@@ -40,15 +40,15 @@
   .opt-btn:hover { border-color: #9333ea; background: #faf5ff; }
   .opt-btn.ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
   .opt-btn.bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
-  .ad { background: transparent; min-height: 0; margin: 6px 0; }
-  footer { text-align: center; padding: 16px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 22px; background: #fff; }
-      .ord-box { min-height: 54px; border: 3px dashed #0284c7; border-radius: 14px; background: #f0f9ff; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 12px auto; max-width: 640px; }
+  .ord-box { min-height: 56px; border: 3px dashed #0284c7; border-radius: 14px; background: #f0f9ff; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 12px auto; max-width: 640px; }
   .ord-bank { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px auto; max-width: 640px; }
   .w-chip { background: #2563eb; color: #fff; border: none; padding: 9px 15px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #1e3a8a; transition: 0.12s; }
   .w-chip.placed { background: #059669; box-shadow: 0 3px 0 #065f46; }
   .w-chip.used { background: #cbd5e1; color: #94a3b8; box-shadow: none; cursor: default; }
   .end-punc { font-size: 26px; font-weight: bold; color: #dc2626; margin-left: 4px; }
-</style>
+  .ad { background: transparent; min-height: 0; margin: 6px 0; }
+  footer { text-align: center; padding: 16px; color: #64748b; font-size: 13px; border-top: 1px solid #cbd5e1; margin-top: 22px; background: #fff; }
+    </style>
     </head>
     <body>
 <div class="top-nav">
@@ -61,8 +61,8 @@
   <a href="lien-he.html">Liên hệ</a>
     </div>
     <header>
-      <h1>💬 Mẫu Câu Cần Ghi Nhớ &amp; Trò Chơi Ghép Câu Hỏi Đáp (Lớp 1 – Lớp 5)</h1>
-      <p>Nắm vững cấu trúc giao tiếp chuẩn đề cương &amp; Luyện phản xạ hỏi – đáp 2 chiều</p>
+      <h1>💬 Mẫu Câu Cần Ghi Nhớ &amp; Trò Chơi Hỏi Đáp (Lớp 1 – Lớp 5)</h1>
+      <p>Nắm vững cấu trúc giao tiếp chuẩn đề cương • Luyện phản xạ hỏi – đáp &amp; sắp xếp từ thành câu</p>
     </header>
 
 <div class="wrap">
@@ -77,14 +77,14 @@
   <div class="bar" id="m-bar">
     <button class="btn active" id="btn-list" onclick="setMode('list',this)">📖 Bảng Mẫu Câu Cần Ghi Nhớ</button>
     <button class="btn game" id="btn-game" onclick="setMode('game',this)">🎯 Trò Chơi Ghép Câu Hỏi &amp; Đáp (2 Chiều)</button>
-    <button class="btn" style="background:#0284c7;border-color:#0369a1;color:#fff;" id="btn-ord" onclick="setMode('ord',this)">🧩 Sắp Xếp Từ Thành Câu</button>
+    <button class="btn ord" id="btn-ord" onclick="setMode('ord',this)">🧩 Sắp Xếp Từ Thành Câu</button>
       </div>
 
   <div class="ad" id="adsense-pat-top"></div>
 
   <!-- 1. BANG MAU CAU -->
   <div id="sec-list" class="card">
-    <h2 id="list-title" style="margin-top:0;color:#6b21a8;">📖 Mẫu Câu Trọng Tâm Tiếng Anh Lớp 3</h2>
+    <h2 id="list-title" style="margin-top:0;color:#6b21a8;">📖 Mẫu Câu Cần Ghi Nhớ Tiếng Anh Lớp 3</h2>
     <div style="overflow-x:auto;">
       <table>
         <thead>
@@ -106,20 +106,19 @@
       <span id="gm-prog">Câu mới: 1 / 10 (Không lặp)</span>
       <span>⭐ Tổng điểm bé: <strong id="tot-sc">0</strong></span>
         </div>
-
     <div class="q-box">
       <div class="q-badge" id="gm-dir">Hiện Câu Hỏi ➔ Chọn Câu Trả Lời Đúng</div>
       <div class="q-main" id="gm-prompt">What's your name?</div>
       <div class="q-sub" id="gm-vi">(Tên của bạn là gì?)</div>
       <button class="spk" style="margin-top:8px;" data-say="" id="gm-spk" onclick="spk(this.dataset.say,0.92)">🔊 Nghe đọc mẫu</button>
         </div>
-
     <div id="gm-fb" style="font-weight:bold;min-height:26px;font-size:16.5px;"></div>
     <div class="opt-list" id="gm-opts"></div>
     <button class="spk" style="background:#7e22ce;padding:10px 22px;font-size:15px;" onclick="nextGameQ()">➡️ Câu tiếp theo</button>
       </div>
 
-    <div id="sec-ord" class="card" style="display:none;text-align:center;">
+  <!-- 3. TRO CHOI SAP XEP TU THANH CAU -->
+  <div id="sec-ord" class="card" style="display:none;text-align:center;">
     <div style="display:flex;justify-content:space-between;background:#e0f2fe;padding:8px 14px;border-radius:10px;font-weight:bold;color:#0369a1;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
       <span id="ord-info">✏️ Lớp 3</span>
       <span id="ord-prog">Câu mới: 1 / 10 (Không lặp)</span>
@@ -144,8 +143,6 @@
     <footer><strong>Kho Học Liệu &amp; Trò Chơi Giáo Dục Miễn Phí (tienganhtieuhoc365.com)</strong></footer>
 
     <script>
-// DU LIEU MAU CAU CHUAN CHUONG TRINH LOP 1 - LOP 5
-// [Cau hoi, Nghia cau hoi, Cong thuc tra loi, Cau tra loi mau, Nghia tra loi]
 const PAT_DB = {
   1: [
     ["What is it?","Nó là cái gì vậy?","It's a/an + đồ vật.","It's a red pen.","Nó là một chiếc bút mực đỏ."],
@@ -193,9 +190,39 @@ const PAT_DB = {
   ]
 };
 
+const ORD_EXTRA = {
+  1: [
+    {emo:"⚽",en:"I have a red ball.",vi:"Tớ có một quả bóng màu đỏ."},
+    {emo:"🐱",en:"The cat is on the bed.",vi:"Con mèo đang ở trên giường."},
+    {emo:"🍎",en:"I like apples and milk.",vi:"Tớ thích táo và sữa."}
+  ],
+  2: [
+    {emo:"🪁",en:"He is flying a kite.",vi:"Cậu ấy đang thả diều."},
+    {emo:"🍕",en:"The pizza is very yummy.",vi:"Bánh pizza rất ngon."},
+    {emo:"🌈",en:"I can see a rainbow.",vi:"Tớ có thể nhìn thấy cầu vồng."}
+  ],
+  3: [
+    {emo:"🏐",en:"I play volleyball at break time.",vi:"Tớ chơi bóng chuyền vào giờ ra chơi."},
+    {emo:"🖍️",en:"What colour are they?",vi:"Chúng có màu gì vậy?"},
+    {emo:"📘",en:"Do you have a Math book?",vi:"Bạn có quyển sách Toán không?"},
+    {emo:"🏛️",en:"Let's go to the library.",vi:"Chúng mình cùng đến thư viện nhé."}
+  ],
+  4: [
+    {emo:"🔬",en:"My favourite subject is Science.",vi:"Môn học yêu thích của tớ là Khoa học."},
+    {emo:"👨‍⚕️",en:"My father is a doctor.",vi:"Bố của tớ là một bác sĩ."},
+    {emo:"🏖️",en:"We were at the beach yesterday.",vi:"Hôm qua chúng tớ đã ở bãi biển."}
+  ],
+  5: [
+    {emo:"🚒",en:"I would like to be a firefighter.",vi:"Tớ muốn trở thành lính cứu hỏa."},
+    {emo:"🏝️",en:"We will visit Phu Quoc Island.",vi:"Chúng tớ sẽ đi thăm Đảo Phú Quốc."},
+    {emo:"🐉",en:"You can go there by bus.",vi:"Bạn có thể đến đó bằng xe buýt."}
+  ]
+};
+
 let curG = 3, curMode = 'list';
 let totalScore = parseInt(localStorage.getItem('tath365_score') || '0', 10);
 document.getElementById('tot-sc').textContent = totalScore;
+document.getElementById('tot-sc-ord').textContent = totalScore;
 
 const PRAISES = ["Way to go!","You did it!","Super star!","Amazing job!","Wonderful!","Fantastic!","Well done!"];
 const randPraise = () => PRAISES[Math.floor(Math.random()*PRAISES.length)];
@@ -238,36 +265,120 @@ function setG(g, el) {
   curG = g;
   document.querySelectorAll('#g-bar .btn').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
-  if (curMode === 'list') 
-const ORD_EXTRA = {
-  1: [
-    {emo:"⚽",en:"I have a red ball.",vi:"Tớ có một quả bóng màu đỏ."},
-    {emo:"🐱",en:"The cat is on the bed.",vi:"Con mèo đang ở trên giường."},
-    {emo:"🍎",en:"I like apples and milk.",vi:"Tớ thích táo và sữa."}
-  ],
-  2: [
-    {emo:"🪁",en:"He is flying a kite.",vi:"Cậu ấy đang thả diều."},
-    {emo:"🍕",en:"The pizza is very yummy.",vi:"Bánh pizza rất ngon."},
-    {emo:"🌈",en:"I can see a rainbow.",vi:"Tớ có thể nhìn thấy cầu vồng."}
-  ],
-  3: [
-    {emo:"🏐",en:"I play volleyball at break time.",vi:"Tớ chơi bóng chuyền vào giờ ra chơi."},
-    {emo:"🖍️",en:"What colour are they?",vi:"Chúng có màu gì vậy?"},
-    {emo:"📘",en:"Do you have a Math book?",vi:"Bạn có quyển sách Toán không?"},
-    {emo:"🏛️",en:"Let's go to the library.",vi:"Chúng mình cùng đến thư viện nhé."}
-  ],
-  4: [
-    {emo:"🔬",en:"My favourite subject is Science.",vi:"Môn học yêu thích của tớ là Khoa học."},
-    {emo:"👨‍⚕️",en:"My father is a doctor.",vi:"Bố của tớ là một bác sĩ."},
-    {emo:"🏖️",en:"We were at the beach yesterday.",vi:"Hôm qua chúng tớ đã ở bãi biển."}
-  ],
-  5: [
-    {emo:"🚒",en:"I would like to be a firefighter.",vi:"Tớ muốn trở thành lính cứu hỏa."},
-    {emo:"🏝️",en:"We will visit Phu Quoc Island.",vi:"Chúng tớ sẽ đi thăm Đảo Phú Quốc."},
-    {emo:"🐉",en:"You can go there by bus.",vi:"Bạn có thể đến đó bằng xe buýt."}
-  ]
-};
+  if (curMode === 'list') renderList();
+  else if (curMode === 'game') initGame();
+  else initOrd();
+}
 
+function setMode(m, el) {
+  curMode = m;
+  document.querySelectorAll('#m-bar .btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('sec-list').style.display = m === 'list' ? 'block' : 'none';
+  document.getElementById('sec-game').style.display = m === 'game' ? 'block' : 'none';
+  document.getElementById('sec-ord').style.display = m === 'ord' ? 'block' : 'none';
+  if (m === 'list') renderList();
+  else if (m === 'game') initGame();
+  else initOrd();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+function renderList() {
+  document.getElementById('list-title').textContent = `📖 Mẫu Câu Cần Ghi Nhớ Tiếng Anh Lớp ${curG}`;
+  const rows = PAT_DB[curG];
+  document.getElementById('pat-tbody').innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>
+        <strong style="color:#1d4ed8;font-size:16px;">${i+1}. ${r[0]}</strong><br>
+        <span style="font-size:13.5px;color:#64748b;">(${r[1]})</span><br>
+        <button class="spk" data-say="${escHtml(r[0])}" onclick="spk(this.dataset.say,0.92)">🔊 Nghe câu hỏi</button>
+      </td>
+          <td><strong style="color:#047857;">${r[2]}</strong></td>
+          <td>
+        <strong style="color:#0f172a;">"${r[3]}"</strong><br>
+        <span style="font-size:13.5px;color:#64748b;">(${r[4]})</span><br>
+        <button class="spk ans" data-say="${escHtml(r[3])}" onclick="spk(this.dataset.say,0.92)">🗣️ Nghe trả lời</button>
+      </td>
+        </tr>
+  `).join('');
+}
+
+// TRO CHOI 1: GHEP CAU HOI & DAP 2 CHIEU
+let gmDeck = [], gmLast = "", gmCur = null, gmAns = "", gmAskMode = true, gmDone = false;
+
+function initGame() {
+  gmDeck = [];
+  document.getElementById('gm-info').textContent = `📘 Tiếng Anh Lớp ${curG}`;
+  document.getElementById('tot-sc').textContent = totalScore;
+  nextGameQ();
+}
+
+function nextGameQ() {
+  gmDone = false;
+  const full = PAT_DB[curG];
+  if (gmDeck.length === 0) {
+    let f = shuf(full);
+    if (f.length > 1 && f[0][0] === gmLast) f.push(f.shift());
+    gmDeck = f;
+  }
+  const doneCnt = full.length - gmDeck.length + 1;
+  document.getElementById('gm-prog').textContent = `Câu mới: ${doneCnt} / ${full.length} (Không lặp)`;
+  gmCur = gmDeck.shift();
+  gmLast = gmCur[0];
+
+  gmAskMode = Math.random() < 0.5;
+  const others = shuf(full.filter(x => x[0] !== gmCur[0])).slice(0, 2);
+
+  let promptTxt, promptVi, options;
+  if (gmAskMode) {
+    document.getElementById('gm-dir').textContent = "❓ Hiện Câu Hỏi ➔ Bé Chọn Câu Trả Lời Đúng";
+    document.getElementById('gm-dir').style.background = "#7e22ce";
+    promptTxt = gmCur[0]; promptVi = `(${gmCur[1]})`; gmAns = gmCur[3];
+    options = shuf([{txt:gmCur[3],vi:gmCur[4]},{txt:others[0][3],vi:others[0][4]},{txt:others[1][3],vi:others[1][4]}]);
+  } else {
+    document.getElementById('gm-dir').textContent = "💬 Hiện Câu Trả Lời ➔ Bé Tìm Câu Hỏi Đúng";
+    document.getElementById('gm-dir').style.background = "#0284c7";
+    promptTxt = gmCur[3]; promptVi = `(${gmCur[4]})`; gmAns = gmCur[0];
+    options = shuf([{txt:gmCur[0],vi:gmCur[1]},{txt:others[0][0],vi:others[0][1]},{txt:others[1][0],vi:others[1][1]}]);
+  }
+
+  document.getElementById('gm-prompt').textContent = promptTxt;
+  document.getElementById('gm-vi').textContent = promptVi;
+  document.getElementById('gm-spk').dataset.say = promptTxt;
+  document.getElementById('gm-fb').textContent = "";
+
+  document.getElementById('gm-opts').innerHTML = options.map(o => `
+    <button class="opt-btn" data-val="${escHtml(o.txt)}" onclick="checkGame(this)">
+      <div>${o.txt}</div>
+      <div style="font-size:13px;font-weight:normal;color:#64748b;">${o.vi}</div>
+    </button>
+  `).join('');
+
+  spk(promptTxt, 0.92);
+}
+
+function checkGame(el) {
+  if (gmDone) return;
+  if (el.dataset.val === gmAns) {
+    gmDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore);
+    document.getElementById('tot-sc').textContent = totalScore;
+    document.getElementById('tot-sc-ord').textContent = totalScore;
+    el.classList.add('ok');
+    document.getElementById('gm-fb').style.color = "#16a34a";
+    document.getElementById('gm-fb').textContent = `🎉 Tuyệt vời! Cặp hội thoại chuẩn: "${gmCur[0]}" ➔ "${gmCur[3]}"`;
+    celebrate(); spk(randPraise() + "  " + gmAns, 0.95, 1.22);
+  } else {
+    el.classList.add('bad');
+    document.getElementById('gm-fb').style.color = "#dc2626";
+    document.getElementById('gm-fb').textContent = "❌ Chưa khớp rồi, bé đọc kỹ nghĩa tiếng Việt và chọn lại nhé!";
+    spk("Try again!", 0.95, 1.0);
+  }
+}
+
+// TRO CHOI 2: SAP XEP TU THANH CAU KHONG TRUNG LAP
 let ordDeck = [], ordLast = "", ordTarget = null, ordWords = [], ordPicked = [], ordPunct = ".", ordDone = false;
 
 function getOrdPool() {
@@ -323,15 +434,12 @@ function pickOrd(idx) {
   if (ordPicked.length === ordWords.length) {
     const built = ordPicked.map(i => ordWords[i]).join(' ') + ordPunct;
     if (built === ordTarget.en.trim()) {
-      ordDone = true;
-      totalScore += 10;
-      localStorage.setItem('tath365_score', totalScore);
+      ordDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore);
       document.getElementById('tot-sc').textContent = totalScore;
       document.getElementById('tot-sc-ord').textContent = totalScore;
       document.getElementById('ord-fb').style.color = "#16a34a";
       document.getElementById('ord-fb').textContent = `🎉 Tuyệt vời! Câu hoàn chỉnh: "${ordTarget.en}"`;
-      celebrate();
-      spk(randPraise() + "  " + ordTarget.en, 0.92, 1.2);
+      celebrate(); spk(randPraise() + "  " + ordTarget.en, 0.92, 1.2);
     } else {
       document.getElementById('ord-fb').style.color = "#dc2626";
       document.getElementById('ord-fb').textContent = "❌ Thứ tự từ chưa đúng rồi, bé chạm vào từ để xếp lại nhé!";
@@ -352,135 +460,6 @@ function rstOrd() {
   ordPicked = [];
   document.getElementById('ord-fb').textContent = "";
   renderOrd();
-}
-
-renderList();
-  else if (curMode === 'game') initGame();
-  else initOrd();
-}
-
-function setMode(m, el) {
-  curMode = m;
-  document.querySelectorAll('#m-bar .btn').forEach(b => b.classList.remove('active'));
-  if (el) el.classList.add('active');
-  document.getElementById('sec-list').style.display = m === 'list' ? 'block' : 'none';
-  document.getElementById('sec-game').style.display = m === 'game' ? 'block' : 'none';
-  document.getElementById('sec-ord').style.display = m === 'ord' ? 'block' : 'none';
-  if (m === 'list') renderList();
-  else if (m === 'game') initGame();
-  else initOrd();
-}
-
-function escHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-}
-
-function renderList() {
-  document.getElementById('list-title').textContent = `📖 Mẫu Câu Cần Ghi Nhớ Tiếng Anh Lớp ${curG}`;
-  const rows = PAT_DB[curG];
-  document.getElementById('pat-tbody').innerHTML = rows.map((r, i) => `
-        <tr>
-          <td>
-        <strong style="color:#1d4ed8;font-size:16px;">${i+1}. ${r[0]}</strong><br>
-        <span style="font-size:13.5px;color:#64748b;">(${r[1]})</span><br>
-        <button class="spk" data-say="${escHtml(r[0])}" onclick="spk(this.dataset.say,0.92)">🔊 Nghe câu hỏi</button>
-      </td>
-          <td><strong style="color:#047857;">${r[2]}</strong></td>
-          <td>
-        <strong style="color:#0f172a;">"${r[3]}"</strong><br>
-        <span style="font-size:13.5px;color:#64748b;">(${r[4]})</span><br>
-        <button class="spk ans" data-say="${escHtml(r[3])}" onclick="spk(this.dataset.say,0.92)">🗣️ Nghe trả lời</button>
-      </td>
-        </tr>
-  `).join('');
-}
-
-// TRO CHOI GHEP CAU HOI & DAP 2 CHIEU KHONG TRUNG LAP
-let gmDeck = [], gmLast = "", gmCur = null, gmAns = "", gmAskMode = true, gmDone = false;
-
-function initGame() {
-  gmDeck = [];
-  document.getElementById('gm-info').textContent = `📘 Tiếng Anh Lớp ${curG}`;
-  nextGameQ();
-}
-
-function nextGameQ() {
-  gmDone = false;
-  const full = PAT_DB[curG];
-  if (gmDeck.length === 0) {
-    let f = shuf(full);
-    if (f.length > 1 && f[0][0] === gmLast) f.push(f.shift());
-    gmDeck = f;
-  }
-  const doneCnt = full.length - gmDeck.length + 1;
-  document.getElementById('gm-prog').textContent = `Câu mới: ${doneCnt} / ${full.length} (Không lặp)`;
-  gmCur = gmDeck.shift();
-  gmLast = gmCur[0];
-
-  // Ngau nhien 1 trong 2 chieu: Hien Cau Hoi -> Tim Cau Tra Loi, hoac Hien Cau Tra Loi -> Tim Cau Hoi
-  gmAskMode = Math.random() < 0.5;
-  const others = shuf(full.filter(x => x[0] !== gmCur[0])).slice(0, 2);
-
-  let promptTxt, promptVi, options;
-  if (gmAskMode) {
-    document.getElementById('gm-dir').textContent = "❓ Hiện Câu Hỏi ➔ Bé Chọn Câu Trả Lời Đúng";
-    document.getElementById('gm-dir').style.background = "#7e22ce";
-    promptTxt = gmCur[0];
-    promptVi = `(${gmCur[1]})`;
-    gmAns = gmCur[3];
-    options = shuf([
-      { txt: gmCur[3], vi: gmCur[4] },
-      { txt: others[0][3], vi: others[0][4] },
-      { txt: others[1][3], vi: others[1][4] }
-    ]);
-  } else {
-    document.getElementById('gm-dir').textContent = "💬 Hiện Câu Trả Lời ➔ Bé Tìm Câu Hỏi Đúng";
-    document.getElementById('gm-dir').style.background = "#0284c7";
-    promptTxt = gmCur[3];
-    promptVi = `(${gmCur[4]})`;
-    gmAns = gmCur[0];
-    options = shuf([
-      { txt: gmCur[0], vi: gmCur[1] },
-      { txt: others[0][0], vi: others[0][1] },
-      { txt: others[1][0], vi: others[1][1] }
-    ]);
-  }
-
-  document.getElementById('gm-prompt').textContent = promptTxt;
-  document.getElementById('gm-vi').textContent = promptVi;
-  const spkBtn = document.getElementById('gm-spk');
-  spkBtn.dataset.say = promptTxt;
-  document.getElementById('gm-fb').textContent = "";
-
-  document.getElementById('gm-opts').innerHTML = options.map(o => `
-    <button class="opt-btn" data-val="${escHtml(o.txt)}" onclick="checkGame(this)">
-      <div>${o.txt}</div>
-      <div style="font-size:13px;font-weight:normal;color:#64748b;">${o.vi}</div>
-    </button>
-  `).join('');
-
-  spk(promptTxt, 0.92);
-}
-
-function checkGame(el) {
-  if (gmDone) return;
-  const picked = el.dataset.val;
-  if (picked === gmAns) {
-    gmDone = true;
-    totalScore += 10;
-    localStorage.setItem('tath365_score', totalScore);
-    document.getElementById('tot-sc').textContent = totalScore;
-    el.classList.add('ok');
-    document.getElementById('gm-fb').style.color = "#16a34a";
-    document.getElementById('gm-fb').textContent = `🎉 Tuyệt vời! Cặp hội thoại chuẩn: "${gmCur[0]}" ➔ "${gmCur[3]}"`;
-    celebrate();
-    spk(randPraise() + "  " + gmAns, 0.95, 1.22);
-  } else {
-    el.classList.add('bad');
-    document.getElementById('gm-fb').style.color = "#dc2626";
-    document.getElementById('gm-fb').textContent = "❌ Chưa khớp rồi, bé đọc kỹ nghĩa tiếng Việt và chọn lại nhé!";
-    spk("Try again!", 0.95, 1.0);
-  }
 }
 
 renderList();
