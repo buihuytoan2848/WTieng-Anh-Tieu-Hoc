@@ -174,44 +174,56 @@ function renderTopics() {
   document.getElementById('topic-bar').innerHTML = h;
 }
 
+window._utt = null;
 let spkAudio = new Audio(), spkTimer = null;
-function playFallbackTTS(txt, r){
+function playDictAudio(txt, r){
   try{
+    const w = txt.replace(/^Number (?:one|two|three|four)\.\s*/i,'').replace(/[.?!]+$/,'').trim().toLowerCase();
+    if(!w || w.includes(' ')) return;
     spkAudio.pause();
-    const q = encodeURIComponent(txt);
-    const host = "translate.google" + ".com";
-    spkAudio.src = "https://" + host + "/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + q;
+    spkAudio.src = "https://dictionaryapi.dev" + encodeURIComponent(w) + "-us.mp3";
     spkAudio.playbackRate = r < 0.8 ? 0.82 : 1.0;
     spkAudio.play().catch(()=>{});
   }catch(e){}
 }
-function spk(t, r=0.95, p=1.0){
+function spk(t, r=0.92, p=1.0){
   if(!t) return;
   clearTimeout(spkTimer);
   try{ spkAudio.pause(); }catch(e){}
-  const cleanTxt = t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i, '$1 ... ... $2');
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const m = t.match(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i);
+  const speakText = m ? (m[1] + " , , " + m[2]) : t;
+
   if(!('speechSynthesis' in window)){
-    playFallbackTTS(t, r);
+    playDictAudio(t, r);
     return;
   }
-  window.speechSynthesis.cancel();
+  try{
+    if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+    if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+      window.speechSynthesis.cancel();
+    }
+  }catch(e){}
+
   let started = false;
-  const u = new SpeechSynthesisUtterance(cleanTxt);
+  const u = new SpeechSynthesisUtterance(speakText);
+  window._utt = u;
   if(!isIOS && !isAndroid){
     const vs = window.speechSynthesis.getVoices();
     const best = vs.find(v => /Google US English|Microsoft Jenny|Microsoft Aria|Microsoft Zira/i.test(v.name)) || vs.find(v => v.lang === 'en-US');
     if(best) u.voice = best;
   }
   u.lang = 'en-US';
-  u.rate = r;
+  u.rate = isIOS ? Math.min(r, 0.92) : r;
   u.pitch = 1.0;
+  u.volume = 1.0;
   u.onstart = () => { started = true; };
-  u.onerror = () => { if(!started) playFallbackTTS(t, r); };
+  u.onend = () => { window._utt = null; };
+  u.onerror = () => { window._utt = null; if(!started) playDictAudio(t, r); };
   window.speechSynthesis.speak(u);
   if(isAndroid){
-    spkTimer = setTimeout(() => { if(!started) playFallbackTTS(t, r); }, 350);
+    spkTimer = setTimeout(() => { if(!started) playDictAudio(t, r); }, 350);
   }
 }
 
