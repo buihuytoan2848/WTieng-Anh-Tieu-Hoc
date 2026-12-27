@@ -95,13 +95,18 @@
 </style>
     </head>
     <body>
-<div class="top-nav">
-  <a href="index.html" style="color:#fff;">Trang chủ</a>|
-  <a href="tu-vung-tieu-hoc.html" class="hl">Kho Từ Vựng Lớp 1-5</a>|
-  <a href="tu-vung-nang-cao.html" style="color:#4ade80;font-weight:bold;">Từ Vựng Nâng Cao</a>|
-  <a href="mau-cau-tieu-hoc.html" style="color:#f472b6;font-weight:bold;">Mẫu Câu &amp; Hỏi Đáp</a>|
+<div class="top-nav" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;line-height:1.6;">
+  <a href="index.html#exam" id="nav-exam" onclick="if(window.switchMain){switchMain('exam');return false;}" style="color:#fff;">📘 Bộ Đề Thi</a>|
+  <a href="index.html#fc" id="nav-fc" onclick="if(window.switchMain){switchMain('fc');return false;}" style="color:#c084fc;">🃏 Flashcards</a>|
+  <a href="index.html#sq" id="nav-sq" onclick="if(window.switchMain){switchMain('sq');return false;}" style="color:#f472b6;">🎯 Nghe &amp; Bắt Hình</a>|
+  <a href="index.html#mm" id="nav-mm" onclick="if(window.switchMain){switchMain('mm');return false;}" style="color:#2dd4bf;">🧩 Nối Hình &amp; Từ</a>|
+  <a href="index.html#puz" id="nav-puz" onclick="if(window.switchMain){switchMain('puz');return false;}" style="color:#fbbf24;">🎮 Ghép Chữ</a>|
+  <a href="index.html#bdg" id="nav-bdg" onclick="if(window.switchMain){switchMain('bdg');return false;}" style="color:#fde047;">🏆 Bảng Vàng</a>|
+  <a href="tu-vung-tieu-hoc.html" class="hl">📚 Kho Từ Vựng</a>|
+  <a href="tu-vung-nang-cao.html" style="color:#4ade80;">🚀 Từ Vựng Nâng Cao</a>|
+  <a href="mau-cau-tieu-hoc.html" style="color:#f9a8d4;">💬 Mẫu Câu &amp; Hỏi Đáp</a>|
   <a href="gioi-thieu.html">Giới thiệu</a>|
-  <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>|
+  <a href="chinh-sach-bao-mat.html">Bảo mật</a>|
   <a href="lien-he.html">Liên hệ</a>
     </div>
     <header>
@@ -122,14 +127,9 @@
     <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
       </div>
   <div class="bar" id="mode-bar">
-    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề 1</button>
-    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề 2</button>
+    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
+    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-    <button class="btn purple" id="m-fc" onclick="openTab('fc',this)">🃏 Flashcards</button>
-    <button class="btn pink" id="m-sq" onclick="openTab('sq',this)">🎯 Nghe &amp; Bắt Hình</button>
-    <button class="btn teal" id="m-mm" onclick="openTab('mm',this)">🧩 Nối Hình &amp; Từ</button>
-    <button class="btn gold" id="m-puz" onclick="openTab('puz',this)">🎮 Ghép Chữ</button>
-    <button class="btn trophy" id="m-bdg" onclick="openTab('bdg',this)">🏆 Bảng Vàng &amp; Bằng Khen</button>
       </div>
 
   <div class="ad" id="adsense-top"></div>
@@ -314,7 +314,33 @@ function drawUnique(mode){
 
 function setBook(b,el){curBook=b;document.querySelectorAll('#book-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');refreshTab();}
 function setGrade(g,el){curGrade=g;document.querySelectorAll('#grade-bar .btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');refreshTab();}
-function refreshTab(){if(curTab==='exam')loadPreset(0,document.getElementById('m-p0'));else if(curTab==='fc')nextFc();else if(curTab==='sq')nextSq();else if(curTab==='mm')nextMm();else if(curTab==='puz')nxtPuz();else if(curTab==='bdg')renderBadges();}
+function refreshTab(){if(curTab==='exam')
+function switchMain(t){
+  if(typeof gtag==="function"){
+    gtag("event","page_view",{page_path:"/"+t,page_title:"Tab: "+t});
+  }
+  const mbar=document.getElementById('mode-bar');
+  if(mbar) mbar.style.display=(t==='exam')?'flex':'none';
+  document.querySelectorAll('.top-nav a').forEach(a=>a.style.textDecoration='none');
+  const activeNav=document.getElementById('nav-'+t);
+  if(activeNav) activeNav.style.textDecoration='underline';
+  if(t==='exam'){
+    loadPreset(0,document.getElementById('m-p0'));
+  }else{
+    openTab(t,null);
+  }
+}
+window.addEventListener('hashchange',()=>{
+  const h=(location.hash||'').replace('#','');
+  if(['exam','fc','sq','mm','puz','bdg'].includes(h)) switchMain(h);
+});
+const initHash=(location.hash||'').replace('#','');
+if(['fc','sq','mm','puz','bdg'].includes(initHash)){
+  switchMain(initHash);
+}else{
+  switchMain('exam');
+}
+else if(curTab==='fc')nextFc();else if(curTab==='sq')nextSq();else if(curTab==='mm')nextMm();else if(curTab==='puz')nxtPuz();else if(curTab==='bdg')renderBadges();}
 
 function openTab(t,el){
   curTab=t;document.querySelectorAll('#mode-bar .btn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');
