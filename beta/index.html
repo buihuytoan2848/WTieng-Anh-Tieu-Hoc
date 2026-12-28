@@ -845,42 +845,7 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
-    <audio id="global-tts-player" preload="auto" playsinline></audio>
-<script id="hd-voice-engine">
-function playNativeTTS(txt, rate){
-  if(!txt) return;
-  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
-  if(!clean) return;
-  const player = document.getElementById('global-tts-player');
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
-  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(clean);
-
-  if(player){
-    try{ player.pause(); }catch(e){}
-    player.onerror = function(){
-      if(player.src !== urlGoogle){
-        player.onerror = null;
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      }
-    };
-    player.src = urlYoudao;
-    const p = player.play();
-    if(p && typeof p.catch === 'function'){
-      p.catch(function(){
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      });
-    }
-  }
-}
-function spk(txt, rate){ playNativeTTS(txt, rate); }
-function spkText(txt, rate){ playNativeTTS(txt, rate); }
-function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-</script>
-<script id="exam-and-tts-master">
+    <script id="exam-and-tts-master">
 let curExamTerm = '1';
 let curExamMode = 'strict';
 let _autoAdvanceFlag = false;
@@ -1156,5 +1121,70 @@ function syncExamHeadingText(){
 setInterval(syncExamHeadingText, 500);
 </script>
 
+<audio id="global-tts-player" preload="none" playsinline referrerpolicy="no-referrer"></audio>
+<script id="hd-voice-engine">
+function speakBrowserFallback(clean, rate){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = rate || 0.92;
+    const vs = window.speechSynthesis.getVoices();
+    const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Samantha|Daniel/i.test(v.name))
+               || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
+               || vs.find(v => v.lang && v.lang.startsWith('en'));
+    if(goodV) u.voice = goodV;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function playNativeTTS(txt, rate){
+  if(!txt) return;
+  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
+  if(!clean) return;
+  const player = document.getElementById('global-tts-player');
+  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(clean);
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+
+  if(!player){
+    speakBrowserFallback(clean, rate);
+    return;
+  }
+
+  try{ player.pause(); }catch(e){}
+  let triedYoudao = false;
+
+  player.onerror = function(){
+    if(!triedYoudao){
+      triedYoudao = true;
+      player.src = urlYoudao;
+      player.play().catch(function(){ speakBrowserFallback(clean, rate); });
+    }else{
+      speakBrowserFallback(clean, rate);
+    }
+  };
+
+  player.src = urlGoogle;
+  const p = player.play();
+  if(p && typeof p.catch === 'function'){
+    p.catch(function(){
+      if(!triedYoudao){
+        triedYoudao = true;
+        player.src = urlYoudao;
+        player.play().catch(function(){ speakBrowserFallback(clean, rate); });
+      }else{
+        speakBrowserFallback(clean, rate);
+      }
+    });
+  }
+}
+function spk(txt, rate){ playNativeTTS(txt, rate); }
+function spkText(txt, rate){ playNativeTTS(txt, rate); }
+function spkLine(txt, rate){ playNativeTTS(txt, rate); }
+if('speechSynthesis' in window) window.speechSynthesis.getVoices();
+</script>
 </body>
     </html>
