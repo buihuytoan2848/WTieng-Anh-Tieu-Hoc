@@ -239,7 +239,7 @@ function renderProfileBar(){
     return;
   }
   const chips = list.map(u => '<button class="prof-chip ' + (cur && cur.name === u.name ? 'active' : '') + '" data-uname="' + u.name.replace(/"/g,'&quot;') + '" onclick="setActiveUser(this.dataset.uname)">👤 ' + u.name + ' (' + (u.score||0) + 'đ)</button>').join('');
-  bar.innerHTML = '<span style="font-weight:bold;color:#854d0e;">Đang học:</span>' + chips + '<button class="prof-add" onclick="openRegModal(true)">➕ Thêm bạn học</button><a href="index.html#bdg" style="background:#f59e0b;color:#fff;padding:5px 11px;border-radius:20px;text-decoration:none;font-weight:bold;">🏆 Xem Top 3</a>';
+  bar.innerHTML = '<span style="font-weight:bold;color:#854d0e;">Đang học:</span>' + chips + '<button class="prof-add" onclick="openRegModal(true)">➕ Thêm bạn học</button><a href="index.html#bdg" style="background:#f59e0b;color:#fff;padding:5px 11px;border-radius:20px;text-decoration:none;font-weight:bold;">🏆 Xem Top 3</a><button id="btn-teacher-assign" type="button" onclick="openTeacherModal()" style="background:#0f766e;color:#fff;border:none;padding:5px 11px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:4px;">👩‍🏫 Giao Bài</button>';
 }
 function openRegModal(allowClose){
   document.getElementById('reg-err').textContent = '';
@@ -446,7 +446,7 @@ function setGrade(g, el){ curGrade = g; document.querySelectorAll('#grade-bar .b
 function refreshTab(){
   const hUi = document.getElementById('exam-hierarchy-ui');
   if(hUi) hUi.style.display = (curTab === 'exam') ? 'block' : 'none';
-  if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
+    if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
   else if(curTab === 'fc') nextFc();
   else if(curTab === 'sq') nextSq();
   else if(curTab === 'mm') nextMm();
@@ -667,7 +667,7 @@ function grade(){
       document.getElementById('x_' + id).style.display = 'block';
     });
   });
-  addScore(ok * 5); const sb = document.getElementById('sbox'); sb.style.display = 'block';
+  addScore(ok * 5); if(typeof submitScoreToTeacherSheet === "function") submitScoreToTeacherSheet(ok, tot); const sb = document.getElementById('sbox'); sb.style.display = 'block';
   document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + (ok*5) + ' điểm tích lũy)!';
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
@@ -861,6 +861,7 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     
+
 // === TICH HOP CUNG SCOPE VOI const DB, curBook, curGrade ===
 const SGK_DB_EXTRA = {
   "1": [
@@ -1062,7 +1063,6 @@ function buildOrderedPoolForCurrentSelection(){
     for(let lg = 1; lg < gNum; lg++){
       lowerItems = lowerItems.concat(mapDbRowsToObjects(DB[bk][String(lg)] || []));
     }
-    // Gioi han toi da 30% tu vung tu lop duoi de de Nang Cao co trong tam (khong bi loang thanh 76 de)
     const maxLower = Math.max(3, Math.ceil(curTermItems.length * 0.45));
     const trimmedLower = lowerItems.slice(0, maxLower);
     let i1 = 0, i2 = 0;
@@ -1084,14 +1084,12 @@ function updateCycleButtonUI(st, totalSets){
     cycBtn.style.cursor = 'pointer';
     cycBtn.style.opacity = '1';
     cycBtn.textContent = '🔄 Vòng Ôn Mới (Trộn Đề Mới)';
-    cycBtn.title = 'Bé đã hoàn thành hết vòng ' + st.cycle + '! Bấm để bắt đầu Vòng ' + (st.cycle + 1) + ' với bộ đề trộn mới.';
   }else{
     cycBtn.disabled = true;
     cycBtn.style.background = '#94a3b8';
     cycBtn.style.cursor = 'not-allowed';
     cycBtn.style.opacity = '0.75';
     cycBtn.textContent = '🔒 Làm hết ' + totalSets + ' đề để mở Vòng mới';
-    cycBtn.title = 'Bé cần hoàn thành đủ ' + totalSets + ' đề của Vòng ' + st.cycle + ' mới được sang vòng mới!';
   }
 }
 
@@ -1270,8 +1268,194 @@ document.addEventListener('click', function(e){
   e.preventDefault();
 }, true);
 
+// === TEACHER ASSIGNMENT & GOOGLE SHEETS ===
+const TEACHER_SHEET_WEBHOOK = "https://google.com";
+let activeClassCode = "";
+
+window.openTeacherModal = function(){
+  const m = document.getElementById('teacher-modal');
+  if(m){ m.style.display = 'flex'; generateTeacherLink(); }
+};
+window.closeTeacherModal = function(){
+  const m = document.getElementById('teacher-modal');
+  if(m) m.style.display = 'none';
+};
+window.generateTeacherLink = function(){
+  const cls = encodeURIComponent((document.getElementById('tc-class').value || '3A').trim());
+  const bk = document.getElementById('tc-book').value;
+  const gr = document.getElementById('tc-grade').value;
+  const tm = document.getElementById('tc-term').value;
+  const md = document.getElementById('tc-mode').value;
+  const de = Math.max(1, parseInt(document.getElementById('tc-set').value || '1', 10));
+  const baseUrl = window.location.origin + window.location.pathname;
+  const fullLink = baseUrl + '?lop=' + cls + '&bk=' + bk + '&g=' + gr + '&t=' + tm + '&m=' + md + '&de=' + de;
+  const out = document.getElementById('tc-link-out');
+  if(out) out.value = fullLink;
+};
+window.copyTeacherLink = function(){
+  const out = document.getElementById('tc-link-out');
+  if(!out) return;
+  out.select();
+  out.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(out.value).catch(function(){ document.execCommand('copy'); });
+  const btn = document.getElementById('btn-copy-tc');
+  if(btn){
+    btn.textContent = '✅ Đã Sao Chép! Hãy dán gửi vào Zalo lớp';
+    btn.style.background = '#16a34a';
+    setTimeout(function(){ btn.textContent = '📋 Sao Chép Link Gửi Zalo'; btn.style.background = '#0284c7'; }, 2500);
+  }
+};
+
+window.submitScoreToTeacherSheet = function(okCount, totCount){
+  if(!TEACHER_SHEET_WEBHOOK) return;
+  const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
+  const studentName = (u && u.name) ? u.name : 'Học sinh tự do';
+  const score10 = totCount > 0 ? ((okCount / totCount) * 10).toFixed(1) + ' / 10 (' + okCount + '/' + totCount + ' câu)' : '0';
+  const termLabel = curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm');
+  const modeLabel = curExamMode === 'adv' ? 'Nâng Cao' : 'Chuẩn';
+  const st = (typeof getExamState === 'function') ? getExamState() : {cycle:1, idx:0};
+
+  const payload = {
+    classCode: activeClassCode || 'Tự do',
+    studentName: studentName,
+    book: typeof curBook !== 'undefined' ? curBook : '',
+    grade: 'Lớp ' + (typeof curGrade !== 'undefined' ? curGrade : ''),
+    term: termLabel,
+    mode: modeLabel,
+    examSet: 'Vòng ' + st.cycle + ' - Đề ' + (st.idx + 1),
+    score: score10
+  };
+
+  fetch(TEACHER_SHEET_WEBHOOK, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  }).catch(function(){});
+};
+
+(function applyHomeworkParamsFromUrl(){
+  const params = new URLSearchParams(window.location.search);
+  const lop = params.get('lop');
+  if(!lop) return;
+  activeClassCode = lop.trim();
+
+  const bkMap = {'GS': 'Global Success', 'FF': 'Family & Friends', 'SS': 'i-Learn Smart Start'};
+  const bkCode = params.get('bk');
+  if(bkCode && bkMap[bkCode] && typeof DB !== 'undefined' && DB[bkMap[bkCode]]){
+    curBook = bkMap[bkCode];
+    document.querySelectorAll('#book-bar button').forEach(b => {
+      b.classList.toggle('act', b.textContent.includes(curBook));
+    });
+  }
+
+  const gParam = params.get('g');
+  if(gParam && ['1','2','3','4','5'].includes(gParam)){
+    curGrade = gParam;
+    document.querySelectorAll('#grade-bar button').forEach(b => {
+      b.classList.toggle('act', b.textContent.includes('Lớp ' + gParam));
+    });
+  }
+
+  const tParam = params.get('t');
+  if(tParam && ['1','2','all'].includes(tParam)){
+    curExamTerm = tParam;
+    document.querySelectorAll('.h-term-btn').forEach(b => {
+      const isAct = b.dataset.val === tParam;
+      b.style.background = isAct ? '#1d4ed8' : '#fff';
+      b.style.color = isAct ? '#fff' : '#1e293b';
+      b.style.borderColor = isAct ? '#1d4ed8' : '#cbd5e1';
+    });
+  }
+
+  const mParam = params.get('m');
+  if(mParam && ['strict','adv'].includes(mParam)){
+    curExamMode = mParam;
+    document.querySelectorAll('.h-mode-btn').forEach(b => {
+      const isAct = b.dataset.val === mParam;
+      b.style.background = isAct ? '#16a34a' : '#fff';
+      b.style.color = isAct ? '#fff' : '#1e293b';
+      b.style.borderColor = isAct ? '#16a34a' : '#cbd5e1';
+    });
+  }
+
+  const deParam = parseInt(params.get('de') || '1', 10);
+  if(deParam >= 1 && typeof getExamState === 'function' && typeof saveExamState === 'function'){
+    const st = getExamState();
+    st.idx = deParam - 1;
+    saveExamState(st);
+  }
+
+  const banner = document.getElementById('hw-banner');
+  if(banner){
+    banner.style.display = 'block';
+    banner.innerHTML = '📌 BÀI TẬP VỀ NHÀ LỚP ' + activeClassCode.toUpperCase() + ' • ĐỀ SỐ ' + deParam + ' (Điểm sẽ tự động gửi về sổ điểm của Giáo Viên sau khi Nộp Bài)';
+  }
+})();
+
 window.reloadCurrentExamSet();
 
 </script>
-    </body>
+    <div id="hw-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:12px;padding:10px 14px;margin:8px auto;max-width:760px;text-align:center;font-weight:bold;font-size:14px;"></div>
+<div id="teacher-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;align-items:center;justify-content:center;padding:12px;">
+  <div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-family:inherit;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;color:#0f766e;font-size:17px;">👩‍🏫 Góc Giáo Viên — Tạo Link Giao Bài</h3>
+      <button type="button" onclick="closeTeacherModal()" style="background:#e2e8f0;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;">✕</button>
+    </div>
+    <div style="display:grid;gap:10px;font-size:13.5px;">
+      <div>
+        <label style="font-weight:bold;display:block;margin-bottom:4px;">1. Nhập Mã Lớp (VD: 3A, 4B, 5C):</label>
+        <input id="tc-class" type="text" value="3A" placeholder="Nhập tên lớp..." oninput="generateTeacherLink()" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-weight:bold;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-weight:bold;display:block;margin-bottom:4px;">2. Bộ Sách:</label>
+          <select id="tc-book" onchange="generateTeacherLink()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;">
+            <option value="GS">Global Success</option>
+            <option value="FF">Family & Friends</option>
+            <option value="SS">i-Learn Smart Start</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:bold;display:block;margin-bottom:4px;">3. Khối Lớp:</label>
+          <select id="tc-grade" onchange="generateTeacherLink()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;">
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3" selected>Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <label style="font-weight:bold;display:block;margin-bottom:4px;">4. Học Kỳ:</label>
+          <select id="tc-term" onchange="generateTeacherLink()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;">
+            <option value="1">Học Kỳ 1</option>
+            <option value="2">Học Kỳ 2</option>
+            <option value="all">Cả Năm Học</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:bold;display:block;margin-bottom:4px;">5. Chế Độ Đề:</label>
+          <select id="tc-mode" onchange="generateTeacherLink()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;">
+            <option value="strict">Đề Chuẩn Khối</option>
+            <option value="adv">Đề Nâng Cao</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="font-weight:bold;display:block;margin-bottom:4px;">6. Chọn Đề Số (1, 2, 3...):</label>
+        <input id="tc-set" type="number" min="1" max="20" value="1" oninput="generateTeacherLink()" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-weight:bold;">
+      </div>
+      <div style="background:#f1f5f9;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-size:12px;color:#475569;margin-bottom:4px;font-weight:bold;">🔗 Link Giao Bài (Copy gửi vào nhóm Zalo lớp):</div>
+        <input id="tc-link-out" type="text" readonly style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #94a3b8;border-radius:6px;background:#fff;font-size:12.5px;color:#0f172a;margin-bottom:8px;">
+        <button type="button" id="btn-copy-tc" onclick="copyTeacherLink()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;">📋 Sao Chép Link Gửi Zalo</button>
+      </div>
+    </div>
+  </div>
+</div><!-- END TEACHER MODAL -->
+</body>
     </html>
