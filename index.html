@@ -367,18 +367,18 @@ window.addEventListener('DOMContentLoaded', function(){
         <button type="button" id="btn-mode-adv" class="h-mode-btn" data-val="adv" onclick="setExamMode('adv', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🚀 Đề Nâng Cao (Gồm cả từ lớp dưới)</button>
       </div>
       <div id="exam-progress-bar" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;">
-        <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 (Không trùng câu)</span>
+        <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 / 4 (Không trùng câu)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled title="Bé hãy làm xong và bấm Nộp Bài đề hiện tại để mở khóa đề tiếp theo nhé!" style="background:#94a3b8;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:12.5px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
           <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12.5px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
         </div>
       </div>
     </div><!-- END HIERARCHY UI -->
-      <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div class="bar" id="mode-bar">
+      <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div style="display:none;"><div class="bar" id="mode-bar">
     <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
     <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-      </div></div>
+      </div></div></div>
   <div class="ad" id="adsense-top"></div>
   <div id="sec-exam" class="sec"><div id="quiz-box"></div><div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
   <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
@@ -845,42 +845,7 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
-    <audio id="global-tts-player" preload="auto" playsinline></audio>
-<script id="hd-voice-engine">
-function playNativeTTS(txt, rate){
-  if(!txt) return;
-  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
-  if(!clean) return;
-  const player = document.getElementById('global-tts-player');
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
-  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(clean);
-
-  if(player){
-    try{ player.pause(); }catch(e){}
-    player.onerror = function(){
-      if(player.src !== urlGoogle){
-        player.onerror = null;
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      }
-    };
-    player.src = urlYoudao;
-    const p = player.play();
-    if(p && typeof p.catch === 'function'){
-      p.catch(function(){
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      });
-    }
-  }
-}
-function spk(txt, rate){ playNativeTTS(txt, rate); }
-function spkText(txt, rate){ playNativeTTS(txt, rate); }
-function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-</script>
-<script id="exam-and-tts-master">
+    <script id="exam-and-tts-master">
 let curExamTerm = '1';
 let curExamMode = 'strict';
 let _autoAdvanceFlag = false;
@@ -1136,6 +1101,179 @@ function getSequentialExamPool(pool, gradeVal){
   }
   return sliceSet;
 }
+</script>
+
+<script id="beta-title-sync">
+function syncExamHeadingText(){
+  const lbl = document.getElementById('exam-seq-status');
+  const seqTxt = lbl ? lbl.textContent : '';
+  const m = seqTxt.match(/Đề số\s*(\d+\s*\/\s*\d+)/);
+  const deNumStr = m ? ('Đề số ' + m[1]) : 'Đề số 1';
+  const termName = (typeof curExamTerm !== 'undefined') ? (curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm')) : 'Học Kỳ 1';
+  const modeName = (typeof curExamMode !== 'undefined' && curExamMode === 'adv') ? 'Nâng Cao' : 'Chuẩn';
+
+  document.querySelectorAll('h2, h3, .exam-title').forEach(el => {
+    if(el.textContent && el.textContent.includes('Đề Chuẩn 1')){
+      el.innerHTML = el.innerHTML.replace(/Đề Chuẩn 1/g, deNumStr + ' (' + modeName + ' - ' + termName + ')');
+    }
+  });
+}
+setInterval(syncExamHeadingText, 500);
+</script>
+
+<audio id="global-tts-player" preload="none" playsinline></audio>
+<script id="hd-voice-engine">
+function playMp3Backup(clean){
+  const player = document.getElementById('global-tts-player');
+  if(!player) return;
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+  try{ player.pause(); }catch(e){}
+  player.src = urlYoudao;
+  player.play().catch(function(){});
+}
+
+function playNativeTTS(txt, rate){
+  if(!txt) return;
+  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
+  if(!clean) return;
+
+  const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
+  if(!isAmazonSilk && ('speechSynthesis' in window)){
+    try{
+      if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+        window.speechSynthesis.cancel();
+      }
+      setTimeout(function(){
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        u.rate = rate || 0.92;
+        u.volume = 1.0;
+        const vs = window.speechSynthesis.getVoices();
+        const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
+                   || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
+                   || vs.find(v => v.lang && v.lang.startsWith('en'));
+        if(goodV) u.voice = goodV;
+        u.onerror = function(){ playMp3Backup(clean); };
+        window.speechSynthesis.speak(u);
+        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+      }, 40);
+      return;
+    }catch(e){}
+  }
+  playMp3Backup(clean);
+}
+
+function spk(txt, rate){ playNativeTTS(txt, rate); }
+function spkText(txt, rate){ playNativeTTS(txt, rate); }
+function spkLine(txt, rate){ playNativeTTS(txt, rate); }
+if('speechSynthesis' in window){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+}
+</script>
+<script id="exam-anti-cheat-and-next">
+let _examLockedAfterSubmit = false;
+
+function lockExamInputsAfterSubmit(){
+  if(_examLockedAfterSubmit) return;
+  _examLockedAfterSubmit = true;
+
+  const examSec = document.getElementById('sec-exam') || document.body;
+  // 1. Khoa nut Nop Bai & Xem Diem
+  examSec.querySelectorAll('button').forEach(btn => {
+    const t = (btn.textContent || '').toLowerCase();
+    if(t.includes('nộp bài') || t.includes('chấm điểm')){
+      btn.disabled = true;
+      btn.style.background = '#64748b';
+      btn.style.cursor = 'not-allowed';
+      btn.style.opacity = '0.7';
+      btn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
+    }
+    // Khoa cac nut chon dap an va nut Xoa lai, nhung GIU LAI nut Nghe / Cham de be on bai
+    if(t.includes('xóa lại') || btn.classList.contains('opt-btn') || btn.classList.contains('choice-btn') || btn.classList.contains('word-btn') || btn.closest('.q-opts, .opts, .tiles, .ans-box, .word-bank')){
+      if(!t.includes('nghe') && !t.includes('chậm')){
+        btn.disabled = true;
+        btn.style.pointerEvents = 'none';
+      }
+    }
+  });
+
+  // Khoa toan bo o nhap lieu va radio/checkbox trong phan de thi
+  examSec.querySelectorAll('input, select, textarea').forEach(inp => {
+    if(!inp.closest('#exam-hierarchy-ui')){
+      inp.disabled = true;
+      inp.style.pointerEvents = 'none';
+    }
+  });
+
+  // 2. Mo khoa nut Sang De Tiep Theo o khung dieu khien phia tren
+  const topNext = document.getElementById('btn-next-exam');
+  if(topNext){
+    topNext.disabled = false;
+    topNext.style.background = '#16a34a';
+    topNext.style.cursor = 'pointer';
+    topNext.style.opacity = '1';
+    topNext.textContent = '⏭️ Sang Đề Tiếp Theo';
+  }
+
+  // 3. Them nut Sang De Tiep Theo ngay duoi bang thong bao diem o cuoi trang
+  const oldBottomBtn = document.getElementById('bottom-next-exam-wrap');
+  if(oldBottomBtn) oldBottomBtn.remove();
+
+  examSec.querySelectorAll('div').forEach(div => {
+    const txt = div.textContent || '';
+    if(txt.includes('Bé đạt') && txt.includes('điểm') && div.children.length <= 4){
+      if(!document.getElementById('bottom-next-exam-wrap')){
+        const wrap = document.createElement('div');
+        wrap.id = 'bottom-next-exam-wrap';
+        wrap.style.marginTop = '12px';
+        wrap.innerHTML = '<button type="button" onclick="advanceNextExamSet()" style="background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;">⏭️ Sang Đề Tiếp Theo (Không Trùng Câu)</button>';
+        div.appendChild(wrap);
+      }
+    }
+  });
+}
+
+function resetExamLockForNewSet(){
+  _examLockedAfterSubmit = false;
+  const oldBottomBtn = document.getElementById('bottom-next-exam-wrap');
+  if(oldBottomBtn) oldBottomBtn.remove();
+
+  const topNext = document.getElementById('btn-next-exam');
+  if(topNext){
+    topNext.disabled = true;
+    topNext.style.background = '#94a3b8';
+    topNext.style.cursor = 'not-allowed';
+    topNext.style.opacity = '0.75';
+    topNext.textContent = '🔒 Làm xong đề để mở Đề tiếp';
+  }
+
+  const examSec = document.getElementById('sec-exam') || document.body;
+  examSec.querySelectorAll('button').forEach(btn => {
+    const t = (btn.textContent || '').toLowerCase();
+    if(t.includes('đã nộp bài')){
+      btn.disabled = false;
+      btn.style.background = '';
+      btn.style.cursor = 'pointer';
+      btn.style.opacity = '1';
+      btn.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
+    }
+  });
+}
+
+// Bat su kien bam nut Nop Bai & Xem Diem
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const t = (btn.textContent || '').toLowerCase();
+  if(t.includes('nộp bài') || t.includes('chấm điểm')){
+    setTimeout(lockExamInputsAfterSubmit, 120);
+  }
+  if(t.includes('sang đề tiếp theo') || t.includes('vòng ôn mới') || t.includes('lớp ') || t.includes('học kỳ') || t.includes('cả năm') || t.includes('đề chuẩn') || t.includes('đề nâng cao')){
+    setTimeout(resetExamLockForNewSet, 50);
+  }
+}, true);
 </script>
 </body>
     </html>
