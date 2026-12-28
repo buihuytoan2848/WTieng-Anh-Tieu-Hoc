@@ -447,7 +447,7 @@ function drawUnique(mode){
 function setBook(b, el){ curBook = b; document.querySelectorAll('#book-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function setGrade(g, el){ curGrade = g; document.querySelectorAll('#grade-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function refreshTab(){
-  if(curTab === 'exam') loadPreset(0, document.getElementById('m-p0'));
+  if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
   else if(curTab === 'fc') nextFc();
   else if(curTab === 'sq') nextSq();
   else if(curTab === 'mm') nextMm();
@@ -551,6 +551,10 @@ function fyShuf(arr){
   return a;
 }
 function getBalancedPool(off){
+  if(typeof getCustomExamSlice === 'function'){
+    const customRes = getCustomExamSlice();
+    if(customRes && customRes.length) return customRes;
+  }
   const base = getPool();
       if(off >= 0){
     return base.slice(off).concat(base.slice(0, off));
@@ -866,8 +870,8 @@ window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
     <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="beta-final-core">
-// --- 1. GIU NGUYEN AM THANH GOC CHO DESKTOP/IPAD/SAMSUNG + DU PHONG MP3 CHO AMAZON FIRE ---
+<script id="beta-100-core">
+// --- 1. GIU NGUYEN AM THANH GOC + DU PHONG MP3 CHO AMAZON FIRE ---
 if(typeof spk === 'function'){
   const _nativeSpk = spk;
   spk = function(t, r){
@@ -888,7 +892,7 @@ if(typeof spk === 'function'){
   };
 }
 
-// --- 2. CHIA DE THEO KHOI LOP + HOC KY 1 / HOC KY 2 / CA NAM / NANG CAO ---
+// --- 2. BO LOC DU LIEU CHUAN KHOI LOP + HOC KY 1 / HOC KY 2 / CA NAM / NANG CAO ---
 let curExamTerm = '1';
 let curExamMode = 'strict';
 window._examLocked = false;
@@ -912,7 +916,7 @@ function getExamState(){
 
 function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
 
-function filterByTerm(arr, gNum, termStr){
+function filterByTerm(arr, termStr){
   if(termStr === 'all' || !arr.length) return arr;
   const withUnitNum = arr.map(item => {
     const uStr = String(item.unit || item.t || '');
@@ -943,7 +947,7 @@ function seededShuffle(arr, seedStr){
   return copy;
 }
 
-getBalancedPool = function(off){
+function getCustomExamSlice(){
   const srcList = (typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)) ? VOCAB : [];
   if(!srcList.length) return [];
 
@@ -953,9 +957,9 @@ getBalancedPool = function(off){
   let orderedPool = [];
 
   if(mode === 'strict' || gNum <= 1){
-    orderedPool = filterByTerm(exactItems.length ? exactItems : srcList.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
+    orderedPool = filterByTerm(exactItems.length ? exactItems : srcList.filter(x => Number(x.g || gNum) <= gNum), curExamTerm);
   }else{
-    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
+    const curTermItems = filterByTerm(exactItems, curExamTerm);
     const lowerItems = srcList.filter(x => Number(x.g || 1) < gNum);
     let i1 = 0, i2 = 0;
     while(i1 < curTermItems.length){
@@ -987,7 +991,7 @@ getBalancedPool = function(off){
     lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
   }
   return sliceSet;
-};
+}
 
 function reloadCurrentExamSet(){
   window._examLocked = false;
@@ -1065,7 +1069,6 @@ function resetExamCycleNewShuffle(){
   reloadCurrentExamSet();
 }
 
-// Chan click vao toan bo phan bai lam sau khi nop bai (chi giu lai nut Nghe)
 document.addEventListener('click', function(e){
   if(!window._examLocked) return;
   const container = getExamContainer();
@@ -1075,14 +1078,6 @@ document.addEventListener('click', function(e){
   e.stopPropagation();
   e.preventDefault();
 }, true);
-
-// Khi bam chon Khoi Lop (Lop 1 - Lop 5), tu dong nap lai bo de theo dung Khoi Lop & Hoc Ky moi
-document.addEventListener('click', function(e){
-  const b = e.target.closest('button');
-  if(b && (b.textContent || '').includes('Lớp ')){
-    setTimeout(reloadCurrentExamSet, 80);
-  }
-});
 
 reloadCurrentExamSet();
 </script>
