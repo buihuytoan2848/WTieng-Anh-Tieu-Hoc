@@ -435,7 +435,7 @@ function refreshTab(){
   else if(curTab === 'bdg') renderBadges();
 }
 
-function spk(t,r=0.95){
+function _old_spk(t,r=0.95){
   if(!('speechSynthesis'in window)||!t)return;
   const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
   const isAndroid=/Android/i.test(navigator.userAgent);
@@ -825,5 +825,231 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
-    </body>
+    <audio id="global-tts-player" preload="auto" playsinline></audio>
+<script id="hd-voice-engine">
+function playNativeTTS(txt, rate){
+  if(!txt) return;
+  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
+  if(!clean) return;
+  const player = document.getElementById('global-tts-player');
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(clean);
+
+  if(player){
+    try{ player.pause(); }catch(e){}
+    player.onerror = function(){
+      if(player.src !== urlGoogle){
+        player.onerror = null;
+        player.src = urlGoogle;
+        player.play().catch(function(){});
+      }
+    };
+    player.src = urlYoudao;
+    const p = player.play();
+    if(p && typeof p.catch === 'function'){
+      p.catch(function(){
+        player.src = urlGoogle;
+        player.play().catch(function(){});
+      });
+    }
+  }
+}
+function spk(txt, rate){ playNativeTTS(txt, rate); }
+function spkText(txt, rate){ playNativeTTS(txt, rate); }
+function spkLine(txt, rate){ playNativeTTS(txt, rate); }
+</script>
+<script id="exam-and-tts-master">
+let curExamTerm = '1';
+let curExamMode = 'strict';
+let _autoAdvanceFlag = false;
+
+const GRADE_CURRICULUM = {
+  '1': {
+    hk1: ['chào', 'hello', 'tên', 'màu', 'color', 'số', 'number', '1-10', 'cơ thể', 'body', 'mặt', 'face', 'đồ chơi', 'toy', 'con vật', 'animal', 'thú cưng', 'pet'],
+    hk2: ['gia đình', 'family', 'thức ăn', 'food', 'trái cây', 'fruit', 'quần áo', 'clothes', 'hoạt động', 'action', 'thiên nhiên', 'nature', 'vườn', 'garden']
+  },
+  '2': {
+    hk1: ['chào', 'ngày', 'sinh nhật', 'birthday', 'cảm xúc', 'feeling', 'số', '11-20', 'hình khối', 'shape', 'con vật', 'nông trại', 'farm', 'gia đình', 'family'],
+    hk2: ['thức ăn', 'đồ uống', 'food', 'drink', 'quần áo', 'clothes', 'phương tiện', 'transport', 'nhà', 'home', 'room', 'thời tiết', 'weather', 'sân chơi', 'playground']
+  },
+  '3': {
+    hk1: ['chào', 'tên', 'tuổi', 'age', 'bạn bè', 'friend', 'cơ thể', 'body', 'sở thích', 'hobby', 'trường', 'school', 'lớp học', 'classroom', 'đồ dùng', 'màu sắc', 'color', 'giờ ra chơi', 'break time'],
+    hk2: ['gia đình', 'family', 'nghề nghiệp', 'job', 'nhà cửa', 'house', 'room', 'đồ ăn', 'food', 'drink', 'thú cưng', 'pet', 'đồ chơi', 'toy', 'hoạt động', 'outdoor', 'hoạt động ngoài trời']
+  },
+  '4': {
+    hk1: ['quốc gia', 'country', 'nước', 'thời gian', 'time', 'giờ', 'ngày trong tuần', 'day', 'tháng', 'sinh nhật', 'khả năng', 'can', 'trường học', 'môn học', 'subject', 'địa điểm', 'place'],
+    hk2: ['ngoại hình', 'appearance', 'nghề nghiệp', 'job', 'hoạt động hàng ngày', 'daily', 'thời tiết', 'weather', 'động vật', 'zoo', 'sở thú', 'mua sắm', 'shopping', 'mùa hè', 'summer']
+  },
+  '5': {
+    hk1: ['bản thân', 'about me', 'nhà ở', 'home', 'quốc tịch', 'nationality', 'thời gian rảnh', 'free time', 'tương lai', 'future', 'trường học', 'hoạt động', 'kỳ nghỉ', 'holiday', 'tiệc', 'party'],
+    hk2: ['sức khỏe', 'health', 'mùa', 'season', 'thời tiết', 'chỉ đường', 'direction', 'truyện', 'story', 'công việc', 'career', 'môi trường', 'environment', 'thế giới', 'world']
+  }
+};
+
+function getExamStoragePrefix(){
+  const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
+  const uname = u ? u.name : 'guest';
+  const g = (typeof curGrade !== 'undefined') ? curGrade : '3';
+  return 'tath365_seq_' + uname + '_g' + g + '_t' + curExamTerm + '_m' + curExamMode;
+}
+
+function getExamState(){
+  try{
+    return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null}');
+  }catch(e){
+    return {cycle:1, idx:0, order:null};
+  }
+}
+
+function saveExamState(st){
+  localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st));
+}
+
+function setExamTerm(term, btn){
+  curExamTerm = term;
+  document.querySelectorAll('.h-term-btn').forEach(b => {
+    b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1';
+  });
+  if(btn){ btn.style.background = '#1d4ed8'; btn.style.color = '#fff'; btn.style.borderColor = '#1d4ed8'; }
+  _autoAdvanceFlag = false;
+  triggerRebuildExam();
+}
+
+function setExamMode(mode, btn){
+  curExamMode = mode;
+  document.querySelectorAll('.h-mode-btn').forEach(b => {
+    b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1';
+  });
+  if(btn){ btn.style.background = '#16a34a'; btn.style.color = '#fff'; btn.style.borderColor = '#16a34a'; }
+  _autoAdvanceFlag = false;
+  triggerRebuildExam();
+}
+
+function triggerRebuildExam(){
+  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 3);
+  const advBtn = document.getElementById('btn-mode-adv');
+  if(advBtn){
+    if(gNum <= 1){
+      advBtn.style.opacity = '0.45';
+      advBtn.title = 'Lớp 1 là khối khởi đầu nên chỉ dùng Đề Chuẩn Lớp 1';
+      if(curExamMode === 'adv'){
+        curExamMode = 'strict';
+        document.querySelectorAll('.h-mode-btn').forEach(b => {
+          const isSt = b.dataset.val === 'strict';
+          b.style.background = isSt ? '#16a34a' : '#fff';
+          b.style.color = isSt ? '#fff' : '#1e293b';
+          b.style.borderColor = isSt ? '#16a34a' : '#cbd5e1';
+        });
+      }
+    }else{
+      advBtn.style.opacity = '1';
+      advBtn.title = 'Trộn 70% kiến thức Lớp ' + gNum + ' và 30% kiến thức từ Lớp 1 đến Lớp ' + (gNum - 1);
+    }
+  }
+  if(typeof genExam === 'function') genExam();
+  else if(typeof buildExam === 'function') buildExam();
+  else if(typeof startExam === 'function') startExam();
+}
+
+function advanceNextExamSet(){
+  const st = getExamState();
+  st.idx += 1;
+  saveExamState(st);
+  _autoAdvanceFlag = false;
+  triggerRebuildExam();
+}
+
+function resetExamCycleNewShuffle(){
+  const st = getExamState();
+  st.cycle += 1;
+  st.idx = 0;
+  st.order = 'shuffle_' + Date.now();
+  saveExamState(st);
+  _autoAdvanceFlag = false;
+  triggerRebuildExam();
+}
+
+function filterByTerm(arr, gNum, termStr){
+  if(termStr === 'all') return arr;
+  const curr = GRADE_CURRICULUM[String(gNum)] || GRADE_CURRICULUM['3'];
+  const kws = termStr === '1' ? curr.hk1 : curr.hk2;
+  const matched = arr.filter(item => {
+    const topic = String(item.t || item.topic || item.cat || '').toLowerCase();
+    return kws.some(k => topic.includes(k));
+  });
+  if(matched.length >= 10) return matched;
+  const half = Math.ceil(arr.length / 2);
+  return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
+}
+
+function seededShuffle(arr, seedStr){
+  const copy = arr.slice();
+  let h = 2166136261;
+  for(let i = 0; i < seedStr.length; i++){
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  for(let i = copy.length - 1; i > 0; i--){
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    const j = Math.abs(h) % (i + 1);
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+function getSequentialExamPool(pool, gradeVal){
+  if(!Array.isArray(pool) || !pool.length) return [];
+  const gNum = Number(gradeVal) || 3;
+  const mode = (gNum <= 1) ? 'strict' : curExamMode;
+
+  const exactItems = pool.filter(x => Number(x.g || gNum) === gNum);
+  let orderedPool = [];
+
+  if(mode === 'strict' || gNum <= 1){
+    orderedPool = filterByTerm(exactItems.length ? exactItems : pool.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
+  }else{
+    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
+    const lowerItems = pool.filter(x => Number(x.g || 1) < gNum);
+    let i1 = 0, i2 = 0;
+    while(i1 < curTermItems.length){
+      for(let k = 0; k < 7 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
+      for(let k = 0; k < 3 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
+    }
+  }
+
+  if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : pool;
+
+  const PAGE_SIZE = 10;
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / PAGE_SIZE));
+  const st = getExamState();
+
+  if(_autoAdvanceFlag){
+    st.idx += 1;
+    _autoAdvanceFlag = false;
+  }
+
+  if(st.idx >= totalSets){
+    st.cycle += 1;
+    st.idx = 0;
+    st.order = 'cycle_' + st.cycle + '_' + Date.now();
+  }
+  saveExamState(st);
+
+  const workingList = (st.cycle > 1 && st.order) ? seededShuffle(orderedPool, st.order) : orderedPool;
+  const startIdx = st.idx * PAGE_SIZE;
+  let sliceSet = workingList.slice(startIdx, startIdx + PAGE_SIZE);
+  if(sliceSet.length < PAGE_SIZE && workingList.length >= PAGE_SIZE){
+    sliceSet = sliceSet.concat(workingList.slice(0, PAGE_SIZE - sliceSet.length));
+  }
+
+  const lbl = document.getElementById('exam-seq-status');
+  if(lbl){
+    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (' + sliceSet.length + ' câu nối tiếp • Không trùng lặp)';
+  }
+  return sliceSet;
+}
+</script>
+</body>
     </html>
