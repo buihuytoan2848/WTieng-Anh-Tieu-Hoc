@@ -137,17 +137,7 @@ function renderTopics() {
   document.getElementById('topic-bar').innerHTML = h;
 }
 
-function spk(t,r=0.95){
-  if(!('speechSynthesis'in window)||!t)return;
-  const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
-  const isAndroid=/Android/i.test(navigator.userAgent);
-  if(isAndroid){
-    const uA=new SpeechSynthesisUtterance(txt);
-    uA.lang='en-US';
-    uA.rate=r;
-    window.speechSynthesis.speak(uA);
-    return;
-  }
+function spk(txt, rate){ playNativeTTS(txt, rate); }
   window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(txt);
   u.lang='en-US';
@@ -220,42 +210,49 @@ function stepAuto() {
 renderTopics();
 renderCards();
     </script>
-    <script id="hd-voice-engine">
-let _hdAudio = null;
+    <audio id="global-tts-player" preload="none" playsinline></audio>
+<script id="hd-voice-engine">
 function playNativeTTS(txt, rate){
   if(!txt) return;
   const clean = String(txt).replace(/\[.*?\]/g, '').trim();
   if(!clean) return;
-  if(_hdAudio){ try{ _hdAudio.pause(); }catch(e){} _hdAudio = null; }
-  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const player = document.getElementById('global-tts-player');
+  if(!player) return;
+
+  try{ player.pause(); }catch(e){}
+  if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+
+  const urlGoogle = 'https://google.com' + encodeURIComponent(clean);
+  const urlYoudao = 'https://youdao.com' + encodeURIComponent(clean) + '&type=2';
 
   const fallbackLocal = () => {
     if(!('speechSynthesis' in window)) return;
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = 'en-US';
     u.rate = rate || 0.92;
-    u.pitch = 1.0;
-    const vs = window.speechSynthesis.getVoices();
-    const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Samantha|Daniel/i.test(v.name))
-               || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
-               || vs.find(v => v.lang && v.lang.startsWith('en'));
-    if(goodV) u.voice = goodV;
     window.speechSynthesis.speak(u);
   };
 
-  try{
-    const url = 'https://youdao.com' + encodeURIComponent(clean) + '&type=2';
-    const a = new Audio(url);
-    a.playbackRate = (rate && rate < 0.85) ? 0.85 : 1.0;
-    _hdAudio = a;
-    a.onerror = fallbackLocal;
-    const p = a.play();
-    if(p && typeof p.catch === 'function') p.catch(fallbackLocal);
-  }catch(e){
-    fallbackLocal();
+  player.onerror = function(){
+    if(player.src !== urlYoudao){
+      player.onerror = fallbackLocal;
+      player.src = urlYoudao;
+      player.play().catch(fallbackLocal);
+    } else {
+      fallbackLocal();
+    }
+  };
+
+  player.src = urlGoogle;
+  player.playbackRate = 1.0;
+  const p = player.play();
+  if(p && typeof p.catch === 'function'){
+    p.catch(() => {
+      player.src = urlYoudao;
+      player.play().catch(fallbackLocal);
+    });
   }
 }
-if('speechSynthesis' in window) window.speechSynthesis.getVoices();
 </script>
 </body>
     </html>
