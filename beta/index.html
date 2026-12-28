@@ -128,26 +128,6 @@
   <a href="chinh-sach-bao-mat.html" id="nav-priv" style="color:#cbd5e1;">Bảo mật</a>
   <a href="lien-he.html" id="nav-contact" style="color:#cbd5e1;">Liên hệ</a>
 </div>
-    <div id="exam-hierarchy-ui" style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:12px;margin:10px auto 14px;max-width:760px;">
-      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">📅 BƯỚC 2: CHỌN HỌC KỲ ÔN TẬP</div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <button type="button" class="h-term-btn" data-val="1" onclick="setExamTerm('1', this)" style="background:#1d4ed8;color:#fff;border:2px solid #1d4ed8;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🍂 Học Kỳ 1 (Unit 1–10)</button>
-        <button type="button" class="h-term-btn" data-val="2" onclick="setExamTerm('2', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🌸 Học Kỳ 2 (Unit 11–20)</button>
-        <button type="button" class="h-term-btn" data-val="all" onclick="setExamTerm('all', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">📚 Cả Năm Học</button>
-      </div>
-      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">🎯 BƯỚC 3: CHỌN CHẾ ĐỘ ĐỀ THI</div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button type="button" class="h-mode-btn" data-val="strict" onclick="setExamMode('strict', this)" style="background:#16a34a;color:#fff;border:2px solid #16a34a;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🎯 Đề Chuẩn Khối Lớp (Đúng trọng tâm)</button>
-        <button type="button" id="btn-mode-adv" class="h-mode-btn" data-val="adv" onclick="setExamMode('adv', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🚀 Đề Nâng Cao (Gồm cả từ lớp dưới)</button>
-      </div>
-      <div id="exam-progress-bar" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;">
-        <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 / 4 (Không trùng câu)</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled style="background:#94a3b8;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:13px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
-          <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
-        </div>
-      </div>
-    </div><!-- END HIERARCHY UI -->
     <header>
       <h1>🎧 Luyện Nghe, Bộ Đề Thi &amp; Trò Chơi Tiếng Anh (Lớp 1 – Lớp 5)</h1>
       <p>Bám sát Global Success • Family &amp; Friends • i-Learn Smart Start</p>
@@ -455,7 +435,7 @@ function refreshTab(){
   else if(curTab === 'bdg') renderBadges();
 }
 
-function _old_spk(t,r=0.95){
+function spk(t,r=0.95){
   if(!('speechSynthesis'in window)||!t)return;
   const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
   const isAndroid=/Android/i.test(navigator.userAgent);
@@ -857,7 +837,48 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
-    <script id="clean-exam-core">
+    <audio id="global-tts-player" preload="none" playsinline></audio>
+<script id="beta-clean-master-v2">
+// --- 1. AM THANH CHUAN MOI THIET BI (DESKTOP, IPAD/IPHONE, SAMSUNG, AMAZON FIRE) ---
+function playMp3AmazonBackup(clean){
+  const player = document.getElementById('global-tts-player');
+  if(!player) return;
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+  try{ player.pause(); }catch(e){}
+  player.src = urlYoudao;
+  player.play().catch(function(){});
+}
+
+window.spk = function(txt, rate){
+  if(!txt) return;
+  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
+  if(!clean) return;
+  const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
+  if(!isAmazonSilk && ('speechSynthesis' in window)){
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-US';
+      u.rate = rate || 0.92;
+      u.volume = 1.0;
+      const vs = window.speechSynthesis.getVoices();
+      const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
+                 || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
+                 || vs.find(v => v.lang && v.lang.startsWith('en'));
+      if(goodV) u.voice = goodV;
+      u.onerror = function(){ playMp3AmazonBackup(clean); };
+      window.speechSynthesis.speak(u);
+      if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+      return;
+    }catch(e){}
+  }
+  playMp3AmazonBackup(clean);
+};
+window.spkText = window.spk;
+window.spkLine = window.spk;
+
+// --- 2. CHIA DE CUON CHIEU KHONG TRUNG QUA HAM GOC getBalancedPool(off) ---
 let curExamTerm = '1';
 let curExamMode = 'strict';
 window._examLocked = false;
@@ -894,10 +915,83 @@ function getExamStoragePrefix(){
 
 function getExamState(){
   try{ return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null}'); }
-  catch(e){ return {cycle:1, idx:0, order:null}; }
+  catch(e){ return {cycle:1, idx:0,"order":null}; }
 }
 
 function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
+
+function filterByTerm(arr, gNum, termStr){
+  if(termStr === 'all') return arr;
+  const curr = GRADE_CURRICULUM[String(gNum)] || GRADE_CURRICULUM['3'];
+  const kws = termStr === '1' ? curr.hk1 : curr.hk2;
+  const matched = arr.filter(item => {
+    const topic = String(item.t || item.topic || item.cat || '').toLowerCase();
+    return kws.some(k => topic.includes(k));
+  });
+  if(matched.length >= 12) return matched;
+  const half = Math.ceil(arr.length / 2);
+  return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
+}
+
+function seededShuffle(arr, seedStr){
+  const copy = arr.slice();
+  let h = 2166136261;
+  for(let i = 0; i < seedStr.length; i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  for(let i = copy.length - 1; i > 0; i--){
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    const j = Math.abs(h) % (i + 1);
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
+
+// Ghi de truc tiep ham getBalancedPool(off) ma buildTest(off, title) goi de lay 12 cau hoi
+window.getBalancedPool = function(off){
+  const srcList = (typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)) ? VOCAB : [];
+  if(!srcList.length) return [];
+
+  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
+  const mode = (gNum <= 1) ? 'strict' : curExamMode;
+  const exactItems = srcList.filter(x => Number(x.g || gNum) === gNum);
+  let orderedPool = [];
+
+  if(mode === 'strict' || gNum <= 1){
+    orderedPool = filterByTerm(exactItems.length ? exactItems : srcList.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
+  }else{
+    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
+    const lowerItems = srcList.filter(x => Number(x.g || 1) < gNum);
+    let i1 = 0, i2 = 0;
+    while(i1 < curTermItems.length){
+      for(let k = 0; k < 8 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
+      for(let k = 0; k < 4 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
+    }
+  }
+  if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : srcList;
+
+  // Moi de lay 12 tu vung tuong ung voi 12 cau trong buildTest (ex1..ex5)
+  const SET_SIZE = 12;
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(st.idx >= totalSets){
+    st.cycle += 1;
+    st.idx = 0;
+    st.order = 'cycle_' + st.cycle + '_' + Date.now();
+  }
+  saveExamState(st);
+
+  const workingList = (st.cycle > 1 && st.order) ? seededShuffle(orderedPool, st.order) : orderedPool;
+  const startIdx = st.idx * SET_SIZE;
+  let sliceSet = workingList.slice(startIdx, startIdx + SET_SIZE);
+  if(sliceSet.length < SET_SIZE && workingList.length >= SET_SIZE){
+    sliceSet = sliceSet.concat(workingList.slice(0, SET_SIZE - sliceSet.length));
+  }
+
+  const lbl = document.getElementById('exam-seq-status');
+  if(lbl){
+    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
+  }
+  return sliceSet;
+};
 
 function reloadCurrentExamSet(){
   window._examLocked = false;
@@ -942,7 +1036,7 @@ function reloadCurrentExamSet(){
   const titleStr = '📘 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' (' + modeName + ' - ' + termName + ') • ' + bkName + ' (Lớp ' + gNum + ')';
 
   if(typeof buildTest === 'function'){
-    buildTest((st.cycle * 100) + st.idx, titleStr);
+    buildTest(st.idx, titleStr);
   }
 }
 
@@ -978,75 +1072,6 @@ function resetExamCycleNewShuffle(){
   reloadCurrentExamSet();
 }
 
-function filterByTerm(arr, gNum, termStr){
-  if(termStr === 'all') return arr;
-  const curr = GRADE_CURRICULUM[String(gNum)] || GRADE_CURRICULUM['3'];
-  const kws = termStr === '1' ? curr.hk1 : curr.hk2;
-  const matched = arr.filter(item => {
-    const topic = String(item.t || item.topic || item.cat || '').toLowerCase();
-    return kws.some(k => topic.includes(k));
-  });
-  if(matched.length >= 10) return matched;
-  const half = Math.ceil(arr.length / 2);
-  return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
-}
-
-function seededShuffle(arr, seedStr){
-  const copy = arr.slice();
-  let h = 2166136261;
-  for(let i = 0; i < seedStr.length; i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-  for(let i = copy.length - 1; i > 0; i--){
-    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
-    const j = Math.abs(h) % (i + 1);
-    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
-  }
-  return copy;
-}
-
-function getSequentialExamPool(pool, gradeVal){
-  if(!Array.isArray(pool) || !pool.length) return [];
-  const gNum = Number(gradeVal) || 1;
-  const mode = (gNum <= 1) ? 'strict' : curExamMode;
-  const exactItems = pool.filter(x => Number(x.g || gNum) === gNum);
-  let orderedPool = [];
-
-  if(mode === 'strict' || gNum <= 1){
-    orderedPool = filterByTerm(exactItems.length ? exactItems : pool.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
-  }else{
-    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
-    const lowerItems = pool.filter(x => Number(x.g || 1) < gNum);
-    let i1 = 0, i2 = 0;
-    while(i1 < curTermItems.length){
-      for(let k = 0; k < 7 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
-      for(let k = 0; k < 3 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
-    }
-  }
-  if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : pool;
-
-  const PAGE_SIZE = 10;
-  const totalSets = Math.max(1, Math.ceil(orderedPool.length / PAGE_SIZE));
-  const st = getExamState();
-  if(st.idx >= totalSets){
-    st.cycle += 1;
-    st.idx = 0;
-    st.order = 'cycle_' + st.cycle + '_' + Date.now();
-  }
-  saveExamState(st);
-
-  const workingList = (st.cycle > 1 && st.order) ? seededShuffle(orderedPool, st.order) : orderedPool;
-  const startIdx = st.idx * PAGE_SIZE;
-  let sliceSet = workingList.slice(startIdx, startIdx + PAGE_SIZE);
-  if(sliceSet.length < PAGE_SIZE && workingList.length >= PAGE_SIZE){
-    sliceSet = sliceSet.concat(workingList.slice(0, PAGE_SIZE - sliceSet.length));
-  }
-
-  const lbl = document.getElementById('exam-seq-status');
-  if(lbl){
-    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
-  }
-  return sliceSet;
-}
-
 // Chan click vao toan bo phan bai lam (the tu xep cau, nut Xoa lai, o chon) sau khi nop bai, chi giu lai nut Nghe
 document.addEventListener('click', function(e){
   if(!window._examLocked) return;
@@ -1057,6 +1082,14 @@ document.addEventListener('click', function(e){
   e.stopPropagation();
   e.preventDefault();
 }, true);
+
+// Khi bam chon Khoi Lop (Lop 1 - Lop 5), tu dong nap lai bo de theo dung Khoi Lop & Hoc Ky moi
+document.addEventListener('click', function(e){
+  const b = e.target.closest('button');
+  if(b && (b.textContent || '').includes('Lớp ')){
+    setTimeout(reloadCurrentExamSet, 80);
+  }
+});
 
 window.addEventListener('load', function(){
   setTimeout(reloadCurrentExamSet, 200);
