@@ -347,7 +347,8 @@ window.addEventListener('DOMContentLoaded', function(){
     <button class="btn" onclick="setBook('Family and Friends',this)">📗 Family &amp; Friends</button>
     <button class="btn" onclick="setBook('i-Learn Smart Start',this)">📙 i-Learn Smart Start</button>
       </div>
-  <div class="bar" id="grade-bar">
+  <div id="step1-grade-label" style="text-align:center;font-size:12.5px;font-weight:bold;color:#1e3a8a;margin:8px auto 4px;letter-spacing:0.3px;">🎒 BƯỚC 1: CHỌN KHỐI LỚP</div>
+    <div class="bar" id="grade-bar">
     <button class="btn active" onclick="setGrade(1,this)">🎒 Lớp 1</button>
     <button class="btn" onclick="setGrade(2,this)">📚 Lớp 2</button>
     <button class="btn" onclick="setGrade(3,this)">✏️ Lớp 3</button>
@@ -374,7 +375,7 @@ window.addEventListener('DOMContentLoaded', function(){
         </div>
       </div>
     </div><!-- END HIERARCHY UI -->
-    <div class="bar" id="mode-bar" style="display:none;">
+    <div class="bar" id="mode-bar" style="display:none !important;">
     <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
     <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
@@ -870,7 +871,7 @@ window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
     <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="beta-100-core">
+<script id="beta-complete-core">
 // --- 1. GIU NGUYEN AM THANH GOC + DU PHONG MP3 CHO AMAZON FIRE ---
 if(typeof spk === 'function'){
   const _nativeSpk = spk;
@@ -947,10 +948,9 @@ function seededShuffle(arr, seedStr){
   return copy;
 }
 
-function getCustomExamSlice(){
+function buildOrderedPoolForCurrentSelection(){
   const srcList = (typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)) ? VOCAB : [];
   if(!srcList.length) return [];
-
   const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
   const mode = (gNum <= 1) ? 'strict' : curExamMode;
   const exactItems = srcList.filter(x => Number(x.g || gNum) === gNum);
@@ -967,7 +967,12 @@ function getCustomExamSlice(){
       for(let k = 0; k < 4 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
     }
   }
-  if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : srcList;
+  return orderedPool.length ? orderedPool : (exactItems.length ? exactItems : srcList);
+}
+
+function getCustomExamSlice(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  if(!orderedPool.length) return [];
 
   const SET_SIZE = 12;
   const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
@@ -1026,11 +1031,21 @@ function reloadCurrentExamSet(){
     }
   }
 
+  // Tinh truoc tong so de de dong bo 100% giua thanh trang thai phia tren va tieu de lon ben duoi
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / 12));
   const st = getExamState();
+  if(st.idx >= totalSets){ st.idx = 0; saveExamState(st); }
+
+  const lbl = document.getElementById('exam-seq-status');
+  if(lbl){
+    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
+  }
+
   const termName = curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm');
   const modeName = curExamMode === 'adv' ? 'Nâng Cao' : 'Chuẩn';
   const bkName = (typeof curBook !== 'undefined') ? curBook : 'Global Success';
-  const titleStr = '📘 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' (' + modeName + ' - ' + termName + ') • ' + bkName + ' (Lớp ' + gNum + ')';
+  const titleStr = '📘 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (' + modeName + ' - ' + termName + ') • ' + bkName + ' (Lớp ' + gNum + ')';
 
   if(typeof buildTest === 'function'){
     buildTest(st.idx, titleStr);
