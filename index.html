@@ -444,6 +444,8 @@ function drawUnique(mode){
 function setBook(b, el){ curBook = b; document.querySelectorAll('#book-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function setGrade(g, el){ curGrade = g; document.querySelectorAll('#grade-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function refreshTab(){
+  const hUi = document.getElementById('exam-hierarchy-ui');
+  if(hUi) hUi.style.display = (curTab === 'exam') ? 'block' : 'none';
   if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
   else if(curTab === 'fc') nextFc();
   else if(curTab === 'sq') nextSq();
