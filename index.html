@@ -347,15 +347,16 @@ window.addEventListener('DOMContentLoaded', function(){
     <button class="btn" onclick="setBook('Family and Friends',this)">📗 Family &amp; Friends</button>
     <button class="btn" onclick="setBook('i-Learn Smart Start',this)">📙 i-Learn Smart Start</button>
       </div>
-  <div class="bar" id="grade-bar">
+  <div id="step1-grade-label" style="text-align:center;font-size:12.5px;font-weight:bold;color:#1e3a8a;margin:8px auto 4px;letter-spacing:0.3px;">🎒 BƯỚC 1: CHỌN KHỐI LỚP</div>
+    <div class="bar" id="grade-bar">
     <button class="btn active" onclick="setGrade(1,this)">🎒 Lớp 1</button>
     <button class="btn" onclick="setGrade(2,this)">📚 Lớp 2</button>
     <button class="btn" onclick="setGrade(3,this)">✏️ Lớp 3</button>
     <button class="btn" onclick="setGrade(4,this)">🌍 Lớp 4</button>
     <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
       </div>
-    <div id="exam-hierarchy-ui" style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:12px;margin:10px auto 14px;max-width:760px;">
-      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">📅 BƯỚC 2: CHỌN HỌC KỲ ÔN TẬP</div>
+          <div id="exam-hierarchy-ui" style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:12px;margin:0 auto 14px;max-width:760px;">
+      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">📅 BƯỚC 2: CHỌN PHẠM VI HỌC KỲ</div>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <button type="button" class="h-term-btn" data-val="1" onclick="setExamTerm('1', this)" style="background:#1d4ed8;color:#fff;border:2px solid #1d4ed8;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🍂 Học Kỳ 1 (Unit 1–10)</button>
         <button type="button" class="h-term-btn" data-val="2" onclick="setExamTerm('2', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🌸 Học Kỳ 2 (Unit 11–20)</button>
@@ -369,16 +370,12 @@ window.addEventListener('DOMContentLoaded', function(){
       <div id="exam-progress-bar" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;">
         <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 / 4 (Không trùng câu)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled title="Bé hãy làm xong và bấm Nộp Bài đề hiện tại để mở khóa đề tiếp theo nhé!" style="background:#94a3b8;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:12.5px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
-          <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12.5px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
+          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled style="background:#94a3b8;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:13px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
+          <button type="button" id="btn-new-cycle" onclick="resetExamCycleNewShuffle()" disabled title="Bé cần hoàn thành hết tất cả đề của vòng hiện tại mới mở khóa vòng ôn mới!" style="background:#94a3b8;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:13px;opacity:0.75;">🔒 Hoàn thành hết vòng để trộn mới</button>
         </div>
       </div>
     </div><!-- END HIERARCHY UI -->
-      <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div style="display:none;"><div class="bar" id="mode-bar">
-    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
-    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
-    <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-      </div></div></div>
+    <div id="mode-bar" style="display:none !important;"></div>
   <div class="ad" id="adsense-top"></div>
   <div id="sec-exam" class="sec"><div id="quiz-box"></div><div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
   <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
@@ -447,7 +444,7 @@ function drawUnique(mode){
 function setBook(b, el){ curBook = b; document.querySelectorAll('#book-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function setGrade(g, el){ curGrade = g; document.querySelectorAll('#grade-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function refreshTab(){
-  if(curTab === 'exam') loadPreset(0, document.getElementById('m-p0'));
+  if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
   else if(curTab === 'fc') nextFc();
   else if(curTab === 'sq') nextSq();
   else if(curTab === 'mm') nextMm();
@@ -455,7 +452,7 @@ function refreshTab(){
   else if(curTab === 'bdg') renderBadges();
 }
 
-function _old_spk(t,r=0.95){
+function spk(t,r=0.95){
   if(!('speechSynthesis'in window)||!t)return;
   const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
   const isAndroid=/Android/i.test(navigator.userAgent);
@@ -551,6 +548,10 @@ function fyShuf(arr){
   return a;
 }
 function getBalancedPool(off){
+  if(typeof getCustomExamSlice === 'function'){
+    const customRes = getCustomExamSlice();
+    if(customRes && customRes.length) return customRes;
+  }
   const base = getPool();
       if(off >= 0){
     return base.slice(off).concat(base.slice(0, off));
@@ -649,7 +650,7 @@ function rstE5(qi){ const q = curTest.ex5[qi]; q.picked = []; uAns['e5_' + qi] =
 
 function loadPreset(idx, el){ document.querySelectorAll('#mode-bar .btn').forEach(x => x.classList.remove('active')); if(el) el.classList.add('active'); buildTest(idx === 0 ? 0 : 4, '📘 Đề Chuẩn ' + (idx+1) + ' • ' + curBook + ' (Lớp ' + curGrade + ')'); }
 function genRandom(el){ rndCnt++; document.querySelectorAll('#mode-bar .btn').forEach(x => x.classList.remove('active')); if(el) el.classList.add('active'); buildTest(-1, '🎲 Đề Ngẫu Nhiên #' + rndCnt + ' • ' + curBook + ' (Lớp ' + curGrade + ')'); }
-function sel(id, v, el){ uAns[id] = v; el.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); }
+function sel(id, v, el){ if(window._examLocked) return; uAns[id] = v; el.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); }
 
 function grade(){
   let tot = 0, ok = 0;
@@ -668,6 +669,19 @@ function grade(){
   document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + (ok*5) + ' điểm tích lũy)!';
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
+  window._examLocked = true;
+  const container = document.getElementById('mode-bar') ? document.getElementById('mode-bar').parentElement : document.body;
+  container.querySelectorAll('button').forEach(b => {
+    if((b.textContent || '').includes('Nộp Bài')){
+      b.disabled = true; b.style.background = '#64748b'; b.style.cursor = 'not-allowed';
+      b.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
+    }
+  });
+
+  // Danh dau de hien tai da hoan thanh va kiem tra xem da het de cuoi cung cua vong chua
+  if(typeof markCurrentExamCompleted === 'function'){
+    markCurrentExamCompleted(sb);
+  }
 }
 
 let curFc = null;
@@ -844,204 +858,184 @@ function applyRoute(){
 }
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
-    </script>
-    <script id="exam-and-tts-master">
+    
+// === TICH HOP CUNG SCOPE VOI const DB, curBook, curGrade ===
+const SGK_DB_EXTRA = {
+  "1": [
+    ["Unit 1: Hello", "hello", "xin chào", "👋", "Hello, I am Nam."],
+    ["Unit 2: Colors", "red", "màu đỏ", "🔴", "It is a red ball."],
+    ["Unit 2: Colors", "blue", "màu xanh dương", "🔵", "I like the blue car."],
+    ["Unit 3: Numbers", "three", "số ba", "3️⃣", "I have three pens."],
+    ["Unit 4: Toys", "ball", "quả bóng", "⚽", "Kick the big ball."],
+    ["Unit 5: Toys", "teddy bear", "gấu bông", "🧸", "This is my teddy bear."],
+    ["Unit 6: Pets", "dog", "con chó", "🐶", "I have a cute dog."],
+    ["Unit 7: Pets", "cat", "con mèo", "🐱", "The cat is on the bed."],
+    ["Unit 8: Body", "eyes", "đôi mắt", "👀", "Touch your two eyes."],
+    ["Unit 9: Body", "nose", "cái mũi", "👃", "Point to your nose."],
+    ["Unit 11: Family", "father", "bố / cha", "👨", "This is my father."],
+    ["Unit 11: Family", "mother", "mẹ", "👩", "I love my mother."],
+    ["Unit 12: Fruits", "apple", "quả táo", "🍎", "An apple a day."],
+    ["Unit 12: Fruits", "banana", "quả chuối", "🍌", "Eat a yellow banana."],
+    ["Unit 14: Food", "milk", "sữa", "🥛", "Drink your warm milk."],
+    ["Unit 15: Clothes", "shirt", "áo sơ mi", "👕", "Put on your shirt."],
+    ["Unit 16: Clothes", "shoes", "đôi giày", "👟", "Clean your new shoes."],
+    ["Unit 18: Nature", "flower", "bông hoa", "🌸", "Look at the pretty flower."],
+    ["Unit 19: Garden", "tree", "cái cây", "🌳", "The green tree is tall."],
+    ["Unit 20: Sky", "star", "ngôi sao", "⭐", "Look at the golden star."]
+  ],
+  "2": [
+    ["Unit 1: Birthday", "birthday", "sinh nhật", "🎂", "Today is my birthday."],
+    ["Unit 2: Feelings", "happy", "vui vẻ", "😊", "We are very happy."],
+    ["Unit 3: Shapes", "circle", "hình tròn", "⭕", "Draw a big circle."],
+    ["Unit 3: Shapes", "square", "hình vuông", "🟦", "This box is a square."],
+    ["Unit 5: Farm", "cow", "con bò sữa", "🐄", "The cow says moo."],
+    ["Unit 5: Farm", "duck", "con vịt", "🦆", "The duck swims fast."],
+    ["Unit 7: Numbers", "fifteen", "số mười lăm", "🔢", "There are fifteen stars."],
+    ["Unit 8: Numbers", "twenty", "số hai mươi", "2️⃣", "Count from one to twenty."],
+    ["Unit 9: Animals", "horse", "con ngựa", "🐴", "The brown horse runs fast."],
+    ["Unit 10: Animals", "pig", "con lợn", "🐷", "The pink pig is cute."],
+    ["Unit 11: Home", "living room", "phòng khách", "🛋️", "We sit in the living room."],
+    ["Unit 12: Home", "bedroom", "phòng ngủ", "🛏️", "My bedroom is clean."],
+    ["Unit 13: Home", "bathroom", "phòng tắm", "🛁", "Wash your hands in the bathroom."],
+    ["Unit 14: Weather", "sunny", "trời nắng", "☀️", "It is sunny and warm."],
+    ["Unit 14: Weather", "rainy", "trời mưa", "🌧️", "It is rainy outside."],
+    ["Unit 16: Transport", "bus", "xe buýt", "🚌", "The yellow bus is coming."],
+    ["Unit 17: Transport", "bicycle", "xe đạp", "🚲", "I ride my bicycle in the park."],
+    ["Unit 18: Transport", "boat", "con thuyền", "⛵", "The boat is on the river."],
+    ["Unit 19: Playground", "slide", "cầu trượt", "🛝", "Let's play on the slide."],
+    ["Unit 20: Playground", "swing", "xích đu", "🎠", "She is playing on the swing."]
+  ],
+  "3": [
+    ["Unit 1: Hello", "fine", "khỏe", "🤝", "I am fine, thank you."],
+    ["Unit 2: Our Names", "name", "tên", "📛", "What is your name?"],
+    ["Unit 3: Our Friends", "friend", "người bạn", "🧑‍🤝‍🧑", "This is my best friend."],
+    ["Unit 4: Our Bodies", "hair", "mái tóc", "💇", "She has long black hair."],
+    ["Unit 5: My Hobbies", "drawing", "vẽ tranh", "🎨", "My hobby is drawing."],
+    ["Unit 5: My Hobbies", "swimming", "bơi lội", "🏊", "I like swimming very much."],
+    ["Unit 6: Our School", "library", "thư viện", "🏫", "Let's go to the library."],
+    ["Unit 7: Classroom", "ruler", "cái thước kẻ", "📏", "I have a long ruler."],
+    ["Unit 8: School Things", "school bag", "cặp sách", "🎒", "My school bag is blue."],
+    ["Unit 10: Break Time", "chess", "cờ vua", "♟️", "We play chess at break time."],
+    ["Unit 11: My Family", "grandfather", "ông nội / ông ngoại", "👴", "My grandfather is seventy years old."],
+    ["Unit 12: Jobs", "doctor", "bác sĩ", "👩‍⚕️", "My aunt is a doctor."],
+    ["Unit 12: Jobs", "teacher", "giáo viên", "👨‍🏫", "Miss Hoa is an English teacher."],
+    ["Unit 13: My House", "kitchen", "nhà bếp", "🍳", "There is a table in the kitchen."],
+    ["Unit 14: Bedroom", "lamp", "cái đèn ngủ", "🛋️", "There is a lamp on the desk."],
+    ["Unit 15: Dining Table", "chicken", "thịt gà", "🍗", "I would like some chicken."],
+    ["Unit 16: My Pets", "rabbit", "con thỏ", "🐇", "The white rabbit has long ears."],
+    ["Unit 17: Toys", "robot", "người máy", "🤖", "He has a new robot."],
+    ["Unit 18: Playing", "basketball", "bóng rổ", "🏀", "He is playing basketball."],
+    ["Unit 19: Outdoor", "kite", "con diều", "🪁", "They are flying a kite."]
+  ],
+  "4": [
+    ["Unit 1: My Friends", "Vietnam", "Việt Nam", "🇻🇳", "I am from Vietnam."],
+    ["Unit 1: My Friends", "Britain", "nước Anh", "🇬🇧", "Tom is from Britain."],
+    ["Unit 2: Time", "o'clock", "giờ đúng", "⏰", "I get up at six o'clock."],
+    ["Unit 3: My Week", "Wednesday", "thứ Tư", "📅", "We have English on Wednesday."],
+    ["Unit 4: Birthday", "January", "tháng Một", "🎁", "My birthday is in January."],
+    ["Unit 5: Can Do", "ride a bike", "đạp xe", "🚴", "I can ride a bike."],
+    ["Unit 6: School", "playground", "sân trường", "🏫", "Our school has a big playground."],
+    ["Unit 7: Timetables", "Science", "môn Khoa học", "🔬", "Science is very interesting."],
+    ["Unit 8: Subjects", "Music", "môn Âm nhạc", "🎵", "My favourite subject is Music."],
+    ["Unit 9: Sports", "badminton", "cầu lông", "🏸", "We play badminton after school."],
+    ["Unit 11: My Home", "street", "đường phố", "🏙️", "I live in a busy street."],
+    ["Unit 12: Jobs", "farmer", "nông dân", "👨‍🌾", "My uncle is a hard-working farmer."],
+    ["Unit 13: Appearance", "tall", "cao", "🦒", "My brother is very tall."],
+    ["Unit 14: Daily", "watch TV", "xem ti vi", "📺", "I watch TV after dinner."],
+    ["Unit 15: Family", "cinema", "rạp chiếu phim", "🎬", "We go to the cinema on Sunday."],
+    ["Unit 16: Weather", "windy", "có gió", "🌬️", "It is cool and windy today."],
+    ["Unit 17: My Hobby", "shopping", "mua sắm", "🛍️", "We go to the shopping centre."],
+    ["Unit 18: Zoo", "elephant", "con voi", "🐘", "The elephant is very big."],
+    ["Unit 19: Animals", "peacock", "con công", "🦚", "The peacock has colorful feathers."],
+    ["Unit 20: Holidays", "beach", "bãi biển", "🏖️", "We are going to the beach."]
+  ],
+  "5": [
+    ["Unit 1: About Me", "village", "ngôi làng", "🏡", "I live in a small village."],
+    ["Unit 2: Our Homes", "building", "tòa nhà", "🏢", "I live on the tenth floor of a building."],
+    ["Unit 3: Friends", "Australian", "người Úc", "🇦🇺", "My new friend is Australian."],
+    ["Unit 4: Free Time", "Internet", "mạng Internet", "💻", "I often surf the Internet."],
+    ["Unit 5: Future Job", "pilot", "phi công", "✈️", "I would like to be a pilot."],
+    ["Unit 5: Future Job", "architect", "kiến trúc sư", "🏛️", "She wants to be an architect."],
+    ["Unit 6: School Rooms", "computer room", "phòng tin học", "🖥️", "The computer room is on the second floor."],
+    ["Unit 7: Activities", "stories", "những câu chuyện", "📖", "He likes reading English stories."],
+    ["Unit 8: Classroom", "crayon", "bút sáp màu", "🖍️", "The crayons are in the box."],
+    ["Unit 9: Outdoor", "campsite", "khu cắm trại", "⛺", "We had fun at the campsite."],
+    ["Unit 11: Family Time", "island", "hòn đảo", "🏝️", "Phu Quoc is a beautiful island."],
+    ["Unit 12: Tet Holiday", "lucky money", "tiền lì xì", "🧧", "Children get lucky money at Tet."],
+    ["Unit 13: Special Days", "fireworks", "pháo hoa", "🎆", "We watch fireworks on New Year's Eve."],
+    ["Unit 14: Health", "exercise", "tập thể dục", "🏃", "He does morning exercise every day."],
+    ["Unit 15: Our Health", "headache", "đau đầu", "🤒", "Take a rest if you have a headache."],
+    ["Unit 15: Our Health", "toothache", "đau răng", "🦷", "You should see the dentist for a toothache."],
+    ["Unit 16: Weather", "autumn", "mùa thu", "🍂", "I love the cool weather in autumn."],
+    ["Unit 17: Stories", "character", "nhân vật", "🤴", "Who is your favourite story character?"],
+    ["Unit 18: Transport", "turn left", "rẽ trái", "🧭", "Turn left at the traffic lights."],
+    ["Unit 20: Holidays", "plant trees", "trồng cây", "🌱", "Students plant trees in the school yard."]
+  ]
+};
+
+Object.keys(DB).forEach(bk => {
+  Object.keys(SGK_DB_EXTRA).forEach(gr => {
+    if(!Array.isArray(DB[bk][gr])) DB[bk][gr] = [];
+    const existWords = new Set(DB[bk][gr].map(x => String(x[1] || '').toLowerCase().trim()));
+    SGK_DB_EXTRA[gr].forEach(row => {
+      if(!existWords.has(row[1].toLowerCase().trim())){
+        DB[bk][gr].push(row);
+        existWords.add(row[1].toLowerCase().trim());
+      }
+    });
+  });
+});
+
 let curExamTerm = '1';
 let curExamMode = 'strict';
-let _autoAdvanceFlag = false;
+window._examLocked = false;
+const SET_SIZE = 5;
 
-const GRADE_CURRICULUM = {
-  '1': {
-    hk1: ['chào', 'hello', 'tên', 'màu', 'color', 'số', 'number', '1-10', 'cơ thể', 'body', 'mặt', 'face', 'đồ chơi', 'toy', 'con vật', 'animal', 'thú cưng', 'pet'],
-    hk2: ['gia đình', 'family', 'thức ăn', 'food', 'trái cây', 'fruit', 'quần áo', 'clothes', 'hoạt động', 'action', 'thiên nhiên', 'nature', 'vườn', 'garden']
-  },
-  '2': {
-    hk1: ['chào', 'ngày', 'sinh nhật', 'birthday', 'cảm xúc', 'feeling', 'số', '11-20', 'hình khối', 'shape', 'con vật', 'nông trại', 'farm', 'gia đình', 'family'],
-    hk2: ['thức ăn', 'đồ uống', 'food', 'drink', 'quần áo', 'clothes', 'phương tiện', 'transport', 'nhà', 'home', 'room', 'thời tiết', 'weather', 'sân chơi', 'playground']
-  },
-  '3': {
-    hk1: ['chào', 'tên', 'tuổi', 'age', 'bạn bè', 'friend', 'cơ thể', 'body', 'sở thích', 'hobby', 'trường', 'school', 'lớp học', 'classroom', 'đồ dùng', 'màu sắc', 'color', 'giờ ra chơi', 'break time'],
-    hk2: ['gia đình', 'family', 'nghề nghiệp', 'job', 'nhà cửa', 'house', 'room', 'đồ ăn', 'food', 'drink', 'thú cưng', 'pet', 'đồ chơi', 'toy', 'hoạt động', 'outdoor', 'hoạt động ngoài trời']
-  },
-  '4': {
-    hk1: ['quốc gia', 'country', 'nước', 'thời gian', 'time', 'giờ', 'ngày trong tuần', 'day', 'tháng', 'sinh nhật', 'khả năng', 'can', 'trường học', 'môn học', 'subject', 'địa điểm', 'place'],
-    hk2: ['ngoại hình', 'appearance', 'nghề nghiệp', 'job', 'hoạt động hàng ngày', 'daily', 'thời tiết', 'weather', 'động vật', 'zoo', 'sở thú', 'mua sắm', 'shopping', 'mùa hè', 'summer']
-  },
-  '5': {
-    hk1: ['bản thân', 'about me', 'nhà ở', 'home', 'quốc tịch', 'nationality', 'thời gian rảnh', 'free time', 'tương lai', 'future', 'trường học', 'hoạt động', 'kỳ nghỉ', 'holiday', 'tiệc', 'party'],
-    hk2: ['sức khỏe', 'health', 'mùa', 'season', 'thời tiết', 'chỉ đường', 'direction', 'truyện', 'story', 'công việc', 'career', 'môi trường', 'environment', 'thế giới', 'world']
-  }
-};
+function getExamContainer(){
+  const mb = document.getElementById('mode-bar');
+  return mb ? mb.parentElement : document.body;
+}
 
 function getExamStoragePrefix(){
   const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
   const uname = u ? u.name : 'guest';
-  const g = (typeof curGrade !== 'undefined') ? curGrade : '3';
-  return 'tath365_seq_' + uname + '_g' + g + '_t' + curExamTerm + '_m' + curExamMode;
+  return 'tath365_seq_' + uname + '_' + curBook + '_g' + curGrade + '_t' + curExamTerm + '_m' + curExamMode;
 }
 
 function getExamState(){
-  try{
-    return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null}');
-  }catch(e){
-    return {cycle:1, idx:0, order:null};
-  }
+  try{ return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null,"cycleDone":false}'); }
+  catch(e){ return {cycle:1, idx:0, order:null, cycleDone:false}; }
 }
 
-function saveExamState(st){
-  localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st));
+function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
+
+function mapDbRowsToObjects(rows){
+  if(!Array.isArray(rows)) return [];
+  return rows.map(x => ({unit: x[0], word: x[1], vi: x[2], emo: x[3], sen: x[4]}));
 }
 
-
-let _curExamSubmitted = false;
-
-function lockNextExamBtn(){
-  _curExamSubmitted = false;
-  const b = document.getElementById('btn-next-exam');
-  if(!b) return;
-  b.disabled = true;
-  b.style.background = '#94a3b8';
-  b.style.cursor = 'not-allowed';
-  b.style.opacity = '0.75';
-  b.textContent = '🔒 Làm xong đề để mở Đề tiếp';
-}
-
-function unlockNextExamBtn(){
-  _curExamSubmitted = true;
-  const b = document.getElementById('btn-next-exam');
-  if(!b) return;
-  b.disabled = false;
-  b.style.background = '#16a34a';
-  b.style.cursor = 'pointer';
-  b.style.opacity = '1';
-  b.textContent = '⏭️ Sang Đề Tiếp Theo';
-}
-
-function refreshExamCounterDisplay(){
-  if(typeof VOCAB === 'undefined' || !Array.isArray(VOCAB)) return;
-  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 2);
-  const mode = (gNum <= 1) ? 'strict' : curExamMode;
-  const exactItems = VOCAB.filter(x => Number(x.g || gNum) === gNum);
-  let pool = [];
-  if(mode === 'strict' || gNum <= 1){
-    pool = filterByTerm(exactItems.length ? exactItems : VOCAB.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
-  }else{
-    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
-    const lowerItems = VOCAB.filter(x => Number(x.g || 1) < gNum);
-    pool = curTermItems.concat(lowerItems.slice(0, Math.ceil(curTermItems.length * 0.4)));
-  }
-  const totalSets = Math.max(1, Math.ceil(pool.length / 10));
-  const st = getExamState();
-  const curNum = (st.idx % totalSets) + 1;
-  const lbl = document.getElementById('exam-seq-status');
-  if(lbl){
-    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + curNum + ' / ' + totalSets + ' (Không trùng câu)';
-  }
-}
-
-document.addEventListener('click', function(e){
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  const txt = (btn.textContent || '').toLowerCase();
-  if(txt.includes('nộp bài') || txt.includes('chấm điểm') || txt.includes('kiểm tra đáp án')){
-    setTimeout(unlockNextExamBtn, 150);
-  }
-  if(txt.includes('lớp ')){
-    setTimeout(function(){ lockNextExamBtn(); lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam(); refreshExamCounterDisplay(); }, 100);
-  }
-});
-
-window.addEventListener('load', function(){
-  setTimeout(function(){
-    if(typeof triggerRebuildExam === 'function') lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam();
-    refreshExamCounterDisplay();
-  }, 350);
-});
-
-function setExamTerm(term, btn){
-  curExamTerm = term;
-  document.querySelectorAll('.h-term-btn').forEach(b => {
-    b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1';
-  });
-  if(btn){ btn.style.background = '#1d4ed8'; btn.style.color = '#fff'; btn.style.borderColor = '#1d4ed8'; }
-  _autoAdvanceFlag = false;
-  lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam();
-}
-
-function setExamMode(mode, btn){
-  curExamMode = mode;
-  document.querySelectorAll('.h-mode-btn').forEach(b => {
-    b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1';
-  });
-  if(btn){ btn.style.background = '#16a34a'; btn.style.color = '#fff'; btn.style.borderColor = '#16a34a'; }
-  _autoAdvanceFlag = false;
-  lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam();
-}
-
-function triggerRebuildExam(){
-  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 3);
-  const advBtn = document.getElementById('btn-mode-adv');
-  if(advBtn){
-    if(gNum <= 1){
-      advBtn.style.opacity = '0.45';
-      advBtn.title = 'Lớp 1 là khối khởi đầu nên chỉ dùng Đề Chuẩn Lớp 1';
-      if(curExamMode === 'adv'){
-        curExamMode = 'strict';
-        document.querySelectorAll('.h-mode-btn').forEach(b => {
-          const isSt = b.dataset.val === 'strict';
-          b.style.background = isSt ? '#16a34a' : '#fff';
-          b.style.color = isSt ? '#fff' : '#1e293b';
-          b.style.borderColor = isSt ? '#16a34a' : '#cbd5e1';
-        });
-      }
-    }else{
-      advBtn.style.opacity = '1';
-      advBtn.title = 'Trộn 70% kiến thức Lớp ' + gNum + ' và 30% kiến thức từ Lớp 1 đến Lớp ' + (gNum - 1);
-    }
-  }
-  if(typeof genExam === 'function') genExam();
-  else if(typeof buildExam === 'function') buildExam();
-  else if(typeof startExam === 'function') startExam();
-}
-
-function advanceNextExamSet(){
-  const st = getExamState();
-  st.idx += 1;
-  saveExamState(st);
-  _autoAdvanceFlag = false;
-  lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam();
-}
-
-function resetExamCycleNewShuffle(){
-  const st = getExamState();
-  st.cycle += 1;
-  st.idx = 0;
-  st.order = 'shuffle_' + Date.now();
-  saveExamState(st);
-  _autoAdvanceFlag = false;
-  lockNextExamBtn(); refreshExamCounterDisplay(); triggerRebuildExam();
-}
-
-function filterByTerm(arr, gNum, termStr){
-  if(termStr === 'all') return arr;
-  const curr = GRADE_CURRICULUM[String(gNum)] || GRADE_CURRICULUM['3'];
-  const kws = termStr === '1' ? curr.hk1 : curr.hk2;
-  const matched = arr.filter(item => {
-    const topic = String(item.t || item.topic || item.cat || '').toLowerCase();
-    return kws.some(k => topic.includes(k));
-  });
-  if(matched.length >= 10) return matched;
+function filterByTerm(arr, termStr){
+  if(!arr.length) return arr;
   const half = Math.ceil(arr.length / 2);
-  return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
+  const hk1List = arr.slice(0, half);
+  const hk2List = arr.slice(half);
+
+  if(termStr === '1') return hk1List;
+  if(termStr === '2') return hk2List.length ? hk2List : hk1List;
+
+  const mixedAll = [];
+  const maxLen = Math.max(hk1List.length, hk2List.length);
+  for(let i = 0; i < maxLen; i++){
+    if(i < hk2List.length) mixedAll.push(hk2List[i]);
+    if(i < hk1List.length) mixedAll.push(hk1List[i]);
+  }
+  return mixedAll;
 }
 
 function seededShuffle(arr, seedStr){
   const copy = arr.slice();
   let h = 2166136261;
-  for(let i = 0; i < seedStr.length; i++){
-    h ^= seedStr.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
+  for(let i = 0; i < seedStr.length; i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
   for(let i = copy.length - 1; i > 0; i--){
     h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
     const j = Math.abs(h) % (i + 1);
@@ -1050,230 +1044,232 @@ function seededShuffle(arr, seedStr){
   return copy;
 }
 
-function getSequentialExamPool(pool, gradeVal){
-  if(!Array.isArray(pool) || !pool.length) return [];
-  const gNum = Number(gradeVal) || 3;
+function buildOrderedPoolForCurrentSelection(){
+  const bk = DB[curBook] ? curBook : Object.keys(DB)[0];
+  const gNum = Number(curGrade) || 1;
   const mode = (gNum <= 1) ? 'strict' : curExamMode;
 
-  const exactItems = pool.filter(x => Number(x.g || gNum) === gNum);
+  const exactItems = mapDbRowsToObjects(DB[bk][String(gNum)] || []);
   let orderedPool = [];
 
   if(mode === 'strict' || gNum <= 1){
-    orderedPool = filterByTerm(exactItems.length ? exactItems : pool.filter(x => Number(x.g || gNum) <= gNum), gNum, curExamTerm);
+    orderedPool = filterByTerm(exactItems, curExamTerm);
   }else{
-    const curTermItems = filterByTerm(exactItems, gNum, curExamTerm);
-    const lowerItems = pool.filter(x => Number(x.g || 1) < gNum);
+    const curTermItems = filterByTerm(exactItems, curExamTerm);
+    let lowerItems = [];
+    for(let lg = 1; lg < gNum; lg++){
+      lowerItems = lowerItems.concat(mapDbRowsToObjects(DB[bk][String(lg)] || []));
+    }
+    // Gioi han toi da 30% tu vung tu lop duoi de de Nang Cao co trong tam (khong bi loang thanh 76 de)
+    const maxLower = Math.max(3, Math.ceil(curTermItems.length * 0.45));
+    const trimmedLower = lowerItems.slice(0, maxLower);
     let i1 = 0, i2 = 0;
     while(i1 < curTermItems.length){
-      for(let k = 0; k < 7 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
-      for(let k = 0; k < 3 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
+      for(let k = 0; k < 4 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
+      for(let k = 0; k < 1 && i2 < trimmedLower.length; k++) orderedPool.push(trimmedLower[i2++]);
+    }
+  }
+  return orderedPool.length ? orderedPool : exactItems;
+}
+
+function updateCycleButtonUI(st, totalSets){
+  const cycBtn = document.getElementById('btn-new-cycle');
+  if(!cycBtn) return;
+  const canStartNewCycle = Boolean(st.cycleDone || (st.idx + 1 >= totalSets && window._examLocked));
+  if(canStartNewCycle){
+    cycBtn.disabled = false;
+    cycBtn.style.background = '#d97706';
+    cycBtn.style.cursor = 'pointer';
+    cycBtn.style.opacity = '1';
+    cycBtn.textContent = '🔄 Vòng Ôn Mới (Trộn Đề Mới)';
+    cycBtn.title = 'Bé đã hoàn thành hết vòng ' + st.cycle + '! Bấm để bắt đầu Vòng ' + (st.cycle + 1) + ' với bộ đề trộn mới.';
+  }else{
+    cycBtn.disabled = true;
+    cycBtn.style.background = '#94a3b8';
+    cycBtn.style.cursor = 'not-allowed';
+    cycBtn.style.opacity = '0.75';
+    cycBtn.textContent = '🔒 Làm hết ' + totalSets + ' đề để mở Vòng mới';
+    cycBtn.title = 'Bé cần hoàn thành đủ ' + totalSets + ' đề của Vòng ' + st.cycle + ' mới được sang vòng mới!';
+  }
+}
+
+window.markCurrentExamCompleted = function(sb){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  const isLastSetOfCycle = (st.idx + 1 >= totalSets);
+
+  if(isLastSetOfCycle){
+    st.cycleDone = true;
+    saveExamState(st);
+  }
+  updateCycleButtonUI(st, totalSets);
+
+  const topNext = document.getElementById('btn-next-exam');
+  if(topNext){
+    if(isLastSetOfCycle){
+      topNext.disabled = true;
+      topNext.style.background = '#94a3b8';
+      topNext.style.cursor = 'not-allowed';
+      topNext.style.opacity = '0.75';
+      topNext.textContent = '🏁 Đã hết đề Vòng ' + st.cycle;
+    }else{
+      topNext.disabled = false;
+      topNext.style.background = '#16a34a';
+      topNext.style.cursor = 'pointer';
+      topNext.style.opacity = '1';
+      topNext.textContent = '⏭️ Sang Đề Tiếp Theo (' + (st.idx + 2) + '/' + totalSets + ')';
     }
   }
 
-  if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : pool;
+  if(sb && !document.getElementById('bottom-next-btn-wrap')){
+    const wrap = document.createElement('div');
+    wrap.id = 'bottom-next-btn-wrap';
+    wrap.style.marginTop = '12px';
+    if(isLastSetOfCycle){
+      wrap.innerHTML = '<div style="font-weight:bold;color:#15803d;margin-bottom:8px;">🎉 Chúc mừng bé đã hoàn thành trọn vẹn 100% các đề của Vòng ' + st.cycle + '!</div>' +
+                       '<button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #92400e;">🔄 Bắt Đầu Vòng ' + (st.cycle + 1) + ' (Trộn Đề Mới)</button>';
+    }else{
+      wrap.innerHTML = '<button type="button" onclick="advanceNextExamSet()" style="background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;">⏭️ Sang Đề Tiếp Theo: Đề số ' + (st.idx + 2) + ' / ' + totalSets + '</button>';
+    }
+    sb.appendChild(wrap);
+  }
+};
 
-  const PAGE_SIZE = 10;
-  const totalSets = Math.max(1, Math.ceil(orderedPool.length / PAGE_SIZE));
+function getCustomExamSlice(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  if(!orderedPool.length) return [];
+
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
   const st = getExamState();
-
-  if(_autoAdvanceFlag){
-    st.idx += 1;
-    _autoAdvanceFlag = false;
-  }
-
   if(st.idx >= totalSets){
-    st.cycle += 1;
-    st.idx = 0;
-    st.order = 'cycle_' + st.cycle + '_' + Date.now();
+    st.idx = totalSets - 1;
+    saveExamState(st);
   }
-  saveExamState(st);
 
   const workingList = (st.cycle > 1 && st.order) ? seededShuffle(orderedPool, st.order) : orderedPool;
-  const startIdx = st.idx * PAGE_SIZE;
-  let sliceSet = workingList.slice(startIdx, startIdx + PAGE_SIZE);
-  if(sliceSet.length < PAGE_SIZE && workingList.length >= PAGE_SIZE){
-    sliceSet = sliceSet.concat(workingList.slice(0, PAGE_SIZE - sliceSet.length));
+  const startIdx = st.idx * SET_SIZE;
+  let sliceSet = workingList.slice(startIdx, startIdx + SET_SIZE);
+  if(sliceSet.length < SET_SIZE && workingList.length >= SET_SIZE){
+    sliceSet = sliceSet.concat(workingList.slice(0, SET_SIZE - sliceSet.length));
   }
 
   const lbl = document.getElementById('exam-seq-status');
   if(lbl){
-    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (' + sliceSet.length + ' câu nối tiếp • Không trùng lặp)';
+    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
   }
+  updateCycleButtonUI(st, totalSets);
   return sliceSet;
 }
-</script>
 
-<script id="beta-title-sync">
-function syncExamHeadingText(){
-  const lbl = document.getElementById('exam-seq-status');
-  const seqTxt = lbl ? lbl.textContent : '';
-  const m = seqTxt.match(/Đề số\s*(\d+\s*\/\s*\d+)/);
-  const deNumStr = m ? ('Đề số ' + m[1]) : 'Đề số 1';
-  const termName = (typeof curExamTerm !== 'undefined') ? (curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm')) : 'Học Kỳ 1';
-  const modeName = (typeof curExamMode !== 'undefined' && curExamMode === 'adv') ? 'Nâng Cao' : 'Chuẩn';
-
-  document.querySelectorAll('h2, h3, .exam-title').forEach(el => {
-    if(el.textContent && el.textContent.includes('Đề Chuẩn 1')){
-      el.innerHTML = el.innerHTML.replace(/Đề Chuẩn 1/g, deNumStr + ' (' + modeName + ' - ' + termName + ')');
-    }
-  });
-}
-setInterval(syncExamHeadingText, 500);
-</script>
-
-<audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="hd-voice-engine">
-function playMp3Backup(clean){
-  const player = document.getElementById('global-tts-player');
-  if(!player) return;
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
-  try{ player.pause(); }catch(e){}
-  player.src = urlYoudao;
-  player.play().catch(function(){});
-}
-
-function playNativeTTS(txt, rate){
-  if(!txt) return;
-  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
-  if(!clean) return;
-
-  const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
-  if(!isAmazonSilk && ('speechSynthesis' in window)){
-    try{
-      if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
-        window.speechSynthesis.cancel();
-      }
-      setTimeout(function(){
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'en-US';
-        u.rate = rate || 0.92;
-        u.volume = 1.0;
-        const vs = window.speechSynthesis.getVoices();
-        const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
-                   || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
-                   || vs.find(v => v.lang && v.lang.startsWith('en'));
-        if(goodV) u.voice = goodV;
-        u.onerror = function(){ playMp3Backup(clean); };
-        window.speechSynthesis.speak(u);
-        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-      }, 40);
-      return;
-    }catch(e){}
-  }
-  playMp3Backup(clean);
-}
-
-function spk(txt, rate){ playNativeTTS(txt, rate); }
-function spkText(txt, rate){ playNativeTTS(txt, rate); }
-function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-if('speechSynthesis' in window){
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
-}
-</script>
-<script id="exam-anti-cheat-and-next">
-let _examLockedAfterSubmit = false;
-
-function lockExamInputsAfterSubmit(){
-  if(_examLockedAfterSubmit) return;
-  _examLockedAfterSubmit = true;
-
-  const examSec = document.getElementById('sec-exam') || document.body;
-  // 1. Khoa nut Nop Bai & Xem Diem
-  examSec.querySelectorAll('button').forEach(btn => {
-    const t = (btn.textContent || '').toLowerCase();
-    if(t.includes('nộp bài') || t.includes('chấm điểm')){
-      btn.disabled = true;
-      btn.style.background = '#64748b';
-      btn.style.cursor = 'not-allowed';
-      btn.style.opacity = '0.7';
-      btn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
-    }
-    // Khoa cac nut chon dap an va nut Xoa lai, nhung GIU LAI nut Nghe / Cham de be on bai
-    if(t.includes('xóa lại') || btn.classList.contains('opt-btn') || btn.classList.contains('choice-btn') || btn.classList.contains('word-btn') || btn.closest('.q-opts, .opts, .tiles, .ans-box, .word-bank')){
-      if(!t.includes('nghe') && !t.includes('chậm')){
-        btn.disabled = true;
-        btn.style.pointerEvents = 'none';
-      }
-    }
-  });
-
-  // Khoa toan bo o nhap lieu va radio/checkbox trong phan de thi
-  examSec.querySelectorAll('input, select, textarea').forEach(inp => {
-    if(!inp.closest('#exam-hierarchy-ui')){
-      inp.disabled = true;
-      inp.style.pointerEvents = 'none';
-    }
-  });
-
-  // 2. Mo khoa nut Sang De Tiep Theo o khung dieu khien phia tren
+window.reloadCurrentExamSet = function(){
+  window._examLocked = false;
   const topNext = document.getElementById('btn-next-exam');
   if(topNext){
-    topNext.disabled = false;
-    topNext.style.background = '#16a34a';
-    topNext.style.cursor = 'pointer';
-    topNext.style.opacity = '1';
-    topNext.textContent = '⏭️ Sang Đề Tiếp Theo';
-  }
-
-  // 3. Them nut Sang De Tiep Theo ngay duoi bang thong bao diem o cuoi trang
-  const oldBottomBtn = document.getElementById('bottom-next-exam-wrap');
-  if(oldBottomBtn) oldBottomBtn.remove();
-
-  examSec.querySelectorAll('div').forEach(div => {
-    const txt = div.textContent || '';
-    if(txt.includes('Bé đạt') && txt.includes('điểm') && div.children.length <= 4){
-      if(!document.getElementById('bottom-next-exam-wrap')){
-        const wrap = document.createElement('div');
-        wrap.id = 'bottom-next-exam-wrap';
-        wrap.style.marginTop = '12px';
-        wrap.innerHTML = '<button type="button" onclick="advanceNextExamSet()" style="background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;">⏭️ Sang Đề Tiếp Theo (Không Trùng Câu)</button>';
-        div.appendChild(wrap);
-      }
-    }
-  });
-}
-
-function resetExamLockForNewSet(){
-  _examLockedAfterSubmit = false;
-  const oldBottomBtn = document.getElementById('bottom-next-exam-wrap');
-  if(oldBottomBtn) oldBottomBtn.remove();
-
-  const topNext = document.getElementById('btn-next-exam');
-  if(topNext){
-    topNext.disabled = true;
-    topNext.style.background = '#94a3b8';
-    topNext.style.cursor = 'not-allowed';
-    topNext.style.opacity = '0.75';
+    topNext.disabled = true; topNext.style.background = '#94a3b8'; topNext.style.cursor = 'not-allowed'; topNext.style.opacity = '0.75';
     topNext.textContent = '🔒 Làm xong đề để mở Đề tiếp';
   }
+  const oldBottom = document.getElementById('bottom-next-btn-wrap');
+  if(oldBottom) oldBottom.remove();
 
-  const examSec = document.getElementById('sec-exam') || document.body;
-  examSec.querySelectorAll('button').forEach(btn => {
-    const t = (btn.textContent || '').toLowerCase();
-    if(t.includes('đã nộp bài')){
-      btn.disabled = false;
-      btn.style.background = '';
-      btn.style.cursor = 'pointer';
-      btn.style.opacity = '1';
-      btn.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
+  const container = getExamContainer();
+  container.querySelectorAll('button').forEach(b => {
+    if((b.textContent || '').includes('Đã Nộp Bài')){
+      b.disabled = false; b.style.background = ''; b.style.cursor = 'pointer';
+      b.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
     }
   });
-}
 
-// Bat su kien bam nut Nop Bai & Xem Diem
+  const gNum = Number(curGrade) || 1;
+  const advBtn = document.getElementById('btn-mode-adv');
+  if(advBtn){
+    advBtn.style.opacity = (gNum <= 1) ? '0.45' : '1';
+    if(gNum <= 1 && curExamMode === 'adv'){
+      curExamMode = 'strict';
+      document.querySelectorAll('.h-mode-btn').forEach(b => {
+        const isSt = b.dataset.val === 'strict';
+        b.style.background = isSt ? '#16a34a' : '#fff';
+        b.style.color = isSt ? '#fff' : '#1e293b';
+        b.style.borderColor = isSt ? '#16a34a' : '#cbd5e1';
+      });
+    }
+  }
+
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(st.idx >= totalSets){ st.idx = 0; saveExamState(st); }
+
+  const lbl = document.getElementById('exam-seq-status');
+  if(lbl){
+    lbl.textContent = '📋 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (Không trùng câu)';
+  }
+  updateCycleButtonUI(st, totalSets);
+
+  const termName = curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm');
+  const modeName = curExamMode === 'adv' ? 'Nâng Cao' : 'Chuẩn';
+  const titleStr = '📘 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' / ' + totalSets + ' (' + modeName + ' - ' + termName + ') • ' + curBook + ' (Lớp ' + gNum + ')';
+
+  if(typeof buildTest === 'function'){
+    buildTest(st.idx, titleStr);
+  }
+};
+
+window.setExamTerm = function(term, btn){
+  curExamTerm = term;
+  document.querySelectorAll('.h-term-btn').forEach(b => { b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1'; });
+  if(btn){ btn.style.background = '#1d4ed8'; btn.style.color = '#fff'; btn.style.borderColor = '#1d4ed8'; }
+  window.reloadCurrentExamSet();
+};
+
+window.setExamMode = function(mode, btn){
+  curExamMode = mode;
+  document.querySelectorAll('.h-mode-btn').forEach(b => { b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1'; });
+  if(btn){ btn.style.background = '#16a34a'; btn.style.color = '#fff'; btn.style.borderColor = '#16a34a'; }
+  window.reloadCurrentExamSet();
+};
+
+window.advanceNextExamSet = function(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(st.idx + 1 < totalSets){
+    st.idx += 1;
+    saveExamState(st);
+    window.reloadCurrentExamSet();
+    const ui = document.getElementById('exam-hierarchy-ui');
+    if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+};
+
+window.resetExamCycleNewShuffle = function(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(!st.cycleDone && !(st.idx + 1 >= totalSets && window._examLocked)) return;
+
+  st.cycle += 1;
+  st.idx = 0;
+  st.cycleDone = false;
+  st.order = 'shuffle_' + Date.now();
+  saveExamState(st);
+  window.reloadCurrentExamSet();
+  const ui = document.getElementById('exam-hierarchy-ui');
+  if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+
 document.addEventListener('click', function(e){
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  const t = (btn.textContent || '').toLowerCase();
-  if(t.includes('nộp bài') || t.includes('chấm điểm')){
-    setTimeout(lockExamInputsAfterSubmit, 120);
-  }
-  if(t.includes('sang đề tiếp theo') || t.includes('vòng ôn mới') || t.includes('lớp ') || t.includes('học kỳ') || t.includes('cả năm') || t.includes('đề chuẩn') || t.includes('đề nâng cao')){
-    setTimeout(resetExamLockForNewSet, 50);
-  }
+  if(!window._examLocked) return;
+  const container = getExamContainer();
+  if(!container || !container.contains(e.target)) return;
+  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
+  if(e.target.closest('.spk')) return;
+  e.stopPropagation();
+  e.preventDefault();
 }, true);
+
+window.reloadCurrentExamSet();
+
 </script>
-</body>
+    </body>
     </html>
