@@ -1222,9 +1222,59 @@ window.setExamTerm = function(term, btn){
   document.querySelectorAll('.h-term-btn').forEach(b => { b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1'; });
   if(btn){ btn.style.background = '#1d4ed8'; btn.style.color = '#fff'; btn.style.borderColor = '#1d4ed8'; }
   window.reloadCurrentExamSet();
+};
+
+window.setExamMode = function(mode, btn){
+  curExamMode = mode;
+  document.querySelectorAll('.h-mode-btn').forEach(b => { b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1'; });
+  if(btn){ btn.style.background = '#16a34a'; btn.style.color = '#fff'; btn.style.borderColor = '#16a34a'; }
+  window.reloadCurrentExamSet();
+};
+
+window.advanceNextExamSet = function(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(st.idx + 1 < totalSets){
+    st.idx += 1;
+    saveExamState(st);
+    window.reloadCurrentExamSet();
+    const ui = document.getElementById('exam-hierarchy-ui');
+    if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+};
+
+window.resetExamCycleNewShuffle = function(){
+  const orderedPool = buildOrderedPoolForCurrentSelection();
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
+  const st = getExamState();
+  if(!st.cycleDone && !(st.idx + 1 >= totalSets && window._examLocked)) return;
+
+  st.cycle += 1;
+  st.idx = 0;
+  st.cycleDone = false;
+  st.order = 'shuffle_' + Date.now();
+  saveExamState(st);
+  window.reloadCurrentExamSet();
+  const ui = document.getElementById('exam-hierarchy-ui');
+  if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+
+document.addEventListener('click', function(e){
+  if(!window._examLocked) return;
+  const container = getExamContainer();
+  if(!container || !container.contains(e.target)) return;
+  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
+  if(e.target.closest('.spk')) return;
+  e.stopPropagation();
+  e.preventDefault();
+}, true);
+
+window.reloadCurrentExamSet();
+
 
 // === TEACHER ASSIGNMENT & GOOGLE SHEETS ===
-const TEACHER_SHEET_WEBHOOK = "https://google.com";
+const TEACHER_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbzBf1aIS6mIXPyrb3miUUrtnbWDFbW5KZxufaD4HGfZhwozFJlwQMtE5csCRuHqy3Fv/exec";
 let activeClassCode = "";
 
 window.openTeacherModal = function(){
@@ -1353,56 +1403,6 @@ window.submitScoreToTeacherSheet = function(okCount, totCount){
   }
 })();
 // === END TEACHER ===
-
-};
-
-window.setExamMode = function(mode, btn){
-  curExamMode = mode;
-  document.querySelectorAll('.h-mode-btn').forEach(b => { b.style.background = '#fff'; b.style.color = '#1e293b'; b.style.borderColor = '#cbd5e1'; });
-  if(btn){ btn.style.background = '#16a34a'; btn.style.color = '#fff'; btn.style.borderColor = '#16a34a'; }
-  window.reloadCurrentExamSet();
-};
-
-window.advanceNextExamSet = function(){
-  const orderedPool = buildOrderedPoolForCurrentSelection();
-  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
-  const st = getExamState();
-  if(st.idx + 1 < totalSets){
-    st.idx += 1;
-    saveExamState(st);
-    window.reloadCurrentExamSet();
-    const ui = document.getElementById('exam-hierarchy-ui');
-    if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
-  }
-};
-
-window.resetExamCycleNewShuffle = function(){
-  const orderedPool = buildOrderedPoolForCurrentSelection();
-  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
-  const st = getExamState();
-  if(!st.cycleDone && !(st.idx + 1 >= totalSets && window._examLocked)) return;
-
-  st.cycle += 1;
-  st.idx = 0;
-  st.cycleDone = false;
-  st.order = 'shuffle_' + Date.now();
-  saveExamState(st);
-  window.reloadCurrentExamSet();
-  const ui = document.getElementById('exam-hierarchy-ui');
-  if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
-};
-
-document.addEventListener('click', function(e){
-  if(!window._examLocked) return;
-  const container = getExamContainer();
-  if(!container || !container.contains(e.target)) return;
-  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
-  if(e.target.closest('.spk')) return;
-  e.stopPropagation();
-  e.preventDefault();
-}, true);
-
-window.reloadCurrentExamSet();
 
 </script>
     <div id="hw-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:12px;padding:10px 14px;margin:8px auto;max-width:760px;text-align:center;font-weight:bold;font-size:14px;"></div>
