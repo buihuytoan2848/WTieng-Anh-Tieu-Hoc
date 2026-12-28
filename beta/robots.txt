@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tienganhtieuhoc365.com/sitemap.xml
