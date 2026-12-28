@@ -867,115 +867,116 @@ window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
     <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="beta-sgk-full-core">
-// --- 1. BO SUNG KHO TU VUNG & MAU CAU CHUAN SGK LOP 1 - LOP 5 (HK1: Unit 1-10 | HK2: Unit 11-20) ---
-const EXTRA_SGK_BANK = [
-  // LOP 1 - HK1
-  {g:1, unit:"Unit 1: Hello", e:"👋", w:"hello", vi:"xin chào", q:"How do you greet your friend?", a:"Hello!", o:["Hello!","Goodbye!","Thank you!"], s:"Hello, I am Nam."},
-  {g:1, unit:"Unit 2: Colors", e:"🔴", w:"red", vi:"màu đỏ", q:"What color is the apple?", a:"It is red.", o:["It is red.","It is blue.","It is green."], s:"It is a red ball."},
-  {g:1, unit:"Unit 2: Colors", e:"🔵", w:"blue", vi:"màu xanh dương", q:"What color is the sky?", a:"It is blue.", o:["It is blue.","It is yellow.","It is black."], s:"I like the blue car."},
-  {g:1, unit:"Unit 3: Numbers", e:"3️⃣", w:"three", vi:"số ba", q:"How many books are there?", a:"Three books.", o:["Three books.","One book.","Ten books."], s:"I have three pens."},
-  {g:1, unit:"Unit 4: Toys", e:"⚽", w:"ball", vi:"quả bóng", q:"What toy is it?", a:"It is a ball.", o:["It is a ball.","It is a doll.","It is a car."], s:"Kick the big ball."},
-  {g:1, unit:"Unit 5: Toys", e:"🧸", w:"teddy bear", vi:"gấu bông", q:"What is your favorite toy?", a:"A teddy bear.", o:["A teddy bear.","A pencil.","A desk."], s:"This is my teddy bear."},
-  {g:1, unit:"Unit 6: Pets", e:"🐶", w:"dog", vi:"con chó", q:"What animal says woof?", a:"A dog.", o:["A dog.","A cat.","A fish."], s:"I have a cute dog."},
-  {g:1, unit:"Unit 7: Pets", e:"🐱", w:"cat", vi:"con mèo", q:"What pet is small and soft?", a:"A cat.", o:["A cat.","A horse.","A cow."], s:"The cat is on the bed."},
-  {g:1, unit:"Unit 8: Body", e:"👀", w:"eyes", vi:"đôi mắt", q:"What do you use to see?", a:"My eyes.", o:["My eyes.","My ears.","My nose."], s:"Touch your two eyes."},
-  {g:1, unit:"Unit 9: Body", e:"👃", w:"nose", vi:"cái mũi", q:"Point to your nose.", a:"This is my nose.", o:["This is my nose.","This is my hand.","This is my leg."], s:"Point to your nose."},
-  // LOP 1 - HK2
-  {g:1, unit:"Unit 11: Family", e:"👨", w:"father", vi:"bố / cha", q:"Who is he?", a:"He is my father.", o:["He is my father.","She is my mother.","She is my sister."], s:"This is my father."},
-  {g:1, unit:"Unit 11: Family", e:"👩", w:"mother", vi:"mẹ", q:"Who is she?", a:"She is my mother.", o:["She is my mother.","He is my brother.","He is my father."], s:"I love my mother."},
-  {g:1, unit:"Unit 12: Fruits", e:"🍎", w:"apple", vi:"quả táo", q:"What fruit do you like?", a:"I like apples.", o:["I like apples.","I like milk.","I like fish."], s:"An apple a day."},
-  {g:1, unit:"Unit 12: Fruits", e:"🍌", w:"banana", vi:"quả chuối", q:"What yellow fruit is sweet?", a:"A banana.", o:["A banana.","An orange.","A lemon."], s:"Eat a yellow banana."},
-  {g:1, unit:"Unit 14: Food", e:"🥛", w:"milk", vi:"sữa", q:"What do you drink every morning?", a:"I drink milk.", o:["I drink milk.","I eat rice.","I eat bread."], s:"Drink your warm milk."},
-  {g:1, unit:"Unit 15: Clothes", e:"👕", w:"shirt", vi:"áo sơ mi", q:"What are you wearing?", a:"A white shirt.", o:["A white shirt.","A red hat.","Blue shoes."], s:"Put on your shirt."},
-  {g:1, unit:"Unit 16: Clothes", e:"👟", w:"shoes", vi:"đôi giày", q:"What do you wear on your feet?", a:"My shoes.", o:["My shoes.","My hat.","My bag."], s:"Clean your new shoes."},
-  {g:1, unit:"Unit 18: Nature", e:"🌸", w:"flower", vi:"bông hoa", q:"What is in the garden?", a:"A pink flower.", o:["A pink flower.","A big bus.","A blackboard."], s:"Look at the pretty flower."},
+<script id="beta-db-sgk-master">
+// --- 1. BO SUNG KHO TU VUNG & MAU CAU CHUAN SGK VAO DUNG DB[book][grade] ---
+const SGK_DB_EXTRA = {
+  "1": [
+    ["Unit 1: Hello", "hello", "xin chào", "👋", "Hello, I am Nam."],
+    ["Unit 2: Colors", "red", "màu đỏ", "🔴", "It is a red ball."],
+    ["Unit 2: Colors", "blue", "màu xanh dương", "🔵", "I like the blue car."],
+    ["Unit 3: Numbers", "three", "số ba", "3️⃣", "I have three pens."],
+    ["Unit 4: Toys", "ball", "quả bóng", "⚽", "Kick the big ball."],
+    ["Unit 5: Toys", "teddy bear", "gấu bông", "🧸", "This is my teddy bear."],
+    ["Unit 6: Pets", "dog", "con chó", "🐶", "I have a cute dog."],
+    ["Unit 7: Pets", "cat", "con mèo", "🐱", "The cat is on the bed."],
+    ["Unit 8: Body", "eyes", "đôi mắt", "👀", "Touch your two eyes."],
+    ["Unit 9: Body", "nose", "cái mũi", "👃", "Point to your nose."],
+    ["Unit 11: Family", "father", "bố / cha", "👨", "This is my father."],
+    ["Unit 11: Family", "mother", "mẹ", "👩", "I love my mother."],
+    ["Unit 12: Fruits", "apple", "quả táo", "🍎", "An apple a day."],
+    ["Unit 12: Fruits", "banana", "quả chuối", "🍌", "Eat a yellow banana."],
+    ["Unit 14: Food", "milk", "sữa", "🥛", "Drink your warm milk."],
+    ["Unit 15: Clothes", "shirt", "áo sơ mi", "👕", "Put on your shirt."],
+    ["Unit 16: Clothes", "shoes", "đôi giày", "👟", "Clean your new shoes."],
+    ["Unit 18: Nature", "flower", "bông hoa", "🌸", "Look at the pretty flower."]
+  ],
+  "2": [
+    ["Unit 1: Birthday", "birthday", "sinh nhật", "🎂", "Today is my birthday."],
+    ["Unit 2: Feelings", "happy", "vui vẻ", "😊", "We are very happy."],
+    ["Unit 3: Shapes", "circle", "hình tròn", "⭕", "Draw a big circle."],
+    ["Unit 3: Shapes", "square", "hình vuông", "🟦", "This box is a square."],
+    ["Unit 5: Farm", "cow", "con bò sữa", "🐄", "The cow says moo."],
+    ["Unit 5: Farm", "duck", "con vịt", "🦆", "The duck swims fast."],
+    ["Unit 7: Numbers", "fifteen", "số mười lăm", "🔢", "There are fifteen stars."],
+    ["Unit 8: Numbers", "twenty", "số hai mươi", "2️⃣", "Count from one to twenty."],
+    ["Unit 11: Home", "living room", "phòng khách", "🛋️", "We sit in the living room."],
+    ["Unit 12: Home", "bedroom", "phòng ngủ", "🛏️", "My bedroom is clean."],
+    ["Unit 14: Weather", "sunny", "trời nắng", "☀️", "It is sunny and warm."],
+    ["Unit 14: Weather", "rainy", "trời mưa", "🌧️", "It is rainy outside."],
+    ["Unit 16: Transport", "bus", "xe buýt", "🚌", "The yellow bus is coming."],
+    ["Unit 17: Transport", "bicycle", "xe đạp", "🚲", "I ride my bicycle in the park."],
+    ["Unit 19: Playground", "slide", "cầu trượt", "🛝", "Let's play on the slide."],
+    ["Unit 20: Playground", "swing", "xích đu", "🎠", "She is playing on the swing."]
+  ],
+  "3": [
+    ["Unit 1: Hello", "fine", "khỏe", "🤝", "I am fine, thank you."],
+    ["Unit 2: Our Names", "name", "tên", "📛", "What is your name?"],
+    ["Unit 3: Our Friends", "friend", "người bạn", "🧑‍🤝‍🧑", "This is my best friend."],
+    ["Unit 4: Our Bodies", "hair", "mái tóc", "💇", "She has long black hair."],
+    ["Unit 5: My Hobbies", "drawing", "vẽ tranh", "🎨", "My hobby is drawing."],
+    ["Unit 5: My Hobbies", "swimming", "bơi lội", "🏊", "I like swimming very much."],
+    ["Unit 6: Our School", "library", "thư viện", "🏫", "Let's go to the library."],
+    ["Unit 7: Classroom", "ruler", "cái thước kẻ", "📏", "I have a long ruler."],
+    ["Unit 8: School Things", "school bag", "cặp sách", "🎒", "My school bag is blue."],
+    ["Unit 10: Break Time", "chess", "cờ vua", "♟️", "We play chess at break time."],
+    ["Unit 11: My Family", "grandfather", "ông nội / ông ngoại", "👴", "My grandfather is seventy years old."],
+    ["Unit 12: Jobs", "doctor", "bác sĩ", "👩‍⚕️", "My aunt is a doctor."],
+    ["Unit 12: Jobs", "teacher", "giáo viên", "👨‍🏫", "Miss Hoa is an English teacher."],
+    ["Unit 13: My House", "kitchen", "nhà bếp", "🍳", "There is a table in the kitchen."],
+    ["Unit 15: Dining Table", "chicken", "thịt gà", "🍗", "I would like some chicken."],
+    ["Unit 16: My Pets", "rabbit", "con thỏ", "🐇", "The white rabbit has long ears."],
+    ["Unit 18: Playing", "basketball", "bóng rổ", "🏀", "He is playing basketball."],
+    ["Unit 19: Outdoor", "kite", "con diều", "🪁", "They are flying a kite."]
+  ],
+  "4": [
+    ["Unit 1: My Friends", "Vietnam", "Việt Nam", "🇻🇳", "I am from Vietnam."],
+    ["Unit 1: My Friends", "Britain", "nước Anh", "🇬🇧", "Tom is from Britain."],
+    ["Unit 2: Time", "o'clock", "giờ đúng", "⏰", "I get up at six o'clock."],
+    ["Unit 3: My Week", "Wednesday", "thứ Tư", "📅", "We have English on Wednesday."],
+    ["Unit 4: Birthday", "January", "tháng Một", "🎁", "My birthday is in January."],
+    ["Unit 5: Can Do", "ride a bike", "đạp xe", "🚴", "I can ride a bike."],
+    ["Unit 7: Timetables", "Science", "môn Khoa học", "🔬", "Science is very interesting."],
+    ["Unit 8: Subjects", "Music", "môn Âm nhạc", "🎵", "My favourite subject is Music."],
+    ["Unit 11: My Home", "street", "đường phố", "🏙️", "I live in a busy street."],
+    ["Unit 12: Jobs", "farmer", "nông dân", "👨‍🌾", "My uncle is a hard-working farmer."],
+    ["Unit 13: Appearance", "tall", "cao", "🦒", "My brother is very tall."],
+    ["Unit 14: Daily", "watch TV", "xem ti vi", "📺", "I watch TV after dinner."],
+    ["Unit 17: My Hobby", "shopping", "mua sắm", "🛍️", "We go to the shopping centre."],
+    ["Unit 19: Animals", "peacock", "con công", "🦚", "The peacock has colorful feathers."],
+    ["Unit 20: Holidays", "beach", "bãi biển", "🏖️", "We are going to the beach."]
+  ],
+  "5": [
+    ["Unit 1: About Me", "village", "ngôi làng", "🏡", "I live in a small village."],
+    ["Unit 2: Our Homes", "building", "tòa nhà", "🏢", "I live on the tenth floor of a building."],
+    ["Unit 3: Friends", "Australian", "người Úc", "🇦🇺", "My new friend is Australian."],
+    ["Unit 4: Free Time", "Internet", "mạng Internet", "💻", "I often surf the Internet."],
+    ["Unit 5: Future Job", "pilot", "phi công", "✈️", "I would like to be a pilot."],
+    ["Unit 5: Future Job", "architect", "kiến trúc sư", "🏛️", "She wants to be an architect."],
+    ["Unit 7: Activities", "stories", "những câu chuyện", "📖", "He likes reading English stories."],
+    ["Unit 9: Outdoor", "campsite", "khu cắm trại", "⛺", "We had fun at the campsite."],
+    ["Unit 11: Family Time", "island", "hòn đảo", "🏝️", "Phu Quoc is a beautiful island."],
+    ["Unit 13: Special Days", "fireworks", "pháo hoa", "🎆", "We watch fireworks on New Year's Eve."],
+    ["Unit 15: Our Health", "headache", "đau đầu", "🤒", "Take a rest if you have a headache."],
+    ["Unit 15: Our Health", "toothache", "đau răng", "🦷", "You should see the dentist for a toothache."],
+    ["Unit 16: Weather", "autumn", "mùa thu", "🍂", "I love the cool weather in autumn."],
+    ["Unit 18: Transport", "turn left", "rẽ trái", "🧭", "Turn left at the traffic lights."],
+    ["Unit 20: Holidays", "plant trees", "trồng cây", "🌱", "Students plant trees in the school yard."]
+  ]
+};
 
-  // LOP 2 - HK1
-  {g:2, unit:"Unit 1: Birthday", e:"🎂", w:"birthday", vi:"sinh nhật", q:"When is your birthday?", a:"Happy birthday to you!", o:["Happy birthday to you!","Good morning!","See you later!"], s:"Today is my birthday."},
-  {g:2, unit:"Unit 2: Feelings", e:"😊", w:"happy", vi:"vui vẻ", q:"How are you today?", a:"I am happy.", o:["I am happy.","I am sad.","I am tired."], s:"We are very happy."},
-  {g:2, unit:"Unit 3: Shapes", e:"⭕", w:"circle", vi:"hình tròn", q:"What shape is a wheel?", a:"It is a circle.", o:["It is a circle.","It is a square.","It is a triangle."], s:"Draw a big circle."},
-  {g:2, unit:"Unit 3: Shapes", e:"🟦", w:"square", vi:"hình vuông", q:"What shape has four equal sides?", a:"A square.", o:["A square.","A circle.","A star."], s:"This box is a square."},
-  {g:2, unit:"Unit 5: Farm", e:"🐄", w:"cow", vi:"con bò sữa", q:"What animal on the farm gives milk?", a:"A cow.", o:["A cow.","A duck.","A chicken."], s:"The cow says moo."},
-  {g:2, unit:"Unit 5: Farm", e:"🦆", w:"duck", vi:"con vịt", q:"What bird swims in the pond?", a:"A yellow duck.", o:["A yellow duck.","A brown horse.","A pink pig."], s:"The duck swims fast."},
-  {g:2, unit:"Unit 7: Numbers", e:"🔢", w:"fifteen", vi:"số mười lăm", q:"What is ten plus five?", a:"Fifteen.", o:["Fifteen.","Twelve.","Twenty."], s:"There are fifteen stars."},
-  {g:2, unit:"Unit 8: Numbers", e:"2️⃣", w:"twenty", vi:"số hai mươi", q:"How many students are in class?", a:"Twenty students.", o:["Twenty students.","Two students.","Five students."], s:"Count from one to twenty."},
-  // LOP 2 - HK2
-  {g:2, unit:"Unit 11: Home", e:"🛋️", w:"living room", vi:"phòng khách", q:"Where do you watch TV?", a:"In the living room.", o:["In the living room.","In the kitchen.","In the garden."], s:"We sit in the living room."},
-  {g:2, unit:"Unit 12: Home", e:"🛏️", w:"bedroom", vi:"phòng ngủ", q:"Where do you sleep at night?", a:"In my bedroom.", o:["In my bedroom.","In the bathroom.","In the yard."], s:"My bedroom is clean."},
-  {g:2, unit:"Unit 14: Weather", e:"☀️", w:"sunny", vi:"trời nắng", q:"What is the weather like today?", a:"It is sunny.", o:["It is sunny.","It is snowy.","It is stormy."], s:"It is sunny and warm."},
-  {g:2, unit:"Unit 14: Weather", e:"🌧️", w:"rainy", vi:"trời mưa", q:"Take an umbrella! Why?", a:"Because it is rainy.", o:["Because it is rainy.","Because it is sunny.","Because it is hot."], s:"It is rainy outside."},
-  {g:2, unit:"Unit 16: Transport", e:"🚌", w:"bus", vi:"xe buýt", q:"How do you go to school?", a:"By school bus.", o:["By school bus.","By boat.","By plane."], s:"The yellow bus is coming."},
-  {g:2, unit:"Unit 17: Transport", e:"🚲", w:"bicycle", vi:"xe đạp", q:"Can you ride a bicycle?", a:"Yes, I can.", o:["Yes, I can.","Yes, I am.","Yes, I do."], s:"I ride my bicycle in the park."},
-  {g:2, unit:"Unit 19: Playground", e:"🛝", w:"slide", vi:"cầu trượt", q:"What do you play on at the park?", a:"The slide.", o:["The slide.","The stove.","The sofa."], s:"Let's play on the slide."},
-
-  // LOP 3 - HK1
-  {g:3, unit:"Unit 1: Hello", e:"🤝", w:"fine", vi:"khỏe", q:"How are you? - I'm ______, thank you.", a:"fine", o:["fine","five","nine"], s:"I'm fine, thank you."},
-  {g:3, unit:"Unit 2: Our Names", e:"📛", w:"name", vi:"tên", q:"What's your ______? - My name's Linh.", a:"name", o:["name","age","class"], s:"What is your name?"},
-  {g:3, unit:"Unit 3: Our Friends", e:"🧑‍🤝‍🧑", w:"friend", vi:"người bạn", q:"Is that Mary? - Yes, she is my ______.", a:"friend", o:["friend","teacher","mother"], s:"This is my best friend."},
-  {g:3, unit:"Unit 4: Our Bodies", e:"💇", w:"hair", vi:"mái tóc", q:"Touch your ______!", a:"hair", o:["hair","chair","bear"], s:"She has long black hair."},
-  {g:3, unit:"Unit 5: My Hobbies", e:"🎨", w:"drawing", vi:"vẽ tranh", q:"What's your hobby? - I like ______.", a:"drawing", o:["drawing","cooking","sleeping"], s:"My hobby is drawing."},
-  {g:3, unit:"Unit 5: My Hobbies", e:"🏊", w:"swimming", vi:"bơi lội", q:"What do you like doing in summer?", a:"Swimming.", o:["Swimming.","Skating.","Skiing."], s:"I like swimming very much."},
-  {g:3, unit:"Unit 6: Our School", e:"🏫", w:"library", vi:"thư viện", q:"Where can we read many books at school?", a:"In the library.", o:["In the library.","In the gym.","In the music room."], s:"Let's go to the library."},
-  {g:3, unit:"Unit 7: Classroom", e:"📏", w:"ruler", vi:"cái thước kẻ", q:"May I borrow your ______?", a:"ruler", o:["ruler","rubber","pencil case"], s:"I have a long ruler."},
-  {g:3, unit:"Unit 8: School Things", e:"🎒", w:"school bag", vi:"cặp sách", q:"Put your books in your ______.", a:"school bag", o:["school bag","lunch box","water bottle"], s:"My school bag is blue."},
-  {g:3, unit:"Unit 10: Break Time", e:"♟️", w:"chess", vi:"cờ vua", q:"What do you do at break time?", a:"I play chess.", o:["I play chess.","I do homework.","I go to bed."], s:"We play chess at break time."},
-  // LOP 3 - HK2
-  {g:3, unit:"Unit 11: My Family", e:"👴", w:"grandfather", vi:"ông nội / ông ngoại", q:"Who is that old man? - He's my ______.", a:"grandfather", o:["grandfather","brother","uncle"], s:"My grandfather is seventy years old."},
-  {g:3, unit:"Unit 12: Jobs", e:"👩‍⚕️", w:"doctor", vi:"bác sĩ", q:"What's her job? - She's a ______.", a:"doctor", o:["doctor","farmer","driver"], s:"My aunt is a doctor."},
-  {g:3, unit:"Unit 12: Jobs", e:"👨‍🏫", w:"teacher", vi:"giáo viên", q:"Who teaches students at school?", a:"A teacher.", o:["A teacher.","A worker.","A cook."], s:"Miss Hoa is an English teacher."},
-  {g:3, unit:"Unit 13: My House", e:"🍳", w:"kitchen", vi:"nhà bếp", q:"Where is Mum cooking dinner?", a:"In the kitchen.", o:["In the kitchen.","In the bedroom.","In the bathroom."], s:"There is a table in the kitchen."},
-  {g:3, unit:"Unit 15: At the Dining Table", e:"🍗", w:"chicken", vi:"thịt gà", q:"Would you like some ______? - Yes, please.", a:"chicken", o:["chicken","juice","water"], s:"I would like some chicken."},
-  {g:3, unit:"Unit 16: My Pets", e:"🐇", w:"rabbit", vi:"con thỏ", q:"Do you have any pets? - Yes, I have a ______.", a:"rabbit", o:["rabbit","tiger","lion"], s:"The white rabbit has long ears."},
-  {g:3, unit:"Unit 18: Playing and Doing", e:"🏀", w:"basketball", vi:"bóng rổ", q:"What are they doing? - They're playing ______.", a:"basketball", o:["basketball","piano","guitar"], s:"He is playing basketball."},
-  {g:3, unit:"Unit 19: Outdoor Activities", e:"🪁", w:"flying a kite", vi:"thả diều", q:"What is Nam doing in the park?", a:"He is flying a kite.", o:["He is flying a kite.","He is watching TV.","He is sleeping."], s:"They are flying a kite."},
-
-  // LOP 4 - HK1
-  {g:4, unit:"Unit 1: My Friends", e:"🇻🇳", w:"Vietnam", vi:"Việt Nam", q:"Where are you from? - I'm from ______.", a:"Vietnam", o:["Vietnam","Vietnamese","English"], s:"I am from Vietnam."},
-  {g:4, unit:"Unit 1: My Friends", e:"🇬🇧", w:"Britain", vi:"nước Anh", q:"Where is Tom from? - He's from ______.", a:"Britain", o:["Britain","British","American"], s:"Tom is from Britain."},
-  {g:4, unit:"Unit 2: Time and Daily Routines", e:"⏰", w:"o'clock", vi:"giờ đúng", q:"What time is it? - It's seven ______.", a:"o'clock", o:["o'clock","minutes","hours"], s:"I get up at six o'clock."},
-  {g:4, unit:"Unit 3: My Week", e:"📅", w:"Wednesday", vi:"thứ Tư", q:"What day is it today? - It's ______.", a:"Wednesday", o:["Wednesday","January","Morning"], s:"We have English on Wednesday."},
-  {g:4, unit:"Unit 4: My Birthday Party", e:"🎁", w:"January", vi:"tháng Một", q:"When's your birthday? - It's in ______.", a:"January", o:["January","Monday","Sunday"], s:"My birthday is in January."},
-  {g:4, unit:"Unit 5: Things We Can Do", e:"🚴", w:"ride a bike", vi:"đạp xe", q:"Can you ______? - Yes, I can.", a:"ride a bike", o:["ride a bike","fly a plane","drive a train"], s:"I can ride a bike."},
-  {g:4, unit:"Unit 7: Our Timetables", e:"🔬", w:"Science", vi:"môn Khoa học", q:"What subjects do you have today?", a:"I have Science and Maths.", o:["I have Science and Maths.","I have rice and fish.","I have a dog."], s:"Science is very interesting."},
-  {g:4, unit:"Unit 8: My Favourite Subjects", e:"🎵", w:"Music", vi:"môn Âm nhạc", q:"Why do you like ______? - Because I like singing.", a:"Music", o:["Music","History","Geography"], s:"My favourite subject is Music."},
-  // LOP 4 - HK2
-  {g:4, unit:"Unit 11: My Home", e:"🏙️", w:"street", vi:"đường phố", q:"Where do you live? - I live in Le Loi ______.", a:"Street", o:["Street","Floor","Room"], s:"I live in a busy street."},
-  {g:4, unit:"Unit 12: Jobs", e:"👨‍🌾", w:"farmer", vi:"nông dân", q:"Where does a ______ work? - In a field.", a:"farmer", o:["farmer","nurse","teacher"], s:"My uncle is a hard-working farmer."},
-  {g:4, unit:"Unit 13: Appearance", e:"🦒", w:"tall", vi:"cao", q:"What does he look like? - He is ______ and slim.", a:"tall", o:["tall","round","square"], s:"My brother is very tall."},
-  {g:4, unit:"Unit 14: Daily Activities", e:"📺", w:"watch TV", vi:"xem ti vi", q:"When do you ______? - In the evening.", a:"watch TV", o:["watch TV","go to school","have breakfast"], s:"I watch TV after dinner."},
-  {g:4, unit:"Unit 17: My Hobby", e:"🛍️", w:"shopping", vi:"mua sắm", q:"Where are you going? - I'm going to the ______ centre.", a:"shopping", o:["shopping","swimming","studying"], s:"We go to the shopping centre."},
-  {g:4, unit:"Unit 19: At the Animal World", e:"🦚", w:"peacock", vi:"con công", q:"What animal is dancing beautifully?", a:"A peacock.", o:["A peacock.","A crocodile.","A hippo."], s:"The peacock has colorful feathers."},
-  {g:4, unit:"Unit 20: Summer Holidays", e:"🏖️", w:"beach", vi:"bãi biển", q:"Where are you going this summer? - To the ______.", a:"beach", o:["beach","classroom","hospital"], s:"We are going to the beach."},
-
-  // LOP 5 - HK1
-  {g:5, unit:"Unit 1: All About Me", e:"🏡", w:"village", vi:"ngôi làng", q:"Where do you live? - I live in a peaceful ______.", a:"village", o:["village","ocean","mountain"], s:"I live in a small village."},
-  {g:5, unit:"Unit 2: Our Homes", e:"🏢", w:"building", vi:"tòa nhà", q:"Do you live in a house or a flat? - In a tall ______.", a:"building", o:["building","garden","bridge"], s:"I live on the tenth floor of a building."},
-  {g:5, unit:"Unit 3: My Foreign Friends", e:"🇦🇺", w:"Australian", vi:"người Úc", q:"What nationality is she? - She's ______.", a:"Australian", o:["Australian","Australia","Sydney"], s:"My new friend is Australian."},
-  {g:5, unit:"Unit 4: Our Free-Time Activities", e:"💻", w:"surf the Internet", vi:"lướt mạng", q:"What do you do in your free time?", a:"I surf the Internet.", o:["I surf the Internet.","I go to school.","I do morning exercise."], s:"I often surf the Internet."},
-  {g:5, unit:"Unit 5: My Future Job", e:"✈️", w:"pilot", vi:"phi công", q:"What would you like to be in the future? - A ______.", a:"pilot", o:["pilot","patient","pupil"], s:"I would like to be a pilot."},
-  {g:5, unit:"Unit 5: My Future Job", e:"🏛️", w:"architect", vi:"kiến trúc sư", q:"Who designs beautiful buildings?", a:"An architect.", o:["An architect.","A firefighter.","A singer."], s:"She wants to be an architect."},
-  {g:5, unit:"Unit 7: Our Favourite School Activities", e:"📖", w:"reading stories", vi:"đọc truyện", q:"What school activity does he like?", a:"Reading stories.", o:["Reading stories.","Watering flowers.","Cleaning floors."], s:"He likes reading English stories."},
-  {g:5, unit:"Unit 9: Our Outdoor Activities", e:"⛺", w:"campsite", vi:"khu cắm trại", q:"Where were you yesterday? - We were at the ______.", a:"campsite", o:["campsite","bakery","pharmacy"], s:"We had fun at the campsite."},
-  // LOP 5 - HK2
-  {g:5, unit:"Unit 11: Family Time", e:"🏝️", w:"island", vi:"hòn đảo", q:"Where did your family go last summer?", a:"We went to Phu Quoc Island.", o:["We went to Phu Quoc Island.","We went to the cinema.","We stayed at home."], s:"Phu Quoc is a beautiful island."},
-  {g:5, unit:"Unit 13: Our Special Days", e:"🎆", w:"fireworks", vi:"pháo hoa", q:"What will you do at Tet? - I'll watch ______.", a:"fireworks", o:["fireworks","homework","housework"], s:"We watch fireworks on New Year's Eve."},
-  {g:5, unit:"Unit 15: Our Health", e:"🤒", w:"headache", vi:"đau đầu", q:"What's the matter with you? - I have a ______.", a:"headache", o:["headache","birthday","holiday"], s:"Take a rest if you have a headache."},
-  {g:5, unit:"Unit 15: Our Health", e:"🦷", w:"toothache", vi:"đau răng", q:"He ate too many sweets, so he has a ______.", a:"toothache", o:["toothache","earache","backache"], s:"You should see the dentist for a toothache."},
-  {g:5, unit:"Unit 16: Seasons and Weather", e:"🍂", w:"autumn", vi:"mùa thu", q:"What's the weather like in ______? - It's cool and windy.", a:"autumn", o:["autumn","summer","winter"], s:"I love the cool weather in autumn."},
-  {g:5, unit:"Unit 18: Means of Transport", e:"🧭", w:"turn left", vi:"rẽ trái", q:"How can I get to the museum? - Go straight and ______.", a:"turn left", o:["turn left","turn off","turn up"], s:"Turn left at the traffic lights."},
-  {g:5, unit:"Unit 20: Our Summer Holidays", e:"🌱", w:"plant trees", vi:"trồng cây", q:"What are you going to do to protect nature?", a:"We are going to plant trees.", o:["We are going to plant trees.","We are going to cut trees.","We are going to litter."], s:"Students plant trees in the school yard."}
-];
-
-// Gop kho du lieu SGK moi vao VOCAB (tranh trung tu da co)
-if(typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)){
-  const existSet = new Set(VOCAB.map(v => String(v.g) + '_' + String(v.w || '').toLowerCase().trim()));
-  EXTRA_SGK_BANK.forEach(item => {
-    const key = String(item.g) + '_' + item.w.toLowerCase().trim();
-    if(!existSet.has(key)){
-      VOCAB.push(item);
-      existSet.add(key);
-    }
+// Nap kho du lieu chuan SGK vao DB[book][grade] (chong trung lap)
+if(typeof DB !== 'undefined'){
+  Object.keys(DB).forEach(bk => {
+    Object.keys(SGK_DB_EXTRA).forEach(gr => {
+      if(!Array.isArray(DB[bk][gr])) DB[bk][gr] = [];
+      const existWords = new Set(DB[bk][gr].map(x => String(x[1] || '').toLowerCase().trim()));
+      SGK_DB_EXTRA[gr].forEach(row => {
+        if(!existWords.has(row[1].toLowerCase().trim())){
+          DB[bk][gr].push(row);
+          existWords.add(row[1].toLowerCase().trim());
+        }
+      });
+    });
   });
 }
 
@@ -1004,7 +1005,7 @@ if(typeof spk === 'function'){
 let curExamTerm = '1';
 let curExamMode = 'strict';
 window._examLocked = false;
-const SET_SIZE = 6; // 6 muc SGK chuan -> 12 cau hoi/de (chia thanh 3-5 de/hoc ky)
+const SET_SIZE = 6; // 6 tu/mau cau SGK -> 12 cau hoi/de (chia thanh 3-5 de/hoc ky)
 
 function getExamContainer(){
   const mb = document.getElementById('mode-bar');
@@ -1015,7 +1016,8 @@ function getExamStoragePrefix(){
   const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
   const uname = u ? u.name : 'guest';
   const g = (typeof curGrade !== 'undefined') ? curGrade : '1';
-  return 'tath365_seq_' + uname + '_g' + g + '_t' + curExamTerm + '_m' + curExamMode;
+  const bk = (typeof curBook !== 'undefined') ? curBook : 'GS';
+  return 'tath365_seq_' + uname + '_' + bk + '_g' + g + '_t' + curExamTerm + '_m' + curExamMode;
 }
 
 function getExamState(){
@@ -1025,21 +1027,23 @@ function getExamState(){
 
 function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
 
+function mapDbRowsToObjects(rows){
+  if(!Array.isArray(rows)) return [];
+  return rows.map(x => ({unit: x[0], word: x[1], vi: x[2], emo: x[3], sen: x[4]}));
+}
+
 function filterByTerm(arr, termStr){
   if(termStr === 'all' || !arr.length) return arr;
   const withUnitNum = arr.map(item => {
-    const uStr = String(item.unit || item.t || '');
+    const uStr = String(item.unit || '');
     const m = uStr.match(/(\d+)/);
     return { item: item, uNum: m ? parseInt(m[1], 10) : 0 };
   });
-  const hasExplicitUnits = withUnitNum.some(x => x.uNum > 0);
-  if(hasExplicitUnits){
-    const filtered = withUnitNum.filter(x => {
-      if(x.uNum === 0) return true;
-      return termStr === '1' ? (x.uNum <= 10) : (x.uNum >= 11);
-    }).map(x => x.item);
-    if(filtered.length >= SET_SIZE) return filtered;
-  }
+  const filtered = withUnitNum.filter(x => {
+    if(x.uNum === 0) return true;
+    return termStr === '1' ? (x.uNum <= 10) : (x.uNum >= 11);
+  }).map(x => x.item);
+  if(filtered.length >= SET_SIZE) return filtered;
   const half = Math.ceil(arr.length / 2);
   return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
 }
@@ -1057,25 +1061,29 @@ function seededShuffle(arr, seedStr){
 }
 
 function buildOrderedPoolForCurrentSelection(){
-  const srcList = (typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)) ? VOCAB : [];
-  if(!srcList.length) return [];
+  if(typeof DB === 'undefined') return [];
+  const bk = (typeof curBook !== 'undefined' && DB[curBook]) ? curBook : Object.keys(DB)[0];
   const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
   const mode = (gNum <= 1) ? 'strict' : curExamMode;
-  const exactItems = srcList.filter(x => Number(x.g || gNum) === gNum);
+
+  const exactItems = mapDbRowsToObjects(DB[bk][String(gNum)] || []);
   let orderedPool = [];
 
   if(mode === 'strict' || gNum <= 1){
-    orderedPool = filterByTerm(exactItems.length ? exactItems : srcList.filter(x => Number(x.g || gNum) <= gNum), curExamTerm);
+    orderedPool = filterByTerm(exactItems, curExamTerm);
   }else{
     const curTermItems = filterByTerm(exactItems, curExamTerm);
-    const lowerItems = srcList.filter(x => Number(x.g || 1) < gNum);
+    let lowerItems = [];
+    for(let lg = 1; lg < gNum; lg++){
+      lowerItems = lowerItems.concat(mapDbRowsToObjects(DB[bk][String(lg)] || []));
+    }
     let i1 = 0, i2 = 0;
     while(i1 < curTermItems.length){
       for(let k = 0; k < 4 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
       for(let k = 0; k < 2 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
     }
   }
-  return orderedPool.length ? orderedPool : (exactItems.length ? exactItems : srcList);
+  return orderedPool.length ? orderedPool : exactItems;
 }
 
 function getCustomExamSlice(){
