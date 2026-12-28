@@ -375,11 +375,7 @@ window.addEventListener('DOMContentLoaded', function(){
         </div>
       </div>
     </div><!-- END HIERARCHY UI -->
-    <div class="bar" id="mode-bar" style="display:none !important;">
-    <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
-    <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
-    <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-      </div>
+    <div id="mode-bar" style="display:none !important;"></div>
   <div class="ad" id="adsense-top"></div>
   <div id="sec-exam" class="sec"><div id="quiz-box"></div><div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
   <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
@@ -871,7 +867,7 @@ window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
     <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="beta-complete-core">
+<script id="beta-master-core">
 // --- 1. GIU NGUYEN AM THANH GOC + DU PHONG MP3 CHO AMAZON FIRE ---
 if(typeof spk === 'function'){
   const _nativeSpk = spk;
@@ -897,6 +893,7 @@ if(typeof spk === 'function'){
 let curExamTerm = '1';
 let curExamMode = 'strict';
 window._examLocked = false;
+const SET_SIZE = 6; // 6 tu vung goc -> 12 cau hoi/de, chia thanh 3-4 de/hoc ky
 
 function getExamContainer(){
   const mb = document.getElementById('mode-bar');
@@ -930,7 +927,7 @@ function filterByTerm(arr, termStr){
       if(x.uNum === 0) return true;
       return termStr === '1' ? (x.uNum <= 10) : (x.uNum >= 11);
     }).map(x => x.item);
-    if(filtered.length >= 12) return filtered;
+    if(filtered.length >= SET_SIZE) return filtered;
   }
   const half = Math.ceil(arr.length / 2);
   return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
@@ -963,8 +960,8 @@ function buildOrderedPoolForCurrentSelection(){
     const lowerItems = srcList.filter(x => Number(x.g || 1) < gNum);
     let i1 = 0, i2 = 0;
     while(i1 < curTermItems.length){
-      for(let k = 0; k < 8 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
-      for(let k = 0; k < 4 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
+      for(let k = 0; k < 4 && i1 < curTermItems.length; k++) orderedPool.push(curTermItems[i1++]);
+      for(let k = 0; k < 2 && i2 < lowerItems.length; k++) orderedPool.push(lowerItems[i2++]);
     }
   }
   return orderedPool.length ? orderedPool : (exactItems.length ? exactItems : srcList);
@@ -974,7 +971,6 @@ function getCustomExamSlice(){
   const orderedPool = buildOrderedPoolForCurrentSelection();
   if(!orderedPool.length) return [];
 
-  const SET_SIZE = 12;
   const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
   const st = getExamState();
   if(st.idx >= totalSets){
@@ -1031,9 +1027,8 @@ function reloadCurrentExamSet(){
     }
   }
 
-  // Tinh truoc tong so de de dong bo 100% giua thanh trang thai phia tren va tieu de lon ben duoi
   const orderedPool = buildOrderedPoolForCurrentSelection();
-  const totalSets = Math.max(1, Math.ceil(orderedPool.length / 12));
+  const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
   const st = getExamState();
   if(st.idx >= totalSets){ st.idx = 0; saveExamState(st); }
 
