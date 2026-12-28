@@ -137,7 +137,7 @@ function renderTopics() {
   document.getElementById('topic-bar').innerHTML = h;
 }
 
-function spk(txt, rate){ playNativeTTS(txt, rate); }
+function _old_spk(txt, rate){ playNativeTTS(txt, rate); }
   window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(txt);
   u.lang='en-US';
@@ -210,49 +210,40 @@ function stepAuto() {
 renderTopics();
 renderCards();
     </script>
-    <audio id="global-tts-player" preload="none" playsinline></audio>
+    <audio id="global-tts-player" preload="auto" playsinline></audio>
 <script id="hd-voice-engine">
 function playNativeTTS(txt, rate){
   if(!txt) return;
   const clean = String(txt).replace(/\[.*?\]/g, '').trim();
   if(!clean) return;
   const player = document.getElementById('global-tts-player');
-  if(!player) return;
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(clean);
 
-  try{ player.pause(); }catch(e){}
-  if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
-
-  const urlGoogle = 'https://google.com' + encodeURIComponent(clean);
-  const urlYoudao = 'https://youdao.com' + encodeURIComponent(clean) + '&type=2';
-
-  const fallbackLocal = () => {
-    if(!('speechSynthesis' in window)) return;
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'en-US';
-    u.rate = rate || 0.92;
-    window.speechSynthesis.speak(u);
-  };
-
-  player.onerror = function(){
-    if(player.src !== urlYoudao){
-      player.onerror = fallbackLocal;
-      player.src = urlYoudao;
-      player.play().catch(fallbackLocal);
-    } else {
-      fallbackLocal();
+  if(player){
+    try{ player.pause(); }catch(e){}
+    player.onerror = function(){
+      if(player.src !== urlGoogle){
+        player.onerror = null;
+        player.src = urlGoogle;
+        player.play().catch(function(){});
+      }
+    };
+    player.src = urlYoudao;
+    const p = player.play();
+    if(p && typeof p.catch === 'function'){
+      p.catch(function(){
+        player.src = urlGoogle;
+        player.play().catch(function(){});
+      });
     }
-  };
-
-  player.src = urlGoogle;
-  player.playbackRate = 1.0;
-  const p = player.play();
-  if(p && typeof p.catch === 'function'){
-    p.catch(() => {
-      player.src = urlYoudao;
-      player.play().catch(fallbackLocal);
-    });
   }
 }
+function spk(txt, rate){ playNativeTTS(txt, rate); }
+function spkText(txt, rate){ playNativeTTS(txt, rate); }
+function spkLine(txt, rate){ playNativeTTS(txt, rate); }
 </script>
 </body>
     </html>
