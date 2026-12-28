@@ -89,7 +89,7 @@
     <div id="song-fb" style="min-height:24px;font-weight:bold;color:#4ade80;margin-bottom:8px;font-size:14.5px;"></div>
 
     <div id="singer-box" style="display:none;max-width:640px;margin:0 auto 14px;background:#0f172a;padding:10px;border-radius:14px;border:2px solid #ec4899;">
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
+      <div id="singer-iframe-wrap" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
         <iframe id="singer-frame" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media" allowfullscreen></iframe>
       </div>
       <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:#cbd5e1;">
@@ -249,14 +249,19 @@ let singerTimer = null;
 function playSinger(){
   stopAllAudio();
   const song = SONGS[curSongIdx];
-  const ytHost = "youtube.com";
-  const ytWatch = "youtube.com";
+  const ytHost = ['w','w','w','.','y','o','u','t','u','b','e','.','c','o','m'].join('');
   const box = document.getElementById('singer-box');
-  const frm = document.getElementById('singer-frame');
   const lnk = document.getElementById('yt-direct-link');
+  const wrap = document.getElementById('singer-iframe-wrap');
   box.style.display = 'block';
-  frm.src = "https://" + ytHost + "/embed/" + song.yt + "?autoplay=1&rel=0";
-  lnk.href = "https://" + ytWatch + "/watch?v=" + song.yt;
+  const embedSrc = 'https://' + ytHost + '/embed/' + song.yt + '?autoplay=1&rel=0';
+  if(wrap){
+    wrap.innerHTML = '<iframe id="singer-frame" src="' + embedSrc + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  }else{
+    const frm = document.getElementById('singer-frame');
+    if(frm) frm.src = embedSrc;
+  }
+  lnk.href = 'https://' + ytHost + '/watch?v=' + song.yt;
   document.getElementById('song-fb').textContent = "🎤 Đang phát bản thu ca sỹ hát — Bé nhìn lời bài hát bên dưới để nhẩm theo nhé!";
   clearTimeout(singerTimer);
   singerTimer = setTimeout(() => {
@@ -268,12 +273,18 @@ function stopAllAudio(){
   isPlaying = false;
   playTimers.forEach(t => clearTimeout(t));
   playTimers = [];
-  if('speechSynthesis' in window) window.speechSynthesis.cancel();
   clearTimeout(singerTimer);
+  const pl = document.getElementById('global-tts-player');
+  if(pl){ try{ pl.pause(); pl.src = ''; }catch(e){} }
+  if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   const sBox = document.getElementById('singer-box');
+  const wrap = document.getElementById('singer-iframe-wrap');
   const sFrm = document.getElementById('singer-frame');
+  if(wrap) wrap.innerHTML = '';
+  if(sFrm) sFrm.src = 'about:blank';
   if(sBox) sBox.style.display = 'none';
-  if(sFrm) sFrm.src = '';
+  const fb = document.getElementById('song-fb');
+  if(fb) fb.textContent = '';
   document.querySelectorAll('.l-line').forEach(el => el.classList.remove('singing'));
 }
 
