@@ -143,8 +143,8 @@
       <div id="exam-progress-bar" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;">
         <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 / 4 (Không trùng câu)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled style="background:#94a3b8;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:12.5px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
-          <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12.5px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
+          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled style="background:#94a3b8;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:13px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
+          <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
         </div>
       </div>
     </div><!-- END HIERARCHY UI -->
@@ -374,7 +374,7 @@ window.addEventListener('DOMContentLoaded', function(){
     <button class="btn" onclick="setGrade(4,this)">🌍 Lớp 4</button>
     <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
       </div>
-          <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div class="bar" id="mode-bar">
+          <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div class="bar" id="mode-bar" style="display:none;">
     <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
     <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
@@ -649,7 +649,7 @@ function rstE5(qi){ const q = curTest.ex5[qi]; q.picked = []; uAns['e5_' + qi] =
 
 function loadPreset(idx, el){ document.querySelectorAll('#mode-bar .btn').forEach(x => x.classList.remove('active')); if(el) el.classList.add('active'); buildTest(idx === 0 ? 0 : 4, '📘 Đề Chuẩn ' + (idx+1) + ' • ' + curBook + ' (Lớp ' + curGrade + ')'); }
 function genRandom(el){ rndCnt++; document.querySelectorAll('#mode-bar .btn').forEach(x => x.classList.remove('active')); if(el) el.classList.add('active'); buildTest(-1, '🎲 Đề Ngẫu Nhiên #' + rndCnt + ' • ' + curBook + ' (Lớp ' + curGrade + ')'); }
-function sel(id, v, el){ uAns[id] = v; el.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); }
+function sel(id, v, el){ if(window._examLocked) return; uAns[id] = v; el.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); }
 
 function grade(){
   let tot = 0, ok = 0;
@@ -668,6 +668,18 @@ function grade(){
   document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + (ok*5) + ' điểm tích lũy)!';
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
+  window._examLocked = true;
+  const subBtn = document.querySelector('#sec-exam button[onclick*="grade"]');
+  if(subBtn){ subBtn.disabled = true; subBtn.style.background = '#64748b'; subBtn.style.cursor = 'not-allowed'; subBtn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)'; }
+  const topNext = document.getElementById('btn-next-exam');
+  if(topNext){ topNext.disabled = false; topNext.style.background = '#16a34a'; topNext.style.cursor = 'pointer'; topNext.style.opacity = '1'; topNext.textContent = '⏭️ Sang Đề Tiếp Theo'; }
+  if(!document.getElementById('bottom-next-btn-wrap')){
+    const wrap = document.createElement('div');
+    wrap.id = 'bottom-next-btn-wrap';
+    wrap.style.marginTop = '12px';
+    wrap.innerHTML = '<button type="button" onclick="advanceNextExamSet()" style="background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;">⏭️ Sang Đề Tiếp Theo (Không Trùng Câu)</button>';
+    sb.appendChild(wrap);
+  }
 }
 
 let curFc = null;
@@ -845,10 +857,10 @@ function applyRoute(){
 window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
-    <script id="clean-beta-exam-logic">
+    <script id="clean-exam-core">
 let curExamTerm = '1';
 let curExamMode = 'strict';
-let _isSubmittedLock = false;
+window._examLocked = false;
 
 const GRADE_CURRICULUM = {
   '1': {
@@ -888,10 +900,7 @@ function getExamState(){
 function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
 
 function reloadCurrentExamSet(){
-  _isSubmittedLock = false;
-  const oldBottom = document.getElementById('btn-bottom-next-set');
-  if(oldBottom) oldBottom.remove();
-
+  window._examLocked = false;
   const topNext = document.getElementById('btn-next-exam');
   if(topNext){
     topNext.disabled = true;
@@ -899,6 +908,16 @@ function reloadCurrentExamSet(){
     topNext.style.cursor = 'not-allowed';
     topNext.style.opacity = '0.75';
     topNext.textContent = '🔒 Làm xong đề để mở Đề tiếp';
+  }
+  const oldBottom = document.getElementById('bottom-next-btn-wrap');
+  if(oldBottom) oldBottom.remove();
+
+  const subBtn = document.querySelector('#sec-exam button[onclick*="grade"]');
+  if(subBtn){
+    subBtn.disabled = false;
+    subBtn.style.background = '';
+    subBtn.style.cursor = 'pointer';
+    subBtn.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
   }
 
   const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
@@ -916,9 +935,14 @@ function reloadCurrentExamSet(){
     }
   }
 
-  const btnRand = document.getElementById('m-p2') || document.getElementById('m-p0');
-  if(typeof loadPreset === 'function'){
-    loadPreset(2, btnRand);
+  const st = getExamState();
+  const termName = curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm');
+  const modeName = curExamMode === 'adv' ? 'Nâng Cao' : 'Chuẩn';
+  const bkName = (typeof curBook !== 'undefined') ? curBook : 'Global Success';
+  const titleStr = '📘 Vòng ' + st.cycle + ' • Đề số ' + (st.idx + 1) + ' (' + modeName + ' - ' + termName + ') • ' + bkName + ' (Lớp ' + gNum + ')';
+
+  if(typeof buildTest === 'function'){
+    buildTest((st.cycle * 100) + st.idx, titleStr);
   }
 }
 
@@ -1023,69 +1047,19 @@ function getSequentialExamPool(pool, gradeVal){
   return sliceSet;
 }
 
-// Theo doi trang thai nop bai de khoa dap an + mo khoa nut Sang De Tiep Theo
-setInterval(function(){
+// Chan click vao toan bo phan bai lam (the tu xep cau, nut Xoa lai, o chon) sau khi nop bai, chi giu lai nut Nghe
+document.addEventListener('click', function(e){
+  if(!window._examLocked) return;
   const examSec = document.getElementById('sec-exam');
-  if(!examSec) return;
-
-  const hasScore = examSec.textContent.includes('Bé đạt') && examSec.textContent.includes('điểm');
-  if(hasScore && !_isSubmittedLock){
-    _isSubmittedLock = true;
-    // Khoa toan bo nut trong phan bai lam (tru nut Nghe / Cham va nut Sang De)
-    examSec.querySelectorAll('button').forEach(btn => {
-      if(btn.closest('#exam-hierarchy-ui') || btn.id === 'btn-bottom-next-set') return;
-      const t = (btn.textContent || '').toLowerCase();
-      if(t.includes('nghe') || t.includes('chậm')) return;
-      if(t.includes('nộp bài') || t.includes('chấm điểm')){
-        btn.disabled = true;
-        btn.style.background = '#64748b';
-        btn.style.cursor = 'not-allowed';
-        btn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
-      }else{
-        btn.disabled = true;
-        btn.style.pointerEvents = 'none';
-      }
-    });
-
-    const topNext = document.getElementById('btn-next-exam');
-    if(topNext){
-      topNext.disabled = false;
-      topNext.style.background = '#16a34a';
-      topNext.style.cursor = 'pointer';
-      topNext.style.opacity = '1';
-      topNext.textContent = '⏭️ Sang Đề Tiếp Theo';
-    }
-
-    if(!document.getElementById('btn-bottom-next-set')){
-      examSec.querySelectorAll('div').forEach(d => {
-        if(d.textContent.includes('Bé đạt') && d.textContent.includes('điểm') && d.children.length <= 3){
-          const b = document.createElement('button');
-          b.id = 'btn-bottom-next-set';
-          b.type = 'button';
-          b.textContent = '⏭️ Sang Đề Tiếp Theo (Không Trùng Câu)';
-          b.style.cssText = 'display:block;margin:12px auto 0;background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;';
-          b.onclick = advanceNextExamSet;
-          d.appendChild(b);
-        }
-      });
-    }
-  }
-
-  // Dong bo tieu de de thi
-  const lbl = document.getElementById('exam-seq-status');
-  const m = lbl ? lbl.textContent.match(/Đề số\s*(\d+\s*\/\s*\d+)/) : null;
-  const deNumStr = m ? ('Đề số ' + m[1]) : 'Đề số 1 / 4';
-  const termName = curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm');
-  const modeName = curExamMode === 'adv' ? 'Nâng Cao' : 'Chuẩn';
-  examSec.querySelectorAll('h2, h3, .exam-title').forEach(el => {
-    if(el.textContent && (el.textContent.includes('Đề Chuẩn') || el.textContent.includes('Đề Ngẫu Nhiên'))){
-      el.innerHTML = el.innerHTML.replace(/Đề (?:Chuẩn \d+|Ngẫu Nhiên)/g, deNumStr + ' (' + modeName + ' - ' + termName + ')');
-    }
-  });
-}, 250);
+  if(!examSec || !examSec.contains(e.target)) return;
+  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
+  if(e.target.closest('.spk')) return;
+  e.stopPropagation();
+  e.preventDefault();
+}, true);
 
 window.addEventListener('load', function(){
-  setTimeout(reloadCurrentExamSet, 300);
+  setTimeout(reloadCurrentExamSet, 200);
 });
 </script>
 </body>
