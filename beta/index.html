@@ -354,11 +354,31 @@ window.addEventListener('DOMContentLoaded', function(){
     <button class="btn" onclick="setGrade(4,this)">🌍 Lớp 4</button>
     <button class="btn" onclick="setGrade(5,this)">🎓 Lớp 5</button>
       </div>
-          <!-- DA AN 3 NUT DE CU DE DUNG HE THONG CUON CHIEU 4 TANG --><div style="display:none;"><div class="bar" id="mode-bar" style="display:none;">
+          <div id="exam-hierarchy-ui" style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:12px;margin:0 auto 14px;max-width:760px;">
+      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">📅 BƯỚC 2: CHỌN PHẠM VI HỌC KỲ</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="h-term-btn" data-val="1" onclick="setExamTerm('1', this)" style="background:#1d4ed8;color:#fff;border:2px solid #1d4ed8;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🍂 Học Kỳ 1 (Unit 1–10)</button>
+        <button type="button" class="h-term-btn" data-val="2" onclick="setExamTerm('2', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🌸 Học Kỳ 2 (Unit 11–20)</button>
+        <button type="button" class="h-term-btn" data-val="all" onclick="setExamTerm('all', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">📚 Cả Năm Học</button>
+      </div>
+      <div style="font-size:12.5px;font-weight:bold;color:#475569;margin-bottom:6px;">🎯 BƯỚC 3: CHỌN CHẾ ĐỘ ĐỀ THI</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="h-mode-btn" data-val="strict" onclick="setExamMode('strict', this)" style="background:#16a34a;color:#fff;border:2px solid #16a34a;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🎯 Đề Chuẩn Khối Lớp (Đúng trọng tâm)</button>
+        <button type="button" id="btn-mode-adv" class="h-mode-btn" data-val="adv" onclick="setExamMode('adv', this)" style="background:#fff;color:#1e293b;border:2px solid #cbd5e1;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13.5px;">🚀 Đề Nâng Cao (Gồm cả từ lớp dưới)</button>
+      </div>
+      <div id="exam-progress-bar" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;">
+        <span id="exam-seq-status" style="font-weight:bold;color:#854d0e;">📋 Vòng 1 • Đề số 1 / 4 (Không trùng câu)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="btn-next-exam" onclick="advanceNextExamSet()" disabled style="background:#94a3b8;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;cursor:not-allowed;font-size:13px;opacity:0.75;">🔒 Làm xong đề để mở Đề tiếp</button>
+          <button type="button" onclick="resetExamCycleNewShuffle()" style="background:#d97706;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px;">🔄 Vòng Ôn Mới (Trộn Đề Mới)</button>
+        </div>
+      </div>
+    </div><!-- END HIERARCHY UI -->
+    <div class="bar" id="mode-bar" style="display:none;">
     <button class="btn active" id="m-p0" onclick="loadPreset(0,this)">📄 Đề Chuẩn 1</button>
     <button class="btn" id="m-p1" onclick="loadPreset(1,this)">📄 Đề Chuẩn 2</button>
     <button class="btn green" id="m-rnd" onclick="genRandom(this)">🎲 Đề Ngẫu Nhiên</button>
-      </div></div>
+      </div>
   <div class="ad" id="adsense-top"></div>
   <div id="sec-exam" class="sec"><div id="quiz-box"></div><div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
   <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
@@ -649,10 +669,18 @@ function grade(){
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
   window._examLocked = true;
-  const subBtn = document.querySelector('#sec-exam button[onclick*="grade"]');
-  if(subBtn){ subBtn.disabled = true; subBtn.style.background = '#64748b'; subBtn.style.cursor = 'not-allowed'; subBtn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)'; }
+  const container = document.getElementById('mode-bar') ? document.getElementById('mode-bar').parentElement : document.body;
+  container.querySelectorAll('button').forEach(b => {
+    if((b.textContent || '').includes('Nộp Bài')){
+      b.disabled = true; b.style.background = '#64748b'; b.style.cursor = 'not-allowed';
+      b.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
+    }
+  });
   const topNext = document.getElementById('btn-next-exam');
-  if(topNext){ topNext.disabled = false; topNext.style.background = '#16a34a'; topNext.style.cursor = 'pointer'; topNext.style.opacity = '1'; topNext.textContent = '⏭️ Sang Đề Tiếp Theo'; }
+  if(topNext){
+    topNext.disabled = false; topNext.style.background = '#16a34a'; topNext.style.cursor = 'pointer'; topNext.style.opacity = '1';
+    topNext.textContent = '⏭️ Sang Đề Tiếp Theo';
+  }
   if(!document.getElementById('bottom-next-btn-wrap')){
     const wrap = document.createElement('div');
     wrap.id = 'bottom-next-btn-wrap';
@@ -838,73 +866,37 @@ window.addEventListener('hashchange', applyRoute);
 applyRoute();
     </script>
     <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="beta-clean-master-v2">
-// --- 1. AM THANH CHUAN MOI THIET BI (DESKTOP, IPAD/IPHONE, SAMSUNG, AMAZON FIRE) ---
-function playMp3AmazonBackup(clean){
-  const player = document.getElementById('global-tts-player');
-  if(!player) return;
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
-  try{ player.pause(); }catch(e){}
-  player.src = urlYoudao;
-  player.play().catch(function(){});
+<script id="beta-final-core">
+// --- 1. GIU NGUYEN AM THANH GOC CHO DESKTOP/IPAD/SAMSUNG + DU PHONG MP3 CHO AMAZON FIRE ---
+if(typeof spk === 'function'){
+  const _nativeSpk = spk;
+  spk = function(t, r){
+    if(!t) return;
+    const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
+    if(isAmazonSilk || !('speechSynthesis' in window)){
+      const clean = String(t).replace(/^(Number (?:one|two|three|four)\.)\s*/i, '$1 ').replace(/\[.*?\]/g, '').trim();
+      const player = document.getElementById('global-tts-player');
+      if(player && clean){
+        const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+        try{ player.pause(); }catch(e){}
+        player.src = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+        player.play().catch(function(){});
+      }
+      return;
+    }
+    _nativeSpk(t, r);
+  };
 }
 
-window.spk = function(txt, rate){
-  if(!txt) return;
-  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
-  if(!clean) return;
-  const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
-  if(!isAmazonSilk && ('speechSynthesis' in window)){
-    try{
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = rate || 0.92;
-      u.volume = 1.0;
-      const vs = window.speechSynthesis.getVoices();
-      const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
-                 || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
-                 || vs.find(v => v.lang && v.lang.startsWith('en'));
-      if(goodV) u.voice = goodV;
-      u.onerror = function(){ playMp3AmazonBackup(clean); };
-      window.speechSynthesis.speak(u);
-      if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-      return;
-    }catch(e){}
-  }
-  playMp3AmazonBackup(clean);
-};
-window.spkText = window.spk;
-window.spkLine = window.spk;
-
-// --- 2. CHIA DE CUON CHIEU KHONG TRUNG QUA HAM GOC getBalancedPool(off) ---
+// --- 2. CHIA DE THEO KHOI LOP + HOC KY 1 / HOC KY 2 / CA NAM / NANG CAO ---
 let curExamTerm = '1';
 let curExamMode = 'strict';
 window._examLocked = false;
 
-const GRADE_CURRICULUM = {
-  '1': {
-    hk1: ['chào', 'hello', 'tên', 'màu', 'color', 'số', 'number', '1-10', 'cơ thể', 'body', 'mặt', 'face', 'đồ chơi', 'toy', 'con vật', 'animal', 'thú cưng', 'pet'],
-    hk2: ['gia đình', 'family', 'thức ăn', 'food', 'trái cây', 'fruit', 'quần áo', 'clothes', 'hoạt động', 'action', 'thiên nhiên', 'nature', 'vườn', 'garden']
-  },
-  '2': {
-    hk1: ['chào', 'ngày', 'sinh nhật', 'birthday', 'cảm xúc', 'feeling', 'số', '11-20', 'hình khối', 'shape', 'con vật', 'nông trại', 'farm', 'gia đình', 'family'],
-    hk2: ['thức ăn', 'đồ uống', 'food', 'drink', 'quần áo', 'clothes', 'phương tiện', 'transport', 'nhà', 'home', 'room', 'thời tiết', 'weather', 'sân chơi', 'playground']
-  },
-  '3': {
-    hk1: ['chào', 'tên', 'tuổi', 'age', 'bạn bè', 'friend', 'cơ thể', 'body', 'sở thích', 'hobby', 'trường', 'school', 'lớp học', 'classroom', 'đồ dùng', 'màu sắc', 'color', 'giờ ra chơi', 'break time'],
-    hk2: ['gia đình', 'family', 'nghề nghiệp', 'job', 'nhà cửa', 'house', 'room', 'đồ ăn', 'food', 'drink', 'thú cưng', 'pet', 'đồ chơi', 'toy', 'hoạt động', 'outdoor', 'hoạt động ngoài trời']
-  },
-  '4': {
-    hk1: ['quốc gia', 'country', 'nước', 'thời gian', 'time', 'giờ', 'ngày trong tuần', 'day', 'tháng', 'sinh nhật', 'khả năng', 'can', 'trường học', 'môn học', 'subject', 'địa điểm', 'place'],
-    hk2: ['ngoại hình', 'appearance', 'nghề nghiệp', 'job', 'hoạt động hàng ngày', 'daily', 'thời tiết', 'weather', 'động vật', 'zoo', 'sở thú', 'mua sắm', 'shopping', 'mùa hè', 'summer']
-  },
-  '5': {
-    hk1: ['bản thân', 'about me', 'nhà ở', 'home', 'quốc tịch', 'nationality', 'thời gian rảnh', 'free time', 'tương lai', 'future', 'trường học', 'hoạt động', 'kỳ nghỉ', 'holiday', 'tiệc', 'party'],
-    hk2: ['sức khỏe', 'health', 'mùa', 'season', 'thời tiết', 'chỉ đường', 'direction', 'truyện', 'story', 'công việc', 'career', 'môi trường', 'environment', 'thế giới', 'world']
-  }
-};
+function getExamContainer(){
+  const mb = document.getElementById('mode-bar');
+  return mb ? mb.parentElement : document.body;
+}
 
 function getExamStoragePrefix(){
   const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
@@ -915,20 +907,26 @@ function getExamStoragePrefix(){
 
 function getExamState(){
   try{ return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null}'); }
-  catch(e){ return {cycle:1, idx:0,"order":null}; }
+  catch(e){ return {cycle:1, idx:0, order:null}; }
 }
 
 function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
 
 function filterByTerm(arr, gNum, termStr){
-  if(termStr === 'all') return arr;
-  const curr = GRADE_CURRICULUM[String(gNum)] || GRADE_CURRICULUM['3'];
-  const kws = termStr === '1' ? curr.hk1 : curr.hk2;
-  const matched = arr.filter(item => {
-    const topic = String(item.t || item.topic || item.cat || '').toLowerCase();
-    return kws.some(k => topic.includes(k));
+  if(termStr === 'all' || !arr.length) return arr;
+  const withUnitNum = arr.map(item => {
+    const uStr = String(item.unit || item.t || '');
+    const m = uStr.match(/(\d+)/);
+    return { item: item, uNum: m ? parseInt(m[1], 10) : 0 };
   });
-  if(matched.length >= 12) return matched;
+  const hasExplicitUnits = withUnitNum.some(x => x.uNum > 0);
+  if(hasExplicitUnits){
+    const filtered = withUnitNum.filter(x => {
+      if(x.uNum === 0) return true;
+      return termStr === '1' ? (x.uNum <= 10) : (x.uNum >= 11);
+    }).map(x => x.item);
+    if(filtered.length >= 12) return filtered;
+  }
   const half = Math.ceil(arr.length / 2);
   return termStr === '1' ? arr.slice(0, half) : arr.slice(half);
 }
@@ -945,8 +943,7 @@ function seededShuffle(arr, seedStr){
   return copy;
 }
 
-// Ghi de truc tiep ham getBalancedPool(off) ma buildTest(off, title) goi de lay 12 cau hoi
-window.getBalancedPool = function(off){
+getBalancedPool = function(off){
   const srcList = (typeof VOCAB !== 'undefined' && Array.isArray(VOCAB)) ? VOCAB : [];
   if(!srcList.length) return [];
 
@@ -968,7 +965,6 @@ window.getBalancedPool = function(off){
   }
   if(!orderedPool.length) orderedPool = exactItems.length ? exactItems : srcList;
 
-  // Moi de lay 12 tu vung tuong ung voi 12 cau trong buildTest (ex1..ex5)
   const SET_SIZE = 12;
   const totalSets = Math.max(1, Math.ceil(orderedPool.length / SET_SIZE));
   const st = getExamState();
@@ -997,22 +993,19 @@ function reloadCurrentExamSet(){
   window._examLocked = false;
   const topNext = document.getElementById('btn-next-exam');
   if(topNext){
-    topNext.disabled = true;
-    topNext.style.background = '#94a3b8';
-    topNext.style.cursor = 'not-allowed';
-    topNext.style.opacity = '0.75';
+    topNext.disabled = true; topNext.style.background = '#94a3b8'; topNext.style.cursor = 'not-allowed'; topNext.style.opacity = '0.75';
     topNext.textContent = '🔒 Làm xong đề để mở Đề tiếp';
   }
   const oldBottom = document.getElementById('bottom-next-btn-wrap');
   if(oldBottom) oldBottom.remove();
 
-  const subBtn = document.querySelector('#sec-exam button[onclick*="grade"]');
-  if(subBtn){
-    subBtn.disabled = false;
-    subBtn.style.background = '';
-    subBtn.style.cursor = 'pointer';
-    subBtn.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
-  }
+  const container = getExamContainer();
+  container.querySelectorAll('button').forEach(b => {
+    if((b.textContent || '').includes('Đã Nộp Bài')){
+      b.disabled = false; b.style.background = ''; b.style.cursor = 'pointer';
+      b.innerHTML = '✅ Nộp Bài &amp; Xem Điểm';
+    }
+  });
 
   const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
   const advBtn = document.getElementById('btn-mode-adv');
@@ -1059,8 +1052,8 @@ function advanceNextExamSet(){
   st.idx += 1;
   saveExamState(st);
   reloadCurrentExamSet();
-  const sec = document.getElementById('sec-exam');
-  if(sec) sec.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const ui = document.getElementById('exam-hierarchy-ui');
+  if(ui) ui.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
 function resetExamCycleNewShuffle(){
@@ -1072,11 +1065,11 @@ function resetExamCycleNewShuffle(){
   reloadCurrentExamSet();
 }
 
-// Chan click vao toan bo phan bai lam (the tu xep cau, nut Xoa lai, o chon) sau khi nop bai, chi giu lai nut Nghe
+// Chan click vao toan bo phan bai lam sau khi nop bai (chi giu lai nut Nghe)
 document.addEventListener('click', function(e){
   if(!window._examLocked) return;
-  const examSec = document.getElementById('sec-exam');
-  if(!examSec || !examSec.contains(e.target)) return;
+  const container = getExamContainer();
+  if(!container || !container.contains(e.target)) return;
   if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
   if(e.target.closest('.spk')) return;
   e.stopPropagation();
@@ -1091,9 +1084,7 @@ document.addEventListener('click', function(e){
   }
 });
 
-window.addEventListener('load', function(){
-  setTimeout(reloadCurrentExamSet, 200);
-});
+reloadCurrentExamSet();
 </script>
 </body>
     </html>
