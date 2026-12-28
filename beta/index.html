@@ -1121,70 +1121,56 @@ function syncExamHeadingText(){
 setInterval(syncExamHeadingText, 500);
 </script>
 
-<audio id="global-tts-player" preload="none" playsinline referrerpolicy="no-referrer"></audio>
+<audio id="global-tts-player" preload="none" playsinline></audio>
 <script id="hd-voice-engine">
-function speakBrowserFallback(clean, rate){
-  if(!('speechSynthesis' in window)) return;
-  try{
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'en-US';
-    u.rate = rate || 0.92;
-    const vs = window.speechSynthesis.getVoices();
-    const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Samantha|Daniel/i.test(v.name))
-               || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
-               || vs.find(v => v.lang && v.lang.startsWith('en'));
-    if(goodV) u.voice = goodV;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+function playMp3Backup(clean){
+  const player = document.getElementById('global-tts-player');
+  if(!player) return;
+  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
+  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
+  try{ player.pause(); }catch(e){}
+  player.src = urlYoudao;
+  player.play().catch(function(){});
 }
 
 function playNativeTTS(txt, rate){
   if(!txt) return;
   const clean = String(txt).replace(/\[.*?\]/g, '').trim();
   if(!clean) return;
-  const player = document.getElementById('global-tts-player');
-  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(clean);
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
 
-  if(!player){
-    speakBrowserFallback(clean, rate);
-    return;
-  }
-
-  try{ player.pause(); }catch(e){}
-  let triedYoudao = false;
-
-  player.onerror = function(){
-    if(!triedYoudao){
-      triedYoudao = true;
-      player.src = urlYoudao;
-      player.play().catch(function(){ speakBrowserFallback(clean, rate); });
-    }else{
-      speakBrowserFallback(clean, rate);
-    }
-  };
-
-  player.src = urlGoogle;
-  const p = player.play();
-  if(p && typeof p.catch === 'function'){
-    p.catch(function(){
-      if(!triedYoudao){
-        triedYoudao = true;
-        player.src = urlYoudao;
-        player.play().catch(function(){ speakBrowserFallback(clean, rate); });
-      }else{
-        speakBrowserFallback(clean, rate);
+  const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
+  if(!isAmazonSilk && ('speechSynthesis' in window)){
+    try{
+      if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+        window.speechSynthesis.cancel();
       }
-    });
+      setTimeout(function(){
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        u.rate = rate || 0.92;
+        u.volume = 1.0;
+        const vs = window.speechSynthesis.getVoices();
+        const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
+                   || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
+                   || vs.find(v => v.lang && v.lang.startsWith('en'));
+        if(goodV) u.voice = goodV;
+        u.onerror = function(){ playMp3Backup(clean); };
+        window.speechSynthesis.speak(u);
+        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+      }, 40);
+      return;
+    }catch(e){}
   }
+  playMp3Backup(clean);
 }
+
 function spk(txt, rate){ playNativeTTS(txt, rate); }
 function spkText(txt, rate){ playNativeTTS(txt, rate); }
 function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-if('speechSynthesis' in window) window.speechSynthesis.getVoices();
+if('speechSynthesis' in window){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+}
 </script>
 </body>
     </html>
