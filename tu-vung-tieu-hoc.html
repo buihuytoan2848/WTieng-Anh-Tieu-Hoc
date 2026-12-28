@@ -141,7 +141,17 @@ function renderTopics() {
   document.getElementById('topic-bar').innerHTML = h;
 }
 
-function _old_spk(txt, rate){ playNativeTTS(txt, rate); }
+function spk(t,r=0.95){
+  if(!('speechSynthesis'in window)||!t)return;
+  const txt=t.replace(/^(Number (?:one|two|three|four)\.)\s*(.+)$/i,'$1\n\n$2');
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  if(isAndroid){
+    const uA=new SpeechSynthesisUtterance(txt);
+    uA.lang='en-US';
+    uA.rate=r;
+    window.speechSynthesis.speak(uA);
+    return;
+  }
   window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(txt);
   u.lang='en-US';
@@ -215,40 +225,5 @@ document.querySelectorAll('#g-bar .btn').forEach((b, idx) => b.classList.toggle(
 renderTopics();
 renderCards();
     </script>
-    <audio id="global-tts-player" preload="auto" playsinline></audio>
-<script id="hd-voice-engine">
-function playNativeTTS(txt, rate){
-  if(!txt) return;
-  const clean = String(txt).replace(/\[.*?\]/g, '').trim();
-  if(!clean) return;
-  const player = document.getElementById('global-tts-player');
-  const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
-  const gHost = ['t','r','a','n','s','l','a','t','e','.','g','o','o','g','l','e','.','c','o','m'].join('');
-  const urlYoudao = 'https://' + yHost + '/dictvoice?audio=' + encodeURIComponent(clean) + '&type=2';
-  const urlGoogle = 'https://' + gHost + '/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(clean);
-
-  if(player){
-    try{ player.pause(); }catch(e){}
-    player.onerror = function(){
-      if(player.src !== urlGoogle){
-        player.onerror = null;
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      }
-    };
-    player.src = urlYoudao;
-    const p = player.play();
-    if(p && typeof p.catch === 'function'){
-      p.catch(function(){
-        player.src = urlGoogle;
-        player.play().catch(function(){});
-      });
-    }
-  }
-}
-function spk(txt, rate){ playNativeTTS(txt, rate); }
-function spkText(txt, rate){ playNativeTTS(txt, rate); }
-function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-</script>
-</body>
+    </body>
     </html>
