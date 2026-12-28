@@ -979,12 +979,11 @@ function setExamMode(mode, btn){
 }
 
 function triggerRebuildExam(){
-  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 3);
+  const gNum = Number((typeof curGrade !== 'undefined') ? curGrade : 1);
   const advBtn = document.getElementById('btn-mode-adv');
   if(advBtn){
     if(gNum <= 1){
       advBtn.style.opacity = '0.45';
-      advBtn.title = 'Lớp 1 là khối khởi đầu nên chỉ dùng Đề Chuẩn Lớp 1';
       if(curExamMode === 'adv'){
         curExamMode = 'strict';
         document.querySelectorAll('.h-mode-btn').forEach(b => {
@@ -996,12 +995,12 @@ function triggerRebuildExam(){
       }
     }else{
       advBtn.style.opacity = '1';
-      advBtn.title = 'Trộn 70% kiến thức Lớp ' + gNum + ' và 30% kiến thức từ Lớp 1 đến Lớp ' + (gNum - 1);
     }
   }
-  if(typeof genExam === 'function') genExam();
-  else if(typeof buildExam === 'function') buildExam();
-  else if(typeof startExam === 'function') startExam();
+  const btnRand = document.getElementById('m-p2') || document.getElementById('m-p0');
+  if(typeof loadPreset === 'function'){
+    loadPreset(2, btnRand);
+  }
 }
 
 function advanceNextExamSet(){
@@ -1103,27 +1102,11 @@ function getSequentialExamPool(pool, gradeVal){
 }
 </script>
 
-<script id="beta-title-sync">
-function syncExamHeadingText(){
-  const lbl = document.getElementById('exam-seq-status');
-  const seqTxt = lbl ? lbl.textContent : '';
-  const m = seqTxt.match(/Đề số\s*(\d+\s*\/\s*\d+)/);
-  const deNumStr = m ? ('Đề số ' + m[1]) : 'Đề số 1';
-  const termName = (typeof curExamTerm !== 'undefined') ? (curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm')) : 'Học Kỳ 1';
-  const modeName = (typeof curExamMode !== 'undefined' && curExamMode === 'adv') ? 'Nâng Cao' : 'Chuẩn';
-
-  document.querySelectorAll('h2, h3, .exam-title').forEach(el => {
-    if(el.textContent && el.textContent.includes('Đề Chuẩn 1')){
-      el.innerHTML = el.innerHTML.replace(/Đề Chuẩn 1/g, deNumStr + ' (' + modeName + ' - ' + termName + ')');
-    }
-  });
-}
-setInterval(syncExamHeadingText, 500);
-</script>
 
 <audio id="global-tts-player" preload="none" playsinline></audio>
-<script id="hd-voice-engine">
-function playMp3Backup(clean){
+<script id="beta-master-final-fix">
+// --- 1. AM THANH CHUAN MOI THIET BI (DESKTOP, IPAD/IPHONE, SAMSUNG, AMAZON FIRE) ---
+function playMp3AmazonBackup(clean){
   const player = document.getElementById('global-tts-player');
   if(!player) return;
   const yHost = ['d','i','c','t','.','y','o','u','d','a','o','.','c','o','m'].join('');
@@ -1133,44 +1116,132 @@ function playMp3Backup(clean){
   player.play().catch(function(){});
 }
 
-function playNativeTTS(txt, rate){
+window.spk = function(txt, rate){
   if(!txt) return;
   const clean = String(txt).replace(/\[.*?\]/g, '').trim();
   if(!clean) return;
-
   const isAmazonSilk = /Silk\//i.test(navigator.userAgent);
   if(!isAmazonSilk && ('speechSynthesis' in window)){
     try{
-      if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
-        window.speechSynthesis.cancel();
-      }
-      setTimeout(function(){
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'en-US';
-        u.rate = rate || 0.92;
-        u.volume = 1.0;
-        const vs = window.speechSynthesis.getVoices();
-        const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
-                   || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
-                   || vs.find(v => v.lang && v.lang.startsWith('en'));
-        if(goodV) u.voice = goodV;
-        u.onerror = function(){ playMp3Backup(clean); };
-        window.speechSynthesis.speak(u);
-        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
-      }, 40);
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-US';
+      u.rate = rate || 0.92;
+      u.volume = 1.0;
+      const vs = window.speechSynthesis.getVoices();
+      const goodV = vs.find(v => /Google US English|Microsoft Aria|Microsoft Guy|Microsoft Zira|Microsoft David|Samantha|Daniel/i.test(v.name))
+                 || vs.find(v => v.lang && v.lang.startsWith('en-') && !/samsung/i.test(v.name))
+                 || vs.find(v => v.lang && v.lang.startsWith('en'));
+      if(goodV) u.voice = goodV;
+      u.onerror = function(){ playMp3AmazonBackup(clean); };
+      window.speechSynthesis.speak(u);
+      if(window.speechSynthesis.paused) window.speechSynthesis.resume();
       return;
     }catch(e){}
   }
-  playMp3Backup(clean);
+  playMp3AmazonBackup(clean);
+};
+window.spkText = window.spk;
+window.spkLine = window.spk;
+
+// --- 2. TU DONG PHAT HIEN KHI NOP BAI -> KHOA SUA DAP AN + MO KHOA SANG DE TIEP THEO ---
+let _isSubmittedLock = false;
+
+function enforcePostSubmitState(){
+  const examSec = document.getElementById('sec-exam');
+  if(!examSec) return;
+
+  // Kiem tra xem bang ket qua "Bé đạt ... điểm" da xuat hien chua
+  const hasScoreResult = examSec.textContent.includes('Bé đạt') && examSec.textContent.includes('điểm');
+
+  if(hasScoreResult && !_isSubmittedLock){
+    _isSubmittedLock = true;
+
+    // Khoa nut Nop Bai & Xem Diem va tat ca o chon dap an / nut Xoa lai (tru nut Nghe)
+    examSec.querySelectorAll('button').forEach(btn => {
+      if(btn.closest('#exam-hierarchy-ui') || btn.id === 'btn-bottom-next-set') return;
+      const t = (btn.textContent || '').toLowerCase();
+      if(t.includes('nghe') || t.includes('chậm')) return; // Giu lai nut nghe de on bai
+
+      if(t.includes('nộp bài') || t.includes('chấm điểm')){
+        btn.disabled = true;
+        btn.style.background = '#64748b';
+        btn.style.cursor = 'not-allowed';
+        btn.textContent = '🔒 Đã Nộp Bài (Không thể sửa lại)';
+      }else{
+        btn.disabled = true;
+        btn.style.pointerEvents = 'none';
+      }
+    });
+
+    examSec.querySelectorAll('input, select').forEach(inp => {
+      if(!inp.closest('#exam-hierarchy-ui')){
+        inp.disabled = true;
+        inp.style.pointerEvents = 'none';
+      }
+    });
+
+    // Mo khoa nut Sang De Tiep Theo o khung tren
+    const topNext = document.getElementById('btn-next-exam');
+    if(topNext){
+      topNext.disabled = false;
+      topNext.style.background = '#16a34a';
+      topNext.style.cursor = 'pointer';
+      topNext.style.opacity = '1';
+      topNext.textContent = '⏭️ Sang Đề Tiếp Theo';
+    }
+
+    // Them nut Sang De Tiep Theo ngay duoi khung bao diem
+    if(!document.getElementById('btn-bottom-next-set')){
+      examSec.querySelectorAll('div').forEach(d => {
+        if(d.textContent.includes('Bé đạt') && d.textContent.includes('điểm') && d.children.length <= 3){
+          const b = document.createElement('button');
+          b.id = 'btn-bottom-next-set';
+          b.type = 'button';
+          b.textContent = '⏭️ Sang Đề Tiếp Theo (Không Trùng Câu)';
+          b.style.cssText = 'display:block;margin:12px auto 0;background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;';
+          b.onclick = function(){
+            _isSubmittedLock = false;
+            if(typeof advanceNextExamSet === 'function') advanceNextExamSet();
+          };
+          d.appendChild(b);
+        }
+      });
+    }
+  }else if(!hasScoreResult && _isSubmittedLock){
+    // Khi da chuyen sang de moi (chua co ket qua diem), tu dong reset khoa
+    _isSubmittedLock = false;
+    const topNext = document.getElementById('btn-next-exam');
+    if(topNext){
+      topNext.disabled = true;
+      topNext.style.background = '#94a3b8';
+      topNext.style.cursor = 'not-allowed';
+      topNext.style.opacity = '0.75';
+      topNext.textContent = '🔒 Làm xong đề để mở Đề tiếp';
+    }
+  }
+
+  // Dong bo tieu de de thi theo dung Hoc Ky & So De
+  const lbl = document.getElementById('exam-seq-status');
+  const seqTxt = lbl ? lbl.textContent : '';
+  const m = seqTxt.match(/Đề số\s*(\d+\s*\/\s*\d+)/);
+  const deNumStr = m ? ('Đề số ' + m[1]) : 'Đề số 1';
+  const termName = (typeof curExamTerm !== 'undefined') ? (curExamTerm === '1' ? 'Học Kỳ 1' : (curExamTerm === '2' ? 'Học Kỳ 2' : 'Cả Năm')) : 'Học Kỳ 1';
+  const modeName = (typeof curExamMode !== 'undefined' && curExamMode === 'adv') ? 'Nâng Cao' : 'Chuẩn';
+
+  examSec.querySelectorAll('h2, h3, .exam-title').forEach(el => {
+    if(el.textContent && (el.textContent.includes('Đề Chuẩn') || el.textContent.includes('Đề Ngẫu Nhiên'))){
+      el.innerHTML = el.innerHTML.replace(/Đề (?:Chuẩn \d+|Ngẫu Nhiên)/g, deNumStr + ' (' + modeName + ' - ' + termName + ')');
+    }
+  });
 }
 
-function spk(txt, rate){ playNativeTTS(txt, rate); }
-function spkText(txt, rate){ playNativeTTS(txt, rate); }
-function spkLine(txt, rate){ playNativeTTS(txt, rate); }
-if('speechSynthesis' in window){
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
-}
+setInterval(enforcePostSubmitState, 250);
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    if(typeof triggerRebuildExam === 'function') triggerRebuildExam();
+  }, 300);
+});
 </script>
 </body>
     </html>
