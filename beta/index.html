@@ -1283,7 +1283,7 @@ document.addEventListener('click', function(e){
   if(!window._examLocked) return;
   const container = getExamContainer();
   if(!container || !container.contains(e.target)) return;
-  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap') || e.target.closest('#btn-export-pdf-wrap') || e.target.closest('#pdf-preview-modal')) return;
+  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap') || e.target.closest('#btn-export-pdf-wrap') || e.target.closest('#pdf-preview-modal') || e.target.closest('.spk')) return;
   if(e.target.closest('.spk')) return;
   e.stopPropagation();
   e.preventDefault();
@@ -1770,7 +1770,7 @@ window.reloadCurrentExamSet();
   });
 })();
 </script>
-<div id="pdf-preview-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.75);z-index:10000;overflow-y:auto;padding:12px;">
+<div id="pdf-preview-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:999999;overflow-y:auto;padding:12px;">
   <div id="pdf-preview-sheet" style="background:#fff;border-radius:16px;max-width:780px;margin:0 auto;padding:18px;box-shadow:0 15px 35px rgba(0,0,0,0.35);font-family:inherit;">
     <div class="no-print-pdf" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#f1f5f9;padding:10px 14px;border-radius:12px;margin-bottom:14px;border:1px solid #cbd5e1;">
       <span style="font-weight:bold;color:#0f172a;font-size:13.5px;">👁️ Xem Trước Phiếu Kết Quả (Có thể lưu PDF hoặc chụp ảnh gửi Thầy/Cô)</span>
@@ -1796,45 +1796,60 @@ window.closePdfPreview = function(){
 };
 
 window.exportExamResultToPDF = function(){
-  var studentName = 'Học sinh';
   try{
-    if(typeof getActiveUser === 'function'){
-      var u = getActiveUser();
-      if(u && u.name) studentName = u.name;
+    var studentName = 'Học sinh';
+    try{
+      if(typeof getActiveUser === 'function'){
+        var u = getActiveUser();
+        if(u && u.name) studentName = u.name;
+      }
+    }catch(e){}
+    var params = new URLSearchParams(window.location.search);
+    var lop = params.get('lop') || '';
+    var clsTxt = lop ? (' • Lớp: ' + lop.toUpperCase()) : '';
+    var seqEl = document.getElementById('exam-seq-status');
+    var seqTxt = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : '';
+    var sbox = document.getElementById('sbox');
+    var scoreLine = sbox ? sbox.innerText.split('\n')[0].trim() : '';
+
+    var metaSt = document.getElementById('pdf-meta-student');
+    var metaTm = document.getElementById('pdf-meta-time');
+    var bodyEl = document.getElementById('pdf-preview-body');
+    var modal = document.getElementById('pdf-preview-modal');
+    var qb = document.getElementById('quiz-box');
+
+    if(metaTm) metaTm.textContent = 'Nộp lúc: ' + new Date().toLocaleString('vi-VN');
+    if(metaSt){
+      metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
     }
-  }catch(e){}
-  var params = new URLSearchParams(window.location.search);
-  var lop = params.get('lop') || '';
-  var clsTxt = lop ? (' • Lớp: ' + lop.toUpperCase()) : '';
-  var seqEl = document.getElementById('exam-seq-status');
-  var seqTxt = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : '';
-  var sbox = document.getElementById('sbox');
-  var scoreLine = sbox ? sbox.innerText.split('\n')[0].trim() : '';
-
-  var metaSt = document.getElementById('pdf-meta-student');
-  var metaTm = document.getElementById('pdf-meta-time');
-  var bodyEl = document.getElementById('pdf-preview-body');
-  var modal = document.getElementById('pdf-preview-modal');
-  var qb = document.getElementById('quiz-box');
-
-  if(metaTm) metaTm.textContent = 'Nộp lúc: ' + new Date().toLocaleString('vi-VN');
-  if(metaSt){
-    metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
-  }
-  if(bodyEl && qb){
-    bodyEl.innerHTML = qb.innerHTML;
-    var origInputs = qb.querySelectorAll('input');
-    var cloneInputs = bodyEl.querySelectorAll('input');
-    origInputs.forEach(function(inp, idx){
-      if(cloneInputs[idx]) cloneInputs[idx].setAttribute('value', inp.value || '');
-    });
-  }
-  document.title = 'Phieu_Diem_' + studentName.replace(/\s+/g, '_') + (lop ? '_' + lop : '');
-  if(modal){
-    modal.style.display = 'block';
-    modal.scrollTop = 0;
+    if(bodyEl && qb){
+      bodyEl.innerHTML = qb.innerHTML;
+      var origInputs = qb.querySelectorAll('input');
+      var cloneInputs = bodyEl.querySelectorAll('input');
+      origInputs.forEach(function(inp, idx){
+        if(cloneInputs[idx]) cloneInputs[idx].setAttribute('value', inp.value || '');
+      });
+    }
+    document.title = 'Phieu_Diem_' + studentName.replace(/\s+/g, '_') + (lop ? '_' + lop : '');
+    if(modal){
+      modal.style.setProperty('display', 'block', 'important');
+      modal.scrollTop = 0;
+    }else{
+      alert('Không tìm thấy khung #pdf-preview-modal!');
+    }
+  }catch(err){
+    alert('Lỗi mở phiếu: ' + err.message);
   }
 };
+
+// Bat su kien cham/click o tang cao nhat (capture: true) de khong bao gio bi khoa bai chan lai
+document.addEventListener('click', function(ev){
+  if(ev.target && ev.target.closest && ev.target.closest('#btn-export-pdf-wrap')){
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    window.exportExamResultToPDF();
+  }
+}, true);
 </script>
 </body>
     </html>
