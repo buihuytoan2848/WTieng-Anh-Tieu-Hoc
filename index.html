@@ -109,6 +109,16 @@
   .qt .spk { margin-top: 0 !important; }
     </style>
 <link rel="canonical" href="https://tienganhtieuhoc365.com/">
+<style id="pdf-print-style">
+@media print {
+  body * { visibility: hidden !important; }
+  #pdf-preview-sheet, #pdf-preview-sheet * { visibility: visible !important; }
+  #pdf-preview-modal { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; }
+  #pdf-preview-sheet { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+  .no-print-pdf, .spk { display: none !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+</style>
 </head>
     <body>
 <div class="top-nav">
@@ -378,7 +388,9 @@ window.addEventListener('DOMContentLoaded', function(){
     </div><!-- END HIERARCHY UI -->
     <div id="mode-bar" style="display:none !important;"></div>
   <div class="ad" id="adsense-top"></div>
-  <div id="sec-exam" class="sec"><div id="quiz-box"></div><div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
+    <div id="sec-exam" class="sec">
+  <div id="quiz-box"></div>
+<div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
   <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
   <div id="sec-sq" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#fce7f3;color:#9d174d;"><span id="sq-info"></span><span id="sq-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><div id="sq-unit"></div><h3 style="margin:8px 0;">Bé hãy nghe và chọn đúng hình nhé!</h3><button class="spk" onclick="spk(sqTarget.word,0.95)">🔊 Nghe lại</button><button class="spk slow" onclick="spk(sqTarget.word,0.65)">🐢 Nghe chậm</button><div id="sq-fb" style="font-weight:bold;min-height:24px;margin-top:6px;"></div><div class="sq-grid" id="sq-grid"></div><button class="spk" style="background:#2563eb;" onclick="nextSq()">➡️ Câu mới tiếp theo</button></div></div>
   <div id="sec-mm" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#ccfbf1;color:#115e59;"><span id="mm-info"></span><span id="mm-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><p style="margin:4px 0;font-weight:bold;color:#0f766e;">Lật 2 thẻ bất kỳ để ghép đúng cặp Hình + Từ tiếng Anh!</p><div id="mm-fb" style="font-weight:bold;min-height:24px;color:#16a34a;"></div><div class="mm-grid" id="mm-grid"></div><button class="spk" style="background:#0d9488;margin-top:8px;" onclick="nextMm()">🔄 Ván mới</button></div></div>
@@ -1135,6 +1147,13 @@ window.markCurrentExamCompleted = function(sb){
       wrap.innerHTML = '<button type="button" onclick="advanceNextExamSet()" style="background:#16a34a;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #14532d;">⏭️ Sang Đề Tiếp Theo: Đề số ' + (st.idx + 2) + ' / ' + totalSets + '</button>';
     }
     sb.appendChild(wrap);
+    if(!document.getElementById('btn-export-pdf-wrap')){
+      const pdfWrap = document.createElement('div');
+      pdfWrap.id = 'btn-export-pdf-wrap';
+      pdfWrap.style.marginTop = '10px';
+      pdfWrap.innerHTML = '<button type="button" onclick="if(typeof exportExamResultToPDF===\'function\') exportExamResultToPDF();" style="background:#0284c7;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #0369a1;">📄 Xem & Xuất Phiếu Kết Quả Gửi Thầy/Cô</button>';
+      sb.appendChild(pdfWrap);
+    }
   }
 };
 
@@ -1264,7 +1283,7 @@ document.addEventListener('click', function(e){
   if(!window._examLocked) return;
   const container = getExamContainer();
   if(!container || !container.contains(e.target)) return;
-  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap')) return;
+  if(e.target.closest('#exam-hierarchy-ui') || e.target.closest('#bottom-next-btn-wrap') || e.target.closest('#btn-export-pdf-wrap') || e.target.closest('#pdf-preview-modal') || e.target.closest('.spk')) return;
   if(e.target.closest('.spk')) return;
   e.stopPropagation();
   e.preventDefault();
@@ -1274,7 +1293,52 @@ document.addEventListener('click', function(e){
 const TEACHER_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbzBf1aIS6mIXPyrb3miUUrtnbWDFbW5KZxufaD4HGfZhwozFJlwQMtE5csCRuHqy3Fv/exec";
 let activeClassCode = "";
 
-window.openTeacherModal = function(){
+
+      window.closePdfPreview = function(){
+    const m = document.getElementById('pdf-preview-modal');
+    if(m) m.style.display = 'none';
+  };
+  window.exportExamResultToPDF = function(){
+    let studentName = 'Học sinh';
+    try{
+      if(typeof getActiveUser === 'function'){
+        const u = getActiveUser();
+        if(u && u.name) studentName = u.name;
+      }
+    }catch(e){}
+    const clsTxt = currentHwClass ? (' • Lớp: ' + currentHwClass.toUpperCase()) : '';
+    const seqEl = document.getElementById('exam-seq-status');
+    const seqTxt = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : '';
+    const sbox = document.getElementById('sbox');
+    const scoreLine = sbox ? sbox.innerText.split('\n')[0].trim() : '';
+
+    const metaSt = document.getElementById('pdf-meta-student');
+    const metaTm = document.getElementById('pdf-meta-time');
+    const bodyEl = document.getElementById('pdf-preview-body');
+    const modal = document.getElementById('pdf-preview-modal');
+    const qb = document.getElementById('quiz-box');
+
+    if(metaTm) metaTm.textContent = 'Nộp lúc: ' + new Date().toLocaleString('vi-VN');
+    if(metaSt){
+      metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
+    }
+    if(bodyEl && qb){
+      bodyEl.innerHTML = qb.innerHTML;
+      // Giu nguyen gia tri cac o input ma hoc sinh da dien
+      const origInputs = qb.querySelectorAll('input');
+      const cloneInputs = bodyEl.querySelectorAll('input');
+      origInputs.forEach((inp, idx) => {
+        if(cloneInputs[idx]) cloneInputs[idx].setAttribute('value', inp.value || '');
+      });
+    }
+    document.title = 'Phieu_Diem_' + studentName.replace(/\s+/g, '_') + (currentHwClass ? '_' + currentHwClass : '');
+    if(modal){
+      modal.style.display = 'block';
+      modal.scrollTop = 0;
+    }
+  };
+
+  window.openTeacherModal = function(){
   const m = document.getElementById('teacher-modal');
   if(m){ m.style.display = 'flex'; generateTeacherLink(); }
 };
@@ -1532,16 +1596,24 @@ window.reloadCurrentExamSet();
     const activeTermBtn = document.querySelector('.h-term-btn[style*="1d4ed8"]');
     const activeModeBtn = document.querySelector('.h-mode-btn[style*="16a34a"]');
     const seqEl = document.getElementById('exam-seq-status');
-    const userPill = document.querySelector('[onclick*="openUserModal"], .user-badge, #active-user-name');
-
     let studentName = 'Học sinh tự do';
-    if(userPill && userPill.textContent){
-      studentName = userPill.textContent.replace(/\(.*?\)/g, '').replace(/Đang học:/g, '').trim() || studentName;
+    try{
+      if(typeof getActiveUser === 'function'){
+        const u = getActiveUser();
+        if(u && u.name) studentName = u.name;
+      }
+    }catch(e){}
+    if(studentName === 'Học sinh tự do'){
+      const userPill = document.querySelector('[onclick*="openUserModal"], .user-badge, #active-user-name');
+      if(userPill && userPill.textContent){
+        studentName = userPill.textContent.replace(/\(.*?\)/g, '').replace(/Đang học:/g, '').trim() || studentName;
+      }
     }
 
     const examSetStr = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : 'Đề 1';
     const sig = studentName + '|' + examSetStr + '|' + scoreText;
-    if(sig === lastSentSig) return;
+    if(sig === lastSentSig || (window._lastSheetPushTime && Date.now() - window._lastSheetPushTime < 5000)) return;
+    window._lastSheetPushTime = Date.now();
     lastSentSig = sig;
 
     // Quet chi tiet tung cau nho ben trong 5 bai tap (Exercise 1 -> Exercise 5)
@@ -1630,6 +1702,13 @@ window.reloadCurrentExamSet();
         if(txt && (txt.includes('/') || txt.includes('điểm') || txt.includes('Đúng'))){
           const cleanScore = txt.split('\n')[0].trim().slice(0, 80);
           sendScoreToSheet(cleanScore);
+          if(!document.getElementById('btn-export-pdf-wrap')){
+            const pdfWrap = document.createElement('div');
+            pdfWrap.id = 'btn-export-pdf-wrap';
+            pdfWrap.style.marginTop = '10px';
+            pdfWrap.innerHTML = '<button type="button" onclick="exportExamResultToPDF()" style="background:#0284c7;color:#fff;border:none;padding:10px 20px;border-radius:12px;font-weight:bold;font-size:14.5px;cursor:pointer;box-shadow:0 3px 0 #0369a1;">📄 Xem & Xuất Phiếu Kết Quả Gửi Thầy/Cô</button>';
+            sbox.appendChild(pdfWrap);
+          }
         }
       });
       obs.observe(sbox, {childList: true, subtree: true, characterData: true});
@@ -1690,6 +1769,87 @@ window.reloadCurrentExamSet();
     }, 200);
   });
 })();
+</script>
+<div id="pdf-preview-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:999999;overflow-y:auto;padding:12px;">
+  <div id="pdf-preview-sheet" style="background:#fff;border-radius:16px;max-width:780px;margin:0 auto;padding:18px;box-shadow:0 15px 35px rgba(0,0,0,0.35);font-family:inherit;">
+    <div class="no-print-pdf" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#f1f5f9;padding:10px 14px;border-radius:12px;margin-bottom:14px;border:1px solid #cbd5e1;">
+      <span style="font-weight:bold;color:#0f172a;font-size:13.5px;">👁️ Xem Trước Phiếu Kết Quả (Có thể lưu PDF hoặc chụp ảnh gửi Thầy/Cô)</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="window.print()" style="background:#0284c7;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">🖨️ Lưu File PDF</button>
+        <button type="button" onclick="closePdfPreview()" style="background:#e2e8f0;color:#1e293b;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">✕ Đóng</button>
+      </div>
+    </div>
+    <div style="border:2px solid #0284c7;border-radius:12px;padding:14px 16px;margin-bottom:16px;background:#f0f9ff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1.5px solid #bae6fd;padding-bottom:8px;margin-bottom:8px;">
+        <strong style="color:#0369a1;font-size:16px;">🎓 PHIẾU KẾT QUẢ BÀI TẬP • TIENGANHTIEUHOC365.COM</strong>
+        <span id="pdf-meta-time" style="font-size:12.5px;color:#475569;"></span>
+      </div>
+      <div id="pdf-meta-student" style="font-size:14.5px;font-weight:bold;color:#0f172a;line-height:1.6;"></div>
+    </div>
+    <div id="pdf-preview-body"></div>
+  </div>
+</div><!-- END PDF PREVIEW MODAL -->
+<script id="pdf-preview-script">
+window.closePdfPreview = function(){
+  var m = document.getElementById('pdf-preview-modal');
+  if(m) m.style.display = 'none';
+};
+
+window.exportExamResultToPDF = function(){
+  try{
+    var studentName = 'Học sinh';
+    try{
+      if(typeof getActiveUser === 'function'){
+        var u = getActiveUser();
+        if(u && u.name) studentName = u.name;
+      }
+    }catch(e){}
+    var params = new URLSearchParams(window.location.search);
+    var lop = params.get('lop') || '';
+    var clsTxt = lop ? (' • Lớp: ' + lop.toUpperCase()) : '';
+    var seqEl = document.getElementById('exam-seq-status');
+    var seqTxt = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : '';
+    var sbox = document.getElementById('sbox');
+    var scoreLine = sbox ? sbox.innerText.split('\n')[0].trim() : '';
+
+    var metaSt = document.getElementById('pdf-meta-student');
+    var metaTm = document.getElementById('pdf-meta-time');
+    var bodyEl = document.getElementById('pdf-preview-body');
+    var modal = document.getElementById('pdf-preview-modal');
+    var qb = document.getElementById('quiz-box');
+
+    if(metaTm) metaTm.textContent = 'Nộp lúc: ' + new Date().toLocaleString('vi-VN');
+    if(metaSt){
+      metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
+    }
+    if(bodyEl && qb){
+      bodyEl.innerHTML = qb.innerHTML;
+      var origInputs = qb.querySelectorAll('input');
+      var cloneInputs = bodyEl.querySelectorAll('input');
+      origInputs.forEach(function(inp, idx){
+        if(cloneInputs[idx]) cloneInputs[idx].setAttribute('value', inp.value || '');
+      });
+    }
+    document.title = 'Phieu_Diem_' + studentName.replace(/\s+/g, '_') + (lop ? '_' + lop : '');
+    if(modal){
+      modal.style.setProperty('display', 'block', 'important');
+      modal.scrollTop = 0;
+    }else{
+      alert('Không tìm thấy khung #pdf-preview-modal!');
+    }
+  }catch(err){
+    alert('Lỗi mở phiếu: ' + err.message);
+  }
+};
+
+// Bat su kien cham/click o tang cao nhat (capture: true) de khong bao gio bi khoa bai chan lai
+document.addEventListener('click', function(ev){
+  if(ev.target && ev.target.closest && ev.target.closest('#btn-export-pdf-wrap')){
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    window.exportExamResultToPDF();
+  }
+}, true);
 </script>
 </body>
     </html>
