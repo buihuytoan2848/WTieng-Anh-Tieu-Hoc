@@ -19,19 +19,7 @@
     <title>Bộ Đề Thi, Flashcards &amp; Trò Chơi Tiếng Anh Tiểu Học (Lớp 1 - Lớp 5)</title>
 <meta name="description" content="Hệ thống luyện nghe, bộ đề thi 5 kỹ năng, thẻ từ vựng Flashcards, Speed Quiz, Memory Match và Word Puzzle Tiếng Anh Lớp 1-5.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYLDYDBFS0"></script>
-    <script>
-window.onerror = function(m, u, l, c, e){
-  var d = document.getElementById("dbg-err");
-  if(!d){
-    d = document.createElement("div");
-    d.id = "dbg-err";
-    d.style.cssText = "background:#fee2e2;color:#991b1b;border:2px solid #dc2626;padding:10px;margin:8px;font-weight:bold;font-size:13px;border-radius:8px;word-break:break-all;";
-    document.body.prepend(d);
-  }
-  d.innerHTML += "LOI JS (Dong " + l + "): " + m + "<br>";
-};
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYLDYDBFS0');</script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYLDYDBFS0');</script>
     <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f9ff; color: #0f172a; line-height: 1.5; }
@@ -1547,6 +1535,22 @@ window.reloadCurrentExamSet();
     }).catch(function(){});
   }
 
+  function ensureQuizRenderedEverywhere(){
+    const qb = document.getElementById('quiz-box');
+    if(!qb) return;
+    if(qb.innerHTML.trim().length > 50) return;
+    try{
+      if(typeof window.reloadCurrentExamSet === 'function'){
+        window.reloadCurrentExamSet();
+      }
+    }catch(e){}
+    if(qb.innerHTML.trim().length < 50){
+      try{
+        if(typeof buildTest === 'function') buildTest(0, '📘 Đề Ôn Tập Tiếng Anh Tiểu Học');
+      }catch(e){}
+    }
+  }
+
   window.addEventListener('load', function(){
     const sbox = document.getElementById('sbox');
     if(sbox){
@@ -1562,64 +1566,58 @@ window.reloadCurrentExamSet();
 
     const params = new URLSearchParams(window.location.search);
     const lop = params.get('lop');
-    if(!lop) return;
-    currentHwClass = lop.trim();
+    const deParam = Math.max(1, parseInt(params.get('de') || '1', 10));
 
-    const banner = document.getElementById('hw-banner');
-    const deParam = parseInt(params.get('de') || '1', 10);
-    if(banner){
-      banner.style.display = 'block';
-      banner.innerHTML = '📌 BÀI TẬP VỀ NHÀ LỚP ' + currentHwClass.toUpperCase() + ' • ĐỀ SỐ ' + deParam + ' (Điểm sẽ tự động gửi về sổ điểm của Giáo Viên sau khi Nộp Bài)';
+    if(lop){
+      currentHwClass = lop.trim();
+      const banner = document.getElementById('hw-banner');
+      if(banner){
+        banner.style.display = 'block';
+        banner.innerHTML = '📌 BÀI TẬP VỀ NHÀ LỚP ' + currentHwClass.toUpperCase() + ' • ĐỀ SỐ ' + deParam + '<br><span style="font-size:12.5px;font-weight:normal;">(Bé hãy nhập đúng Họ Tên ở trên, làm hết bài và bấm Nộp Bài để gửi điểm cho Thầy/Cô)</span>';
+      }
     }
 
     setTimeout(function(){
-      const bk = params.get('bk');
-      if(bk){
-        document.querySelectorAll('#book-bar button').forEach(b => { if(b.textContent.includes(bk)) b.click(); });
-      }
-      const gr = params.get('g');
-      if(gr){
-        document.querySelectorAll('#grade-bar button').forEach(b => { if(b.textContent.includes('Lớp ' + gr)) b.click(); });
-      }
-      const tm = params.get('t');
-      if(tm){
-        const tBtn = document.querySelector('.h-term-btn[data-val="' + tm + '"]');
-        if(tBtn) tBtn.click();
-      }
-      const md = params.get('m');
-      if(md){
-        const mBtn = document.querySelector('.h-mode-btn[data-val="' + md + '"]');
-        if(mBtn) mBtn.click();
-      }
-      if(deParam > 1 && typeof window.advanceNextExamSet === 'function'){
-        for(let step = 1; step < deParam; step++){
-          window.advanceNextExamSet();
+      if(lop){
+        if(typeof setTab === 'function'){
+          const examTabBtn = document.querySelector('[onclick*="setTab(\'exam\'"]');
+          if(examTabBtn) setTab('exam', examTabBtn);
         }
+        const bk = params.get('bk');
+        if(bk){
+          document.querySelectorAll('#book-bar button').forEach(b => { if(b.textContent.includes(bk)) b.click(); });
+        }
+        const gr = params.get('g');
+        if(gr){
+          document.querySelectorAll('#grade-bar button').forEach(b => { if(b.textContent.includes('Lớp ' + gr)) b.click(); });
+        }
+        const tm = params.get('t');
+        if(tm){
+          const tBtn = document.querySelector('.h-term-btn[data-val="' + tm + '"]');
+          if(tBtn) tBtn.click();
+        }
+        const md = params.get('m');
+        if(md){
+          const mBtn = document.querySelector('.h-mode-btn[data-val="' + md + '"]');
+          if(mBtn) mBtn.click();
+        }
+        setTimeout(function(){
+          if(typeof getExamState === 'function' && typeof saveExamState === 'function'){
+            const st = getExamState();
+            st.idx = deParam - 1;
+            saveExamState(st);
+          }
+          if(typeof window.reloadCurrentExamSet === 'function'){
+            window.reloadCurrentExamSet();
+          }
+        }, 120);
       }
-    }, 300);
-  });
 
-  // Bo tu dong khoi tao de thi chong trang man hinh tren iOS / Android / Zalo / moi trinh duyet
-  (function ensureQuizRenderedEverywhere(){
-    function tryRenderNow(){
-      const qb = document.getElementById('quiz-box');
-      if(!qb) return;
-      if(qb.innerHTML.trim().length > 50) return;
-      try{
-        if(typeof window.reloadCurrentExamSet === 'function'){
-          window.reloadCurrentExamSet();
-        }
-      }catch(e){}
-      if(qb.innerHTML.trim().length < 50){
-        try{
-          if(typeof buildTest === 'function') buildTest(0, '📘 Đề Ôn Tập Tiếng Anh Tiểu Học');
-        }catch(e){}
-      }
-    }
-    setTimeout(tryRenderNow, 150);
-    setTimeout(tryRenderNow, 600);
-    setTimeout(tryRenderNow, 1500);
-  })();
+      setTimeout(ensureQuizRenderedEverywhere, 200);
+      setTimeout(ensureQuizRenderedEverywhere, 700);
+      setTimeout(ensureQuizRenderedEverywhere, 1500);
+    }, 200);
+  });
 })();
 </script>
 </body>
