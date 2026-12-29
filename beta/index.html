@@ -1789,5 +1789,52 @@ window.reloadCurrentExamSet();
     <div id="pdf-preview-body"></div>
   </div>
 </div><!-- END PDF PREVIEW MODAL -->
+<script id="pdf-preview-script">
+window.closePdfPreview = function(){
+  var m = document.getElementById('pdf-preview-modal');
+  if(m) m.style.display = 'none';
+};
+
+window.exportExamResultToPDF = function(){
+  var studentName = 'Học sinh';
+  try{
+    if(typeof getActiveUser === 'function'){
+      var u = getActiveUser();
+      if(u && u.name) studentName = u.name;
+    }
+  }catch(e){}
+  var params = new URLSearchParams(window.location.search);
+  var lop = params.get('lop') || '';
+  var clsTxt = lop ? (' • Lớp: ' + lop.toUpperCase()) : '';
+  var seqEl = document.getElementById('exam-seq-status');
+  var seqTxt = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : '';
+  var sbox = document.getElementById('sbox');
+  var scoreLine = sbox ? sbox.innerText.split('\n')[0].trim() : '';
+
+  var metaSt = document.getElementById('pdf-meta-student');
+  var metaTm = document.getElementById('pdf-meta-time');
+  var bodyEl = document.getElementById('pdf-preview-body');
+  var modal = document.getElementById('pdf-preview-modal');
+  var qb = document.getElementById('quiz-box');
+
+  if(metaTm) metaTm.textContent = 'Nộp lúc: ' + new Date().toLocaleString('vi-VN');
+  if(metaSt){
+    metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
+  }
+  if(bodyEl && qb){
+    bodyEl.innerHTML = qb.innerHTML;
+    var origInputs = qb.querySelectorAll('input');
+    var cloneInputs = bodyEl.querySelectorAll('input');
+    origInputs.forEach(function(inp, idx){
+      if(cloneInputs[idx]) cloneInputs[idx].setAttribute('value', inp.value || '');
+    });
+  }
+  document.title = 'Phieu_Diem_' + studentName.replace(/\s+/g, '_') + (lop ? '_' + lop : '');
+  if(modal){
+    modal.style.display = 'block';
+    modal.scrollTop = 0;
+  }
+};
+</script>
 </body>
     </html>
