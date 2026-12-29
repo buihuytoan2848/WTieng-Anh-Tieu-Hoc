@@ -1453,7 +1453,10 @@ window.reloadCurrentExamSet();
       <div style="background:#f1f5f9;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
         <div style="font-size:12px;color:#475569;margin-bottom:4px;font-weight:bold;">🔗 Link Giao Bài (Copy gửi vào nhóm Zalo lớp):</div>
         <input id="tc-link-out" type="text" readonly style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #94a3b8;border-radius:6px;background:#fff;font-size:12.5px;color:#0f172a;margin-bottom:8px;">
-        <button type="button" id="btn-copy-tc" onclick="copyTeacherLink()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;">📋 Sao Chép Link Gửi Zalo</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" id="btn-copy-tc" onclick="copyTeacherLink()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">📋 Copy Link Zalo</button>
+          <button type="button" onclick="previewAssignedExam()" style="background:#0f766e;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">👁️ Xem Đề Này</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1465,6 +1468,30 @@ window.reloadCurrentExamSet();
   let currentHwClass = "";
   let lastSentSig = "";
 
+  window.previewAssignedExam = function(){
+    const bk = document.getElementById('tc-book').value;
+    const gr = document.getElementById('tc-grade').value;
+    const tm = document.getElementById('tc-term').value;
+    const md = document.getElementById('tc-mode').value;
+    const de = Math.max(1, parseInt(document.getElementById('tc-set').value || '1', 10));
+    window.closeTeacherModal();
+    if(typeof setTab === 'function'){
+      const examTabBtn = document.querySelector('[onclick*="setTab(\'exam\'"]');
+      if(examTabBtn) setTab('exam', examTabBtn);
+    }
+    document.querySelectorAll('#book-bar button').forEach(b => { if(b.textContent.includes(bk)) b.click(); });
+    document.querySelectorAll('#grade-bar button').forEach(b => { if(b.textContent.includes('Lớp ' + gr)) b.click(); });
+    const tBtn = document.querySelector('.h-term-btn[data-val="' + tm + '"]');
+    if(tBtn) tBtn.click();
+    const mBtn = document.querySelector('.h-mode-btn[data-val="' + md + '"]');
+    if(mBtn) mBtn.click();
+    if(typeof getExamState === 'function' && typeof saveExamState === 'function'){
+      const st = getExamState();
+      st.idx = de - 1;
+      saveExamState(st);
+    }
+    if(typeof window.reloadCurrentExamSet === 'function') window.reloadCurrentExamSet();
+  };
   window.openTeacherModal = function(){
     const m = document.getElementById('teacher-modal');
     if(m){ m.style.display = 'flex'; window.generateTeacherLink(); }
@@ -1517,6 +1544,34 @@ window.reloadCurrentExamSet();
     if(sig === lastSentSig) return;
     lastSentSig = sig;
 
+    // Quet chi tiet tung cau hoi trong #quiz-box sau khi cham diem de tim cac cau hoc sinh lam sai
+    const wrongList = [];
+    const qItems = document.querySelectorAll('#quiz-box > div, #quiz-box .q-card, #quiz-box .qitem');
+    const blocks = qItems.length ? qItems : Array.from(document.getElementById('quiz-box').children);
+    blocks.forEach((blk, idx) => {
+      const txt = (blk.innerText || '').trim();
+      if(!txt) return;
+      // Nhan dien cau sai qua dau X do, class wrong/err hoac dong thong bao Sai / Dap an dung
+      const hasWrongMark = blk.querySelector('.wrong, .bad, .err, [style*="dc2626"], [style*="ef4444"], [style*="red"]') || txt.includes('❌') || txt.includes('Sai rồi') || txt.includes('Đáp án đúng');
+      if(hasWrongMark){
+        const cleanLines = txt.split('\n').map(l => l.trim()).filter(l => l && !l.includes('🔊') && !l.includes('Nghe'));
+        const qTitle = cleanLines[0] || ('Câu ' + (idx + 1));
+        const selectedEl = blk.querySelector('.sel, .chosen, .wrong, input[type="text"]');
+        let userAns = '';
+        if(selectedEl){
+          userAns = selectedEl.tagName === 'INPUT' ? (selectedEl.value || '(bỏ trống)') : selectedEl.innerText.trim();
+        }
+        const rightEl = blk.querySelector('.ok, .right, .ans, [style*="16a34a"], [style*="15803d"]');
+        const rightAns = rightEl ? rightEl.innerText.trim() : '';
+        let detail = '❌ ' + qTitle.slice(0, 75);
+        if(userAns) detail += ' | Bé chọn: ' + userAns;
+        if(rightAns && rightAns !== userAns) detail += ' -> Đúng: ' + rightAns;
+        wrongList.push(detail);
+      }
+    });
+
+    const wrongSummary = wrongList.length > 0 ? wrongList.join('\n') : '✅ Xuất sắc! Làm đúng 100% tất cả các câu.';
+
     const payload = {
       classCode: currentHwClass || 'Tự do',
       studentName: studentName,
@@ -1525,7 +1580,8 @@ window.reloadCurrentExamSet();
       term: activeTermBtn ? activeTermBtn.textContent.trim() : '',
       mode: activeModeBtn ? activeModeBtn.textContent.trim() : '',
       examSet: examSetStr,
-      score: scoreText
+      score: scoreText,
+      wrongDetails: wrongSummary
     };
 
     fetch(WEBHOOK_URL, {
