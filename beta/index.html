@@ -347,7 +347,8 @@ window.addEventListener('DOMContentLoaded', function(){
     <button class="btn" onclick="setBook('Family and Friends',this)">📗 Family &amp; Friends</button>
     <button class="btn" onclick="setBook('i-Learn Smart Start',this)">📙 i-Learn Smart Start</button>
       </div>
-  <div id="step1-grade-label" style="text-align:center;font-size:12.5px;font-weight:bold;color:#1e3a8a;margin:8px auto 4px;letter-spacing:0.3px;">🎒 BƯỚC 1: CHỌN KHỐI LỚP</div>
+  <div id="hw-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:12px;padding:10px 14px;margin:10px auto;max-width:760px;text-align:center;font-weight:bold;font-size:14px;box-shadow:0 2px 6px rgba(245,158,11,0.2);"></div>
+    <div id="step1-grade-label" style="text-align:center;font-size:12.5px;font-weight:bold;color:#1e3a8a;margin:8px auto 4px;letter-spacing:0.3px;">🎒 BƯỚC 1: CHỌN KHỐI LỚP</div>
     <div class="bar" id="grade-bar">
     <button class="btn active" onclick="setGrade(1,this)">🎒 Lớp 1</button>
     <button class="btn" onclick="setGrade(2,this)">📚 Lớp 2</button>
@@ -1008,11 +1009,11 @@ function getExamStoragePrefix(){
 }
 
 function getExamState(){
-  try{ return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null,"cycleDone":false}'); }
+  try{ if(window._memExamState && window._memExamState[getExamStoragePrefix()]) return window._memExamState[getExamStoragePrefix()]; return JSON.parse(localStorage.getItem(getExamStoragePrefix()) || '{"cycle":1,"idx":0,"order":null,"cycleDone":false}'); }
   catch(e){ return {cycle:1, idx:0, order:null, cycleDone:false}; }
 }
 
-function saveExamState(st){ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }
+function saveExamState(st){ window._memExamState = window._memExamState || {}; window._memExamState[getExamStoragePrefix()] = st; try{ localStorage.setItem(getExamStoragePrefix(), JSON.stringify(st)); }catch(e){} }
 
 function mapDbRowsToObjects(rows){
   if(!Array.isArray(rows)) return [];
@@ -1393,8 +1394,7 @@ window.submitScoreToTeacherSheet = function(okCount, totCount){
 window.reloadCurrentExamSet();
 
 </script>
-    <div id="hw-banner" style="display:none;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;border-radius:12px;padding:10px 14px;margin:8px auto;max-width:760px;text-align:center;font-weight:bold;font-size:14px;"></div>
-<div id="teacher-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;align-items:center;justify-content:center;padding:12px;">
+    <div id="teacher-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;align-items:center;justify-content:center;padding:12px;">
   <div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-family:inherit;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <h3 style="margin:0;color:#0f766e;font-size:17px;">👩‍🏫 Góc Giáo Viên — Tạo Link Giao Bài</h3>
