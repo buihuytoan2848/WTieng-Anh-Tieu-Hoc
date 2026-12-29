@@ -1003,8 +1003,11 @@ function getExamContainer(){
 }
 
 function getExamStoragePrefix(){
-  const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
-  const uname = u ? u.name : 'guest';
+  let uname = 'guest';
+  try{
+    const u = (typeof getActiveUser === 'function') ? getActiveUser() : null;
+    if(u && u.name) uname = u.name;
+  }catch(e){}
   return 'tath365_seq_' + uname + '_' + curBook + '_g' + curGrade + '_t' + curExamTerm + '_m' + curExamMode;
 }
 
@@ -1583,6 +1586,28 @@ window.reloadCurrentExamSet();
       }
     }, 300);
   });
+
+  // Bo tu dong khoi tao de thi chong trang man hinh tren iOS / Android / Zalo / moi trinh duyet
+  (function ensureQuizRenderedEverywhere(){
+    function tryRenderNow(){
+      const qb = document.getElementById('quiz-box');
+      if(!qb) return;
+      if(qb.innerHTML.trim().length > 50) return;
+      try{
+        if(typeof window.reloadCurrentExamSet === 'function'){
+          window.reloadCurrentExamSet();
+        }
+      }catch(e){}
+      if(qb.innerHTML.trim().length < 50){
+        try{
+          if(typeof buildTest === 'function') buildTest(0, '📘 Đề Ôn Tập Tiếng Anh Tiểu Học');
+        }catch(e){}
+      }
+    }
+    setTimeout(tryRenderNow, 150);
+    setTimeout(tryRenderNow, 600);
+    setTimeout(tryRenderNow, 1500);
+  })();
 })();
 </script>
 </body>
