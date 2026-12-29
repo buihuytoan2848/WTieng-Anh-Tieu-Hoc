@@ -444,6 +444,8 @@ function drawUnique(mode){
 function setBook(b, el){ curBook = b; document.querySelectorAll('#book-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function setGrade(g, el){ curGrade = g; document.querySelectorAll('#grade-bar .btn').forEach(x => x.classList.remove('active')); el.classList.add('active'); refreshTab(); }
 function refreshTab(){
+  const s1Lbl = document.getElementById('step1-grade-label');
+  if(s1Lbl) s1Lbl.style.display = (curTab === 'exam') ? 'block' : 'none';
   const hUi = document.getElementById('exam-hierarchy-ui');
   if(hUi) hUi.style.display = (curTab === 'exam') ? 'block' : 'none';
     if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
@@ -1407,9 +1409,9 @@ window.reloadCurrentExamSet();
         <div>
           <label style="font-weight:bold;display:block;margin-bottom:4px;">2. Bộ Sách:</label>
           <select id="tc-book" onchange="generateTeacherLink()" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;">
-            <option value="GS">Global Success</option>
-            <option value="FF">Family & Friends</option>
-            <option value="SS">i-Learn Smart Start</option>
+            <option value="Global Success">Global Success</option>
+            <option value="Family & Friends">Family & Friends</option>
+            <option value="i-Learn Smart Start">i-Learn Smart Start</option>
           </select>
         </div>
         <div>
@@ -1452,5 +1454,136 @@ window.reloadCurrentExamSet();
     </div>
   </div>
 </div><!-- END TEACHER MODAL -->
+
+<script id="teacher-homework-module">
+(function(){
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzBf1aIS6mIXPyrb3miUUrtnbWDFbW5KZxufaD4HGfZhwozFJlwQMtE5csCRuHqy3Fv/exec";
+  let currentHwClass = "";
+  let lastSentSig = "";
+
+  window.openTeacherModal = function(){
+    const m = document.getElementById('teacher-modal');
+    if(m){ m.style.display = 'flex'; window.generateTeacherLink(); }
+  };
+  window.closeTeacherModal = function(){
+    const m = document.getElementById('teacher-modal');
+    if(m) m.style.display = 'none';
+  };
+  window.generateTeacherLink = function(){
+    const cls = encodeURIComponent((document.getElementById('tc-class').value || '3A').trim());
+    const bk = encodeURIComponent(document.getElementById('tc-book').value);
+    const gr = document.getElementById('tc-grade').value;
+    const tm = document.getElementById('tc-term').value;
+    const md = document.getElementById('tc-mode').value;
+    const de = Math.max(1, parseInt(document.getElementById('tc-set').value || '1', 10));
+    const baseUrl = window.location.origin + window.location.pathname;
+    const fullLink = baseUrl + '?lop=' + cls + '&bk=' + bk + '&g=' + gr + '&t=' + tm + '&m=' + md + '&de=' + de;
+    const out = document.getElementById('tc-link-out');
+    if(out) out.value = fullLink;
+  };
+  window.copyTeacherLink = function(){
+    const out = document.getElementById('tc-link-out');
+    if(!out) return;
+    out.select();
+    out.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(out.value).catch(function(){ document.execCommand('copy'); });
+    const btn = document.getElementById('btn-copy-tc');
+    if(btn){
+      btn.textContent = '✅ Đã Sao Chép! Hãy dán gửi vào Zalo lớp';
+      btn.style.background = '#16a34a';
+      setTimeout(function(){ btn.textContent = '📋 Sao Chép Link Gửi Zalo'; btn.style.background = '#0284c7'; }, 2500);
+    }
+  };
+
+  function sendScoreToSheet(scoreText){
+    const activeBookBtn = document.querySelector('#book-bar button.act');
+    const activeGradeBtn = document.querySelector('#grade-bar button.act');
+    const activeTermBtn = document.querySelector('.h-term-btn[style*="1d4ed8"]');
+    const activeModeBtn = document.querySelector('.h-mode-btn[style*="16a34a"]');
+    const seqEl = document.getElementById('exam-seq-status');
+    const userPill = document.querySelector('[onclick*="openUserModal"], .user-badge, #active-user-name');
+
+    let studentName = 'Học sinh tự do';
+    if(userPill && userPill.textContent){
+      studentName = userPill.textContent.replace(/\(.*?\)/g, '').replace(/Đang học:/g, '').trim() || studentName;
+    }
+
+    const examSetStr = seqEl ? seqEl.textContent.replace('📋 ', '').trim() : 'Đề 1';
+    const sig = studentName + '|' + examSetStr + '|' + scoreText;
+    if(sig === lastSentSig) return;
+    lastSentSig = sig;
+
+    const payload = {
+      classCode: currentHwClass || 'Tự do',
+      studentName: studentName,
+      book: activeBookBtn ? activeBookBtn.textContent.trim() : '',
+      grade: activeGradeBtn ? activeGradeBtn.textContent.trim() : '',
+      term: activeTermBtn ? activeTermBtn.textContent.trim() : '',
+      mode: activeModeBtn ? activeModeBtn.textContent.trim() : '',
+      examSet: examSetStr,
+      score: scoreText
+    };
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    }).catch(function(){});
+  }
+
+  window.addEventListener('load', function(){
+    const sbox = document.getElementById('sbox');
+    if(sbox){
+      const obs = new MutationObserver(function(){
+        const txt = (sbox.textContent || '').trim();
+        if(txt && (txt.includes('/') || txt.includes('điểm') || txt.includes('Đúng'))){
+          const cleanScore = txt.split('\n')[0].trim().slice(0, 80);
+          sendScoreToSheet(cleanScore);
+        }
+      });
+      obs.observe(sbox, {childList: true, subtree: true, characterData: true});
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const lop = params.get('lop');
+    if(!lop) return;
+    currentHwClass = lop.trim();
+
+    const banner = document.getElementById('hw-banner');
+    const deParam = parseInt(params.get('de') || '1', 10);
+    if(banner){
+      banner.style.display = 'block';
+      banner.innerHTML = '📌 BÀI TẬP VỀ NHÀ LỚP ' + currentHwClass.toUpperCase() + ' • ĐỀ SỐ ' + deParam + ' (Điểm sẽ tự động gửi về sổ điểm của Giáo Viên sau khi Nộp Bài)';
+    }
+
+    setTimeout(function(){
+      const bk = params.get('bk');
+      if(bk){
+        document.querySelectorAll('#book-bar button').forEach(b => { if(b.textContent.includes(bk)) b.click(); });
+      }
+      const gr = params.get('g');
+      if(gr){
+        document.querySelectorAll('#grade-bar button').forEach(b => { if(b.textContent.includes('Lớp ' + gr)) b.click(); });
+      }
+      const tm = params.get('t');
+      if(tm){
+        const tBtn = document.querySelector('.h-term-btn[data-val="' + tm + '"]');
+        if(tBtn) tBtn.click();
+      }
+      const md = params.get('m');
+      if(md){
+        const mBtn = document.querySelector('.h-mode-btn[data-val="' + md + '"]');
+        if(mBtn) mBtn.click();
+      }
+      if(deParam > 1 && typeof window.advanceNextExamSet === 'function'){
+        for(let step = 1; step < deParam; step++){
+          window.advanceNextExamSet();
+        }
+      }
+    }, 300);
+  });
+})();
+</script>
 </body>
     </html>
