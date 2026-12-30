@@ -37,3 +37,26 @@
   body.page-mau-cau-tieu-hoc #g-bar .btn,
   #grade-bar .btn { font-size: 10.5px !important; padding: 6px 1px !important; }
 }
+/* VOCAB GRID V3 START */
+@media (max-width: 1024px) {
+  body.page-tu-vung-tieu-hoc #g-bar, body.page-tu-vung-nang-cao #g-bar {
+    display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; padding: 6px !important;
+  }
+  body.page-tu-vung-tieu-hoc #g-bar .btn, body.page-tu-vung-nang-cao #g-bar .btn {
+    width: 100% !important; margin: 0 !important; padding: 7px 2px !important; font-size: 11.5px !important; white-space: nowrap !important; text-align: center !important;
+  }
+  .topic-bar {
+    display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; padding: 8px !important;
+  }
+  .topic-bar .t-btn {
+    width: 100% !important; margin: 0 !important; padding: 7px 8px !important; font-size: 12px !important;
+    border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; text-align: left !important; line-height: 1.25 !important;
+  }
+  .vocab-action-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; margin-top: 6px !important; }
+  .vocab-action-row button, .vocab-action-row a { width: 100% !important; margin: 0 !important; padding: 8px 4px !important; font-size: 12px !important; text-align: center !important; justify-content: center !important; }
+}
+@media (max-width: 380px) {
+  body.page-tu-vung-tieu-hoc #g-bar .btn, body.page-tu-vung-nang-cao #g-bar .btn { font-size: 10.5px !important; padding: 6px 1px !important; }
+  .topic-bar .t-btn { font-size: 11px !important; padding: 6px 6px !important; }
+}
+/* VOCAB GRID V3 END */
