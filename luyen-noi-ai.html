@@ -28,42 +28,29 @@
 <link rel="canonical" href="https://tienganhtieuhoc365.com/luyen-noi-ai.html">
 <!-- SEO META END -->
 <style id="responsive-nav-v3">
-    top-nav { background:#0f172a !important; padding:10px 12px !important; display:flex !important; flex-direction:column !important; gap:8px !important; border-bottom:3px solid #1e293b !important; }
-    nav-row-main { display:grid !important; grid-template-columns:repeat(3, 1fr) !important; gap:8px !important; max-width:960px; width:100%; margin:0 auto; }
-    nav-row-main a { display:flex !important; align-items:center !important; justify-content:center !important; padding:9px 8px !important; border-radius:10px !important; font-weight:800 !important; font-size:14px !important; text-decoration:none !important; border:2px solid #334155 !important; background:#1e293b !important; text-align:center; }
-    nav-row-sub { display:grid !important; grid-template-columns:repeat(5, 1fr) !important; gap:6px !important; max-width:960px; width:100%; margin:0 auto; }
-    nav-row-sub a { display:flex !important; align-items:center !important; justify-content:center !important; padding:6px 5px !important; border-radius:8px !important; font-weight:700 !important; font-size:12.5px !important; text-decoration:none !important; border:1px solid #334155 !important; background:#172033 !important; text-align:center; line-height:1.25; }
-    top-nav a.act, .top-nav a:hover { border-color:#38bdf8 !important; background:#0284c7 !important; color:#fff !important; }
-    footer-legal-links { text-align:center; padding:12px; margin-top:16px; border-top:1px solid #e2e8f0; font-size:13px; }
+    top-nav { background:#0f172a !important; padding:8px 10px !important; display:flex !important; flex-wrap:wrap !important; justify-content:center !important; gap:6px !important; border-bottom:3px solid #1e293b !important; }
+    nav-row-main, .nav-row-sub { display:contents !important; }
+    top-nav a.v-card { display:inline-flex !important; align-items:center !important; gap:5px !important; padding:6px 10px !important; border-radius:9px !important; font-weight:700 !important; font-size:12.5px !important; text-decoration:none !important; border:1.5px solid var(--bd, #334155) !important; background:var(--bg, #1e293b) !important; color:#fff !important; white-space:nowrap; transition:transform .15s; }
+    top-nav a.v-card svg { width:18px; height:18px; flex-shrink:0; }
+    top-nav a.v-card:hover, .top-nav a.v-card.act { border-color:#facc15 !important; box-shadow:0 0 0 2px rgba(250,204,21,0.45); transform:translateY(-1px); }
+    footer-legal-links { display:block !important; width:100% !important; clear:both !important; text-align:center !important; padding:14px 10px !important; margin:16px auto 6px auto !important; border-top:1px solid #e2e8f0; font-size:13px; }
     footer-legal-links a { color:#475569; text-decoration:none; margin:0 10px; font-weight:600; }
     footer-legal-links a:hover { color:#0284c7; text-decoration:underline; }
-@media (max-width: 768px) {
-  .nav-row-main a { font-size:12.5px !important; padding:8px 4px !important; }
-  .nav-row-sub { grid-template-columns:repeat(2, 1fr) !important; gap:5px !important; }
-  .nav-row-sub a { font-size:12px !important; padding:7px 6px !important; justify-content:flex-start !important; padding-left:10px !important; }
+@media (max-width: 1024px) {
+  .top-nav { flex-direction:column !important; padding:10px !important; gap:8px !important; }
+  .nav-row-main { display:grid !important; grid-template-columns:repeat(3, 1fr) !important; gap:8px !important; width:100%; }
+  .nav-row-sub { display:grid !important; grid-template-columns:repeat(2, 1fr) !important; gap:6px !important; width:100%; }
+  .nav-row-main a.v-card { flex-direction:column !important; justify-content:center !important; padding:8px 4px !important; font-size:12.5px !important; white-space:normal; text-align:center; }
+  .nav-row-main a.v-card svg { width:32px; height:32px; }
+  .nav-row-sub a.v-card { justify-content:flex-start !important; padding:7px 9px !important; gap:8px !important; font-size:12.5px !important; white-space:normal; }
+  .nav-row-sub a.v-card svg { width:26px; height:26px; }
 }
 </style>
 </head>
 <body>
-<div class="top-nav">
-  <div class="nav-row-main">
-    <a href="index.html#exam" id="nav-exam" style="color:#ffffff;">📘 Bộ Đề Thi</a>
-    <a href="luyen-noi-ai.html" id="nav-speak" style="color:#38bdf8;">🎤 Bé Luyện Nói AI</a>
-    <a href="index.html#bdg" id="nav-bdg" style="color:#fde047;">🏆 Bảng Vàng</a>
-  </div>
-  <div class="nav-row-sub">
-    <a href="index.html#fc" id="nav-fc" style="color:#d8b4fe;">🃏 Flashcards</a>
-    <a href="index.html#sq" id="nav-sq" style="color:#f9a8d4;">🎯 Nghe &amp; Bắt Hình</a>
-    <a href="index.html#mm" id="nav-mm" style="color:#5eead4;">🧩 Nối Hình &amp; Từ</a>
-    <a href="index.html#puz" id="nav-puz" style="color:#fcd34d;">🎮 Ghép Chữ</a>
-    <a href="mau-cau-tieu-hoc.html#game" id="nav-pat-game" style="color:#f472b6;">🎯 Ghép Hỏi &amp; Đáp</a>
-    <a href="mau-cau-tieu-hoc.html#ord" id="nav-pat-ord" style="color:#38bdf8;">🧩 Sắp Xếp Câu</a>
-    <a href="tu-vung-tieu-hoc.html" id="nav-basic" style="color:#facc15;">📚 Kho Từ Vựng</a>
-    <a href="tu-vung-nang-cao.html" id="nav-adv" style="color:#4ade80;">🚀 Từ Vựng Nâng Cao</a>
-    <a href="bai-hat-tieng-anh.html" id="nav-songs" style="color:#fb7185;">🎵 Bài Hát Karaoke</a>
-    <a href="mau-cau-tieu-hoc.html#list" id="nav-pat-list" style="color:#e9d5ff;">💬 Mẫu Câu Cần Nhớ</a>
-  </div>
-</div>
+<!-- TOP NAV V3 START -->
+<div class="top-nav"><div class="nav-row-main"><a class="v-card" href="index.html#exam" id="nav-exam" style="--bg:#1e3a8a;--bd:#3b82f6;"><svg viewBox='0 0 48 48'><rect x='8' y='6' width='28' height='36' rx='4' fill='#38bdf8'/><path d='M14 15h16M14 22h16M14 29h10' stroke='#fff' stroke-width='3' stroke-linecap='round'/><path d='M31 35l9-9 4 4-9 9-5 1z' fill='#facc15'/></svg><span>Làm Đề Thi</span></a><a class="v-card act" href="luyen-noi-ai.html" id="nav-speak" style="--bg:#115e59;--bd:#14b8a6;"><svg viewBox='0 0 48 48'><rect x='18' y='6' width='12' height='22' rx='6' fill='#34d399'/><path d='M12 22a12 12 0 0 0 24 0M24 34v8M16 42h16' stroke='#a7f3d0' stroke-width='3.5' stroke-linecap='round' fill='none'/></svg><span>Luyện Nói AI</span></a><a class="v-card" href="index.html#bdg" id="nav-bdg" style="--bg:#78350f;--bd:#f59e0b;"><svg viewBox='0 0 48 48'><path d='M14 8h20v12a10 10 0 0 1-20 0z' fill='#facc15'/><path d='M14 12H8a4 4 0 0 0 4 6h2M34 12h6a4 4 0 0 1-4 6h-2' stroke='#fde047' stroke-width='3' fill='none'/><path d='M24 30v8M16 40h16' stroke='#f59e0b' stroke-width='4' stroke-linecap='round'/></svg><span>Bảng Vàng</span></a></div><div class="nav-row-sub"><a class="v-card" href="index.html#fc" id="nav-fc" style="--bg:#3b0764;--bd:#9333ea;"><svg viewBox='0 0 48 48'><rect x='6' y='10' width='22' height='28' rx='4' fill='#c084fc'/><rect x='20' y='8' width='22' height='28' rx='4' fill='#f472b6'/><circle cx='31' cy='22' r='6' fill='#fde047'/></svg><span>Thẻ Từ Vựng</span></a><a class="v-card" href="index.html#sq" id="nav-sq" style="--bg:#831843;--bd:#ec4899;"><svg viewBox='0 0 48 48'><path d='M10 26a14 14 0 0 1 28 0' stroke='#f472b6' stroke-width='4' fill='none'/><rect x='6' y='24' width='8' height='14' rx='4' fill='#38bdf8'/><rect x='34' y='24' width='8' height='14' rx='4' fill='#38bdf8'/></svg><span>Nghe Bắt Hình</span></a><a class="v-card" href="index.html#mm" id="nav-mm" style="--bg:#134e4a;--bd:#0d9488;"><svg viewBox='0 0 48 48'><rect x='6' y='12' width='16' height='24' rx='4' fill='#2dd4bf'/><rect x='26' y='12' width='16' height='24' rx='4' fill='#fb923c'/><path d='M20 24h8' stroke='#fff' stroke-width='4' stroke-linecap='round'/></svg><span>Nối Hình Từ</span></a><a class="v-card" href="index.html#puz" id="nav-puz" style="--bg:#713f12;--bd:#eab308;"><svg viewBox='0 0 48 48'><rect x='6' y='8' width='16' height='16' rx='3' fill='#facc15'/><rect x='26' y='8' width='16' height='16' rx='3' fill='#4ade80'/><rect x='16' y='26' width='16' height='16' rx='3' fill='#38bdf8'/></svg><span>Ghép Chữ</span></a><a class="v-card" href="mau-cau-tieu-hoc.html#game" id="nav-pat-game" style="--bg:#701a75;--bd:#d946ef;"><svg viewBox='0 0 48 48'><rect x='6' y='8' width='24' height='16' rx='6' fill='#f472b6'/><rect x='18' y='26' width='24' height='16' rx='6' fill='#38bdf8'/></svg><span>Ghép Hỏi Đáp</span></a><a class="v-card" href="mau-cau-tieu-hoc.html#ord" id="nav-pat-ord" style="--bg:#0c4a6e;--bd:#0284c7;"><svg viewBox='0 0 48 48'><rect x='6' y='18' width='12' height='14' rx='3' fill='#fb7185'/><rect x='20' y='14' width='20' height='18' rx='3' fill='#38bdf8'/><circle cx='13' cy='35' r='4' fill='#fde047'/><circle cx='33' cy='35' r='4' fill='#fde047'/></svg><span>Xếp Câu</span></a><a class="v-card" href="tu-vung-tieu-hoc.html" id="nav-basic" style="--bg:#7c2d12;--bd:#ea580c;"><svg viewBox='0 0 48 48'><rect x='10' y='12' width='28' height='28' rx='6' fill='#f59e0b'/><path d='M18 12V8h12v4M10 24h28' stroke='#fef08a' stroke-width='3' fill='none'/></svg><span>Kho Từ Vựng</span></a><a class="v-card" href="tu-vung-nang-cao.html" id="nav-adv" style="--bg:#14532d;--bd:#16a34a;"><svg viewBox='0 0 48 48'><path d='M24 6c8 8 10 18 10 26H14c0-8 2-18 10-26z' fill='#4ade80'/><circle cx='24' cy='20' r='4' fill='#fff'/><path d='M18 32l-4 8h20l-4-8' fill='#fb923c'/></svg><span>Từ Nâng Cao</span></a><a class="v-card" href="bai-hat-tieng-anh.html" id="nav-songs" style="--bg:#881337;--bd:#e11d48;"><svg viewBox='0 0 48 48'><circle cx='16' cy='34' r='6' fill='#fb7185'/><circle cx='34' cy='30' r='6' fill='#f472b6'/><path d='M22 34V12l18-4v22' stroke='#fda4af' stroke-width='4' fill='none'/></svg><span>Bài Hát</span></a><a class="v-card" href="mau-cau-tieu-hoc.html#list" id="nav-pat-list" style="--bg:#312e81;--bd:#6366f1;"><svg viewBox='0 0 48 48'><circle cx='24' cy='20' r='11' fill='#fde047'/><rect x='18' y='32' width='12' height='8' rx='2' fill='#94a3b8'/></svg><span>Mẫu Câu</span></a></div></div>
+<!-- TOP NAV V3 END -->
 <header class="hero">
   <h1>🎤 Bé Luyện Nói Tiếng Anh AI (Lớp 1 – Lớp 5)</h1>
   <p>Nghe giọng mẫu • Thu âm &amp; Nghe lại giọng của bé • AI chấm điểm thang 10</p>
