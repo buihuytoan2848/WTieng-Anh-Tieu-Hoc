@@ -47,6 +47,22 @@
 <link rel="canonical" href="https://tienganhtieuhoc365.com/luyen-noi-ai.html">
 <!-- SEO META END -->
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2028">
+<style id="single-tab-speak-v3">
+  #speak-grade-bar, #speak-mode-bar { gap: 12px !important; margin: 12px auto !important; }
+  #speak-grade-bar .pill, #speak-mode-bar .pill {
+    background: #ffffff !important; color: #9a3412 !important; border: 2px solid #fdba74 !important;
+    opacity: 0.92; box-shadow: none !important; transition: all .15s !important;
+  }
+  #speak-grade-bar .pill.active, #speak-mode-bar .pill.active {
+    background: #ea580c !important; color: #ffffff !important; border-color: #9a3412 !important;
+    opacity: 1 !important; box-shadow: 0 4px 12px rgba(234,88,12,0.4) !important; transform: scale(1.04) !important;
+  }
+  @media (max-width: 1024px) {
+    #speak-grade-bar { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 6px !important; }
+    #speak-mode-bar { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+    #speak-grade-bar .pill, #speak-mode-bar .pill { width: 100% !important; padding: 7px 2px !important; font-size: 11.5px !important; }
+  }
+</style>
 </head>
 <body class="page-luyen-noi-ai">
 <!-- TOP NAV V3 START -->
@@ -57,14 +73,14 @@
   <p>Nghe giọng mẫu • Thu âm &amp; Nghe lại giọng của bé • AI chấm điểm thang 10</p>
   <div style="margin-top:8px;"><a href="index.html" style="color:#fff;font-weight:800;text-decoration:underline;">⬅ Quay lại Trang Chủ</a></div>
 </header>
-<div class="bar">
+<div class="bar" id="speak-grade-bar">
   <button class="pill" onclick="setG('1',this)">🎒 Lớp 1</button>
   <button class="pill" onclick="setG('2',this)">📚 Lớp 2</button>
   <button class="pill active" onclick="setG('3',this)">✏ Lớp 3</button>
   <button class="pill" onclick="setG('4',this)">🌍 Lớp 4</button>
   <button class="pill" onclick="setG('5',this)">🎓 Lớp 5</button>
 </div>
-<div class="bar">
+<div class="bar" id="speak-mode-bar">
   <button class="pill active" id="m-words" onclick="setM('words',this)">🔤 Từ Đơn</button>
   <button class="pill" id="m-sentences" onclick="setM('sentences',this)">💬 Câu Giao Tiếp</button>
   <button class="pill" id="m-roleplay" onclick="setM('roleplay',this)">🗣️ Hỏi Đáp Cùng AI</button>
@@ -98,8 +114,8 @@ function speakOne(t, r) {
 }
 function curObj() { var l = SP_TH_DB[g][m]; return l[idx % l.length]; }
 function speakSample(r) { speakOne(m === 'roleplay' ? curObj().hint : curObj().en, r); }
-function setG(ng, b) { g = ng; idx = 0; document.querySelectorAll('.bar:nth-of-type(1) .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
-function setM(nm, b) { m = nm; idx = 0; document.querySelectorAll('.bar:nth-of-type(2) .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
+function setG(ng, b) { g = ng; idx = 0; document.querySelectorAll('#speak-grade-bar .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
+function setM(nm, b) { m = nm; idx = 0; document.querySelectorAll('#speak-mode-bar .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
 function nextSample() { idx++; render(); }
 function render() {
   var o = curObj(), qb = document.getElementById('ai-q-box');
