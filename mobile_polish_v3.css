@@ -12,10 +12,10 @@
   #prof-bar button, #prof-bar a { width: 100% !important; margin: 0 !important; justify-content: center !important; text-align: center !important; padding: 6px 4px !important; font-size: 12px !important; }
 
   /* 2. Trang Luyen Noi AI: 5 nut Lop xep ngang 1 hang + 3 nut Che do xep ngang 1 hang */
-  body.page-luyen-noi-ai .wrap > .bar:nth-of-type(1) { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
-  body.page-luyen-noi-ai .wrap > .bar:nth-of-type(1) .btn { width: 100% !important; margin: 0 !important; padding: 7px 2px !important; font-size: 11.5px !important; white-space: nowrap !important; }
-  body.page-luyen-noi-ai .wrap > .bar:nth-of-type(2) { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 5px !important; }
-  body.page-luyen-noi-ai .wrap > .bar:nth-of-type(2) .btn { width: 100% !important; margin: 0 !important; padding: 7px 3px !important; font-size: 11px !important; line-height: 1.2 !important; }
+  body.page-luyen-noi-ai .bar:nth-of-type(1) { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
+  body.page-luyen-noi-ai .bar:nth-of-type(1) .pill { width: 100% !important; margin: 0 !important; padding: 7px 2px !important; font-size: 11.5px !important; white-space: nowrap !important; }
+  body.page-luyen-noi-ai .bar:nth-of-type(2) { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 5px !important; }
+  body.page-luyen-noi-ai .bar:nth-of-type(2) .pill { width: 100% !important; margin: 0 !important; padding: 7px 3px !important; font-size: 11px !important; line-height: 1.2 !important; }
 
   /* 3. Trang Mau Cau: #g-bar (Lop 1-5) xep ngang 5 cot */
   body.page-mau-cau-tieu-hoc #g-bar { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
@@ -33,7 +33,7 @@
 }
 @media (max-width: 380px) {
   /* Toi uu rieng cho dien thoai Android man hinh nho 360px */
-  body.page-luyen-noi-ai .wrap > .bar:nth-of-type(1) .btn,
+  body.page-luyen-noi-ai .bar:nth-of-type(1) .pill,
   body.page-mau-cau-tieu-hoc #g-bar .btn,
   #grade-bar .btn { font-size: 10.5px !important; padding: 6px 1px !important; }
 }

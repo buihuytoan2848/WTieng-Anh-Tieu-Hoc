@@ -16,8 +16,8 @@
   function enhanceVocabUI(){
     document.querySelectorAll('.topic-bar .t-btn').forEach(function(btn){
       var txt = btn.textContent.trim();
-      if(txt.indexOf('📌') !== -1){
-        var clean = txt.replace('📌', '').trim();
+      if(txt.indexOf('📌') !== -1 || txt.indexOf('🚀') !== -1){
+        var clean = txt.replace('📌', '').replace('🚀', '').trim();
         btn.textContent = pickIcon(clean) + ' ' + clean;
       }
     });
