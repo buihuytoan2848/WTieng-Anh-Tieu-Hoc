@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bé Luyện Nói Tiếng Anh AI — Chấm Điểm Thang 10 (Lớp 1–5)</title>
+<script src="data_speaking_th.js?v=3"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Roboto, sans-serif; }
+  body { background: #fffbeb; color: #1e293b; padding-bottom: 40px; }
+  .hero { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; text-align: center; padding: 18px 14px; }
+  .hero h1 { font-size: 21px; margin-bottom: 4px; }
+  .bar { max-width: 900px; margin: 12px auto; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .pill { border: 2px solid #fde68a; padding: 8px 15px; border-radius: 99px; font-size: 14px; font-weight: 800; cursor: pointer; background: #fff; color: #92400e; }
+  .pill.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+  .card { max-width: 900px; margin: 0 auto 14px auto; background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 4px 14px rgba(234,88,12,0.1); border: 2px solid #fed7aa; }
+  .target-box { background: #fff7ed; border-left: 5px solid #ea580c; border-radius: 12px; padding: 16px; margin: 12px 0; font-size: 22px; font-weight: 800; color: #9a3412; }
+  .btn-play { background: #2563eb; color: #fff; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .btn-mic { background: #dc2626; color: #fff; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn-mic.rec { background: #16a34a; }
+  .w-tok { display: inline-block; padding: 4px 10px; margin: 3px; border-radius: 8px; font-weight: 800; font-size: 17px; cursor: pointer; }
+  .w-ok { background: #dcfce7; color: #15803d; } .w-err { background: #fee2e2; color: #b91c1c; text-decoration: underline wavy #dc2626; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>🎤 Bé Luyện Nói Tiếng Anh AI (Lớp 1 – Lớp 5)</h1>
+  <p>Nghe giọng mẫu • Thu âm &amp; Nghe lại giọng của bé • AI chấm điểm thang 10</p>
+  <div style="margin-top:8px;"><a href="index.html" style="color:#fff;font-weight:800;text-decoration:underline;">⬅ Quay lại Trang Chủ</a></div>
+</header>
+<div class="bar">
+  <button class="pill" onclick="setG('1',this)">🎒 Lớp 1</button>
+  <button class="pill" onclick="setG('2',this)">📚 Lớp 2</button>
+  <button class="pill active" onclick="setG('3',this)">✏ Lớp 3</button>
+  <button class="pill" onclick="setG('4',this)">🌍 Lớp 4</button>
+  <button class="pill" onclick="setG('5',this)">🎓 Lớp 5</button>
+</div>
+<div class="bar">
+  <button class="pill active" id="m-words" onclick="setM('words',this)">🔤 Từ Đơn</button>
+  <button class="pill" id="m-sentences" onclick="setM('sentences',this)">💬 Câu Giao Tiếp</button>
+  <button class="pill" id="m-roleplay" onclick="setM('roleplay',this)">🗣️ Hỏi Đáp Cùng AI</button>
+</div>
+<div class="card">
+  <div id="ai-q-box" style="display:none;background:#e0f2fe;padding:12px;border-radius:12px;margin-bottom:10px;font-weight:800;color:#0369a1;"></div>
+  <div class="target-box" id="target-txt"></div>
+  <div id="vi-txt" style="font-size:15px;color:#475569;margin-bottom:12px;"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+    <button class="btn-play" onclick="speakSample(0.9)">🔊 Nghe mẫu</button>
+    <button class="btn-play" style="background:#0891b2;" onclick="speakSample(0.7)">🐢 Nghe chậm</button>
+    <button class="btn-mic" id="btn-mic" onclick="startSpeak()">🎙️ Bé Bấm Để Nói</button>
+    <button class="btn-play" style="background:#475569;" onclick="nextSample()">Từ/Câu tiếp ➡</button>
+  </div>
+  <div id="mic-msg" style="text-align:center;margin-top:10px;font-weight:800;color:#dc2626;"></div>
+  <div id="res-box" style="display:none;margin-top:14px;padding:14px;background:#f0fdf4;border-radius:14px;border:2px solid #86efac;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div id="sc-val" style="font-size:24px;font-weight:900;color:#15803d;">🎯 Điểm của bé: 0.0 / 10</div>
+      <button type="button" id="btn-my-voice" onclick="playMyVoice()" style="display:none;background:#0d9488;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer;">🎧 Nghe Lại Giọng Bé</button>
+    </div>
+    <div id="w-diff" style="margin-top:8px;"></div>
+  </div>
+</div>
+<script>
+var g = '3', m = 'words', idx = 0, myUrl = null;
+function speakOne(t, r) {
+  if (!t || !('speechSynthesis' in window)) return;
+  var u = new SpeechSynthesisUtterance(String(t)); u.lang = 'en-US'; u.rate = r || 0.9; window._u = u;
+  if (/Android/i.test(navigator.userAgent)) { window.speechSynthesis.speak(u); return; }
+  window.speechSynthesis.cancel(); setTimeout(function() { window.speechSynthesis.speak(u); }, 40);
+}
+function curObj() { var l = SP_TH_DB[g][m]; return l[idx % l.length]; }
+function speakSample(r) { speakOne(m === 'roleplay' ? curObj().hint : curObj().en, r); }
+function setG(ng, b) { g = ng; idx = 0; document.querySelectorAll('.bar:nth-of-type(1) .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
+function setM(nm, b) { m = nm; idx = 0; document.querySelectorAll('.bar:nth-of-type(2) .pill').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); render(); }
+function nextSample() { idx++; render(); }
+function render() {
+  var o = curObj(), qb = document.getElementById('ai-q-box');
+  if (m === 'roleplay') {
+    qb.style.display = 'block'; qb.textContent = '🤖 AI hỏi bé: ' + o.ai + ' (' + o.vi + ')';
+    document.getElementById('target-txt').textContent = '💡 Gợi ý bé trả lời: ' + o.hint;
+    document.getElementById('vi-txt').textContent = ''; speakOne(o.ai, 0.9);
+  } else {
+    qb.style.display = 'none';
+    document.getElementById('target-txt').textContent = o.en + (o.ipa ? ('  ' + o.ipa) : '');
+    document.getElementById('vi-txt').textContent = '🇻🇳 Nghĩa: ' + o.vi;
+  }
+  document.getElementById('res-box').style.display = 'none';
+}
+window.evalKid = function(said) {
+  var target = (m === 'roleplay' ? curObj().hint : curObj().en).split(/\s+/);
+  var sLow = String(said || '').toLowerCase();
+  var ok = 0, html = target.map(function(w) {
+    var cw = w.toLowerCase().replace(/[^a-z]/g, '');
+    var hit = cw && sLow.indexOf(cw) !== -1;
+    if (hit) ok++;
+    return '<span class="w-tok ' + (hit ? 'w-ok' : 'w-err') + '" onclick="speakOne(\'' + cw + '\',0.75)">' + (hit ? '✅ ' : '❌ ') + w + '</span>';
+  }).join(' ');
+  var sc = ((ok / Math.max(1, target.length)) * 10).toFixed(1);
+  document.getElementById('res-box').style.display = 'block';
+  document.getElementById('sc-val').textContent = '🎯 Điểm của bé: ' + sc + ' / 10';
+  document.getElementById('w-diff').innerHTML = html;
+};
+function playMyVoice() { if (myUrl) new Audio(myUrl).play(); }
+async function startSpeak() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { document.getElementById('mic-msg').textContent = '⚠️ Hãy mở bằng Google Chrome hoặc Edge để dùng Micro nhé!'; return; }
+  var stream = null, rec = null, chunks = [];
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    var mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    rec.ondataavailable = function(e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = function() {
+      if (chunks.length > 0) { myUrl = URL.createObjectURL(new Blob(chunks, { type: mime || 'audio/webm' })); document.getElementById('btn-my-voice').style.display = 'inline-block'; }
+      stream.getTracks().forEach(function(t) { t.stop(); });
+    };
+    rec.start(100);
+  } catch (e) {}
+  var sr = new SR(); sr.lang = 'en-US'; sr.interimResults = false;
+  var btn = document.getElementById('btn-mic'); btn.classList.add('rec'); btn.textContent = '🎙️ Đang nghe bé đọc...';
+  sr.onresult = function(ev) { window.evalKid(ev.results[0][0].transcript); };
+  sr.onend = function() { btn.classList.remove('rec'); btn.textContent = '🎙️ Bé Bấm Để Nói'; if (rec && rec.state !== 'inactive') rec.stop(); };
+  sr.start();
+}
+render();
+</script>
+</body>
+</html>
