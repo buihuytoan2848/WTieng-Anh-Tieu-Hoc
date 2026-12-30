@@ -161,6 +161,24 @@
 }
 </script>
 <!-- SEO META END -->
+<style id="multi-device-polish-v3">
+  @media (max-width: 1024px) {
+    .hdr, .hero { padding: 11px 10px !important; }
+    .hdr h1, .hero h1 { font-size: 18px !important; line-height: 1.3 !important; margin-bottom: 3px !important; }
+    .hdr p, .hero p { font-size: 12px !important; }
+    #prof-bar { padding: 7px 8px !important; gap: 6px !important; font-size: 13px !important; }
+    #book-bar { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; padding: 8px !important; }
+    #book-bar .btn { width: 100% !important; margin: 0 !important; padding: 7px 4px !important; font-size: 11.5px !important; min-height: 44px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; line-height: 1.2 !important; }
+    #grade-bar { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 5px !important; padding: 7px 6px !important; }
+    #grade-bar .btn { width: 100% !important; margin: 0 !important; padding: 7px 2px !important; font-size: 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
+  }
+  @media (min-width: 601px) and (max-width: 1024px) {
+    /* Toi uu rieng cho iPad, Galaxy Tab & Amazon Fire (man hinh rong hon dien thoai) */
+    .top-nav .nav-row-sub { grid-template-columns: repeat(5, 1fr) !important; }
+    .top-nav .nav-row-sub a.v-card { flex-direction: column !important; text-align: center !important; justify-content: center !important; }
+    #book-bar .btn, #grade-bar .btn { flex-direction: row !important; font-size: 13px !important; gap: 6px !important; }
+  }
+</style>
 </head>
     <body>
 <!-- TOP NAV V3 START -->
@@ -179,10 +197,10 @@
   .modal-card { background: #fff; border-radius: 18px; max-width: 440px; width: 100%; padding: 20px; border: 3px solid #eab308; box-shadow: 0 12px 30px rgba(0,0,0,0.25); text-align: center; }
   .m-inp { width: 100%; padding: 10px 12px; border: 2px solid #94a3b8; border-radius: 10px; font-size: 15px; font-weight: bold; margin: 6px 0; }
     </style>
-<div id="top-event-banner" style="background:linear-gradient(90deg,#fef08a,#fde047,#fef08a);color:#713f12;padding:9px 14px;text-align:center;font-size:13.5px;border-bottom:2px solid #eab308;line-height:1.45;">
-      🎁 <b>THÔNG BÁO ĐUA TOP THÁNG:</b> Bé hãy nhập <b>Tên/Nickname duy nhất</b> để cộng dồn điểm mỗi ngày! Hệ thống chốt điểm lúc <b>21:00 ngày 27 hàng tháng</b> — <b>Top 3 bạn cao điểm nhất</b> sẽ nhận quà tặng từ BQT!
-  <button onclick="document.getElementById('rule-modal').style.display='flex'" style="background:#b45309;color:#fff;border:none;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:6px;">📜 Xem Thể Lệ</button>
-    </div>
+<div id="top-event-banner" style="background:linear-gradient(90deg,#fef08a,#fde047,#fef08a);color:#713f12;padding:7px 10px;text-align:center;font-size:13px;border-bottom:2px solid #eab308;line-height:1.35;">
+  🎁 <b>ĐUA TOP THÁNG</b> <i>(Chốt 21h ngày 27)</i>: Top 3 nhận quà từ BQT!
+  <button onclick="document.getElementById('rule-modal').style.display='flex'" style="background:#b45309;color:#fff;border:none;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;cursor:pointer;margin-left:5px;">📜 Xem Thể Lệ</button>
+</div>
 <div class="prof-bar" id="prof-bar"></div>
 <div class="modal-bg" id="rule-modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-card" style="text-align:left;max-width:480px;">
@@ -1494,7 +1512,8 @@ window.reloadCurrentExamSet();
   <div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-family:inherit;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <h3 style="margin:0;color:#0f766e;font-size:17px;">👩‍🏫 Góc Giáo Viên — Tạo Link Giao Bài</h3>
-      <button type="button" onclick="closeTeacherModal()" style="background:#e2e8f0;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;">✕</button>
+      <button type="button" onclick="closeTeacherModal()" style="background:#e2e8f0;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;"><div id="bqt-hotline-box" style="background:#f0fdf4;border:1.5px solid #22c55e;border-radius:10px;padding:9px 12px;margin:10px 0;color:#14532d;font-size:13.5px;text-align:center;">📞 <b>Hotline / Zalo BQT hỗ trợ &amp; trao giải:</b> <a href="tel:0961792848" style="color:#b91c1c;font-weight:800;text-decoration:none;font-size:15px;">0961.79.28.48</a></div>
+      ✕</button>
     </div>
     <div style="display:grid;gap:10px;font-size:13.5px;">
       <div>
