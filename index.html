@@ -1922,5 +1922,37 @@ document.addEventListener('click', function(ev){
 </section>
 <script src="th365_word_export.js?v=3"></script>
 <div class="footer-legal-links"><a href="gioi-thieu.html">ℹ️ Giới thiệu</a> • <a href="chinh-sach-bao-mat.html">🔒 Chính sách bảo mật</a> • <a href="lien-he.html">📩 Liên hệ BQT</a></div>
+<script id="hash-router-v3">
+(function(){
+  function openHomeTab(tab){
+    var key = (tab || '').replace('#', '').trim();
+    if(!key) return;
+    var sec = document.getElementById('sec-' + key);
+    if(!sec) return;
+    document.querySelectorAll('.sec').forEach(function(el){ el.style.display = 'none'; });
+    sec.style.display = 'block';
+    document.querySelectorAll('.top-nav a.v-card').forEach(function(a){ a.classList.remove('act'); });
+    var navBtn = document.getElementById('nav-' + key);
+    if(navBtn) navBtn.classList.add('act');
+    if(typeof go === 'function'){ try{ go(key); }catch(e){} }
+    else if(typeof showSec === 'function'){ try{ showSec(key); }catch(e){} }
+  }
+  window.addEventListener('hashchange', function(){ openHomeTab(window.location.hash); });
+  window.addEventListener('load', function(){
+    if(window.location.hash) setTimeout(function(){ openHomeTab(window.location.hash); }, 80);
+  });
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('.top-nav a[href^="#"]') : null;
+    if(a){
+      var h = a.getAttribute('href');
+      if(h && document.getElementById('sec-' + h.slice(1))){
+        ev.preventDefault();
+        history.replaceState(null, '', h);
+        openHomeTab(h);
+      }
+    }
+  });
+})();
+</script>
 </body>
     </html>
