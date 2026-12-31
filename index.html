@@ -1969,17 +1969,14 @@ document.addEventListener('click', function(ev){
 
   window.addScore = function(pts){
     var p = Number(pts);
-    if(isNaN(p) || p <= 0){ if(p === 0) _origAdd(0); return; }
-    // 1. Chan bom diem lon qua Console F12 (toi da 60 diem / 1 lan nop de)
-    if(p > 60){ console.warn('[AntiCheat] Blocked abnormal score:', p); return; }
-    // 2. Chan auto-click lien tuc duoi 2.2 giay
+    if(isNaN(p) || p <= 0){ _origAdd(0); return; }
+    if(p > 60){ console.warn('[AntiCheat] Chan bom diem bat thuong:', p); return; }
     var now = Date.now();
     if(now - _lastTs < 2200) return;
     _lastTs = now;
-    // 3. Gioi han tran 500 diem / ngay / hoc sinh de dam bao cong bang Dua Top
     var dk = getTodayKey();
     var earnedToday = parseInt(localStorage.getItem(dk) || '0', 10);
-    if(earnedToday >= DAILY_CAP) return;
+    if(earnedToday >= DAILY_CAP){ _origAdd(0); return; }
     var allowed = Math.min(p, DAILY_CAP - earnedToday);
     localStorage.setItem(dk, String(earnedToday + allowed));
     _origAdd(allowed);

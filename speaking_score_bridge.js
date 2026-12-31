@@ -23,6 +23,7 @@
     var s = parseFloat(score10) || 0;
     if(s < 6.0) return 0;
     var bonus = s >= 8.0 ? 5 : 2;
+    var now = Date.now(); if(window._spLastTs && now - window._spLastTs < 2500) return 0; window._spLastTs = now;
     try{
       var curTot = parseInt(localStorage.getItem('tath365_score') || '0', 10) + bonus;
       localStorage.setItem('tath365_score', String(curTot));
