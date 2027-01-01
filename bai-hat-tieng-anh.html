@@ -512,8 +512,8 @@ function spkLine(txt, rate){ playNativeTTS(txt, rate); }
   var listEl = document.getElementById('song-list');
   if(listEl){
     listEl.innerHTML = SONGS.map(function(s, i){
-      var thumb = s.yt
-        ? '<img src="https://ytimg.com' + s.yt + '/mqdefault.jpg" alt="' + s.title + '" loading="lazy"><span class="song-badge" style="background:#dc2626;">🎬 Video 3D</span>'
+            var thumb = s.yt
+        ? '<img src="https://ytimg.com' + s.yt + '/mqdefault.jpg" alt="' + s.title + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';"><span style="display:none;font-size:44px;">' + s.emo + '</span><span class="song-badge" style="background:#dc2626;">🎬 Video 3D</span>'
         : '<span style="font-size:42px;">' + s.emo + '</span><span class="song-badge" style="background:#7c3aed;">🎹 Karaoke</span>';
       return '<div class="song-card" data-idx="' + i + '">' +
         '<div class="song-thumb">' + thumb + '</div>' +
