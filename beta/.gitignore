@@ -1,0 +1,7 @@
+# Local Windows helper scripts (not needed on live website)
+*.bat
+*.ps1
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
