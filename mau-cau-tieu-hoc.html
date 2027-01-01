@@ -93,7 +93,11 @@
 <meta property="og:site_name" content="Tiếng Anh Tiểu Học 365">
 
 <!-- SEO META END -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2027">
+<link rel="stylesheet" href="kids_v4_enhance.css?v=4">
 </head>
     <body class="page-mau-cau-tieu-hoc">
 <!-- TOP NAV V3 START -->
@@ -200,6 +204,7 @@ function setActiveUser(name){
   }
   renderProfileBar();
   if(typeof renderBadges === 'function') renderBadges();
+  if(window.KidsV4){ window.KidsV4.refreshDailyQuests(); window.KidsV4.refreshProfileBadges(); }
 }
 function renderProfileBar(){
   const bar = document.getElementById('prof-bar');
@@ -476,7 +481,10 @@ function setG(g, el) {
 }
 
 function escHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function normalizeOrdStr(str) {
+  return String(str || "").replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
 function renderList() {
@@ -550,11 +558,18 @@ function checkGame(el) {
     document.getElementById('tot-sc').textContent = totalScore;
     document.getElementById('tot-sc-ord').textContent = totalScore;
     el.classList.add('ok');
+    let comboTxt = '';
+    if (window.KidsV4) {
+      const st = window.KidsV4.onCorrect({ type: 'game', pts: 10 });
+      if (st >= 5) comboTxt = ' ⚡ Combo x' + st + '!';
+      else if (st >= 3) comboTxt = ' 🔥 Combo x' + st + '!';
+    }
     document.getElementById('gm-fb').style.color = "#16a34a";
-    document.getElementById('gm-fb').textContent = '🎉 Tuyệt vời! Cặp chuẩn: "' + gmCur[0] + '" ➔ "' + gmCur[3] + '"';
+    document.getElementById('gm-fb').textContent = '🎉 Chính xác! +10 điểm' + comboTxt + ' — "' + gmCur[0] + '" ➔ "' + gmCur[3] + '"';
     celebrate(); spk(randPraise() + "  " + gmAns, 0.92);
   } else {
     el.classList.add('bad');
+    if (window.KidsV4) window.KidsV4.onWrong();
     document.getElementById('gm-fb').style.color = "#dc2626";
     document.getElementById('gm-fb').textContent = "❌ Chưa khớp rồi, bé đọc kỹ nghĩa tiếng Việt và chọn lại nhé!";
     spk("Try again!", 0.95);
@@ -589,9 +604,14 @@ function nextOrdQ() {
   ordLast = ordTarget.en;
 
   const raw = ordTarget.en.trim();
-  ordPunct = raw.endsWith('?') ? '?' : '.';
-  const clean = raw.replace(/[.?!]+$/, '');
-  const origWords = clean.split(' ');
+  const pMatch = raw.match(/([.!?]+)$/);
+  ordPunct = pMatch ? pMatch[1] : '.';
+  const cleanBody = raw.replace(/[.!?]+$/g, '');
+  const origWords = cleanBody
+    .replace(/,/g, ' ')
+    .split(/\s+/)
+    .map(w => w.replace(/[.,!?]/g, '').trim())
+    .filter(Boolean);
   ordWords = shuf(origWords);
   if (ordWords.join(' ') === origWords.join(' ') && ordWords.length > 1) ordWords.reverse();
   ordPicked = [];
@@ -602,31 +622,51 @@ function nextOrdQ() {
   renderOrd();
 }
 
-function renderOrd() {
+function renderOrd(state) {
   const sBox = document.getElementById('ord-slots');
   const tBox = document.getElementById('ord-tiles');
-  sBox.innerHTML = ordPicked.map((wIdx, pos) => '<button class="w-chip placed" onclick="unpickOrd(' + pos + ')">' + ordWords[wIdx] + '</button>').join('') + '<span class="end-punc">' + ordPunct + '</span>';
-  tBox.innerHTML = ordWords.map((w, idx) => '<button class="w-chip ' + (ordPicked.includes(idx)?'used':'') + '" onclick="pickOrd(' + idx + ')">' + w + '</button>').join('');
+  sBox.classList.remove('ord-ok', 'ord-bad');
+  if (state === 'ok') sBox.classList.add('ord-ok');
+  else if (state === 'bad') sBox.classList.add('ord-bad');
+  const placedHtml = ordPicked.length
+    ? ordPicked.map((wIdx, pos) => '<button type="button" class="w-chip placed" onclick="unpickOrd(' + pos + ')">' + escHtml(ordWords[wIdx]) + '</button>').join('')
+    : '<span class="ord-placeholder-hint">Chạm các thẻ từ bên dưới để xếp câu...</span>';
+  sBox.innerHTML = placedHtml + '<span class="end-punc" aria-hidden="true">' + ordPunct + '</span>';
+  tBox.innerHTML = ordWords.map((w, idx) => {
+    const isUsed = ordPicked.includes(idx);
+    return '<button type="button" class="w-chip ' + (isUsed ? 'used' : '') + '"' + (isUsed ? ' disabled aria-hidden="true"' : '') + ' onclick="pickOrd(' + idx + ')">' + escHtml(w) + '</button>';
+  }).join('');
 }
 
 function pickOrd(idx) {
   if (ordDone || ordPicked.includes(idx)) return;
   ordPicked.push(idx);
-  renderOrd();
   if (ordPicked.length === ordWords.length) {
-    const built = ordPicked.map(i => ordWords[i]).join(' ') + ordPunct;
-    if (built === ordTarget.en.trim()) {
+    const builtNorm = normalizeOrdStr(ordPicked.map(i => ordWords[i]).join(' '));
+    const targetNorm = normalizeOrdStr(ordTarget.en);
+    if (builtNorm === targetNorm) {
       ordDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore); syncCloudScore(10);
       document.getElementById('tot-sc').textContent = totalScore;
       document.getElementById('tot-sc-ord').textContent = totalScore;
+      renderOrd('ok');
+      let comboTxt = '';
+      if (window.KidsV4) {
+        const st = window.KidsV4.onCorrect({ type: 'ord', pts: 10 });
+        if (st >= 5) comboTxt = ' ⚡ Combo x' + st + '!';
+        else if (st >= 3) comboTxt = ' 🔥 Combo x' + st + '!';
+      }
       document.getElementById('ord-fb').style.color = "#16a34a";
-      document.getElementById('ord-fb').textContent = '🎉 Tuyệt vời! Câu hoàn chỉnh: "' + ordTarget.en + '"';
+      document.getElementById('ord-fb').textContent = '🎉 Chính xác! +10 điểm' + comboTxt + ' — "' + ordTarget.en + '"';
       celebrate(); spk(randPraise() + "  " + ordTarget.en, 0.92);
     } else {
+      renderOrd('bad');
+      if (window.KidsV4) window.KidsV4.onWrong();
       document.getElementById('ord-fb').style.color = "#dc2626";
-      document.getElementById('ord-fb').textContent = "❌ Thứ tự từ chưa đúng rồi, bé chạm vào từ để xếp lại nhé!";
+      document.getElementById('ord-fb').textContent = "❌ Thứ tự từ chưa đúng rồi, bé chạm vào từ đã xếp để đổi vị trí nhé!";
       spk("Try again!", 0.95);
     }
+  } else {
+    renderOrd();
   }
 }
 
@@ -716,5 +756,6 @@ window.speakSampleSentence = function(btn, rate){
 };
 </script>
 <div class="footer-legal-links"><a href="gioi-thieu.html">ℹ️ Giới thiệu</a> • <a href="chinh-sach-bao-mat.html">🔒 Chính sách bảo mật</a> • <a href="lien-he.html">📩 Liên hệ BQT</a></div>
+<script src="kids_v4_enhance.js?v=4" defer></script>
 </body>
     </html>

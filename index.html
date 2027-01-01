@@ -191,7 +191,11 @@
     .top-nav .nav-row-sub a.v-card { flex-direction: column !important; text-align: center !important; justify-content: center !important; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2027">
+<link rel="stylesheet" href="kids_v4_enhance.css?v=4">
 </head>
     <body class="page-index">
 <!-- TOP NAV V3 START -->
@@ -297,6 +301,7 @@ function setActiveUser(name){
   }
   renderProfileBar();
   if(typeof renderBadges === 'function') renderBadges();
+  if(window.KidsV4){ window.KidsV4.refreshDailyQuests(); window.KidsV4.refreshProfileBadges(); }
 }
 function renderProfileBar(){
   const bar = document.getElementById('prof-bar');
@@ -689,8 +694,11 @@ function buildTest(off, title){
     ex4.push({u:it.unit, pr:'<div class="vis-card"><span class="vis-emo">' + it.emo + '</span><span class="vis-lbl">' + blankSen + '</span></div>', opts, ans:it.word, exp:'[' + it.unit + '] ' + it.word + ' (' + it.vi + ') - ' + it.sen});
   }
   for(let i = 14; i < 17; i++){
-    const it = pool[i % pool.length], raw = it.sen.trim(), punct = raw.endsWith('?') ? '?' : '.', clean = raw.replace(/[.?!]+$/, '');
-    const orig = clean.split(' '); let sc = fyShuf(orig);
+    const it = pool[i % pool.length], raw = it.sen.trim();
+    const pMatch = raw.match(/([.!?]+)$/), punct = pMatch ? pMatch[1] : '.';
+    const clean = raw.replace(/[.!?]+$/g, '');
+    const orig = clean.replace(/,/g, ' ').split(/\s+/).map(w => w.replace(/[.,!?]/g, '').trim()).filter(Boolean);
+    let sc = fyShuf(orig);
     if(sc.join(' ') === orig.join(' ') && sc.length > 1) sc.reverse();
     ex5.push({u:it.unit, emo:it.emo, vi:it.vi, words:sc, picked:[], punct, ans:raw, exp:'[' + it.unit + '] Câu đúng: ' + raw + ' (' + it.vi + ')'});
   }
@@ -714,12 +722,16 @@ function drawE3(qi, status=''){
 function pickE3(qi, idx){ const q = curTest.ex3[qi]; if(q.picked.includes(idx) || q.picked.length >= q.ans.length) return; q.picked.push(idx); uAns['e3_' + qi] = q.picked.map(x => q.letters[x]).join(''); drawE3(qi); }
 function rstE3(qi){ const q = curTest.ex3[qi]; q.picked = []; uAns['e3_' + qi] = ''; drawE3(qi); }
 
+function normSenV4(s){ return String(s || '').replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function drawE5(qi, status=''){
   const q = curTest.ex5[qi], sBox = document.getElementById('s_e5_' + qi), tBox = document.getElementById('t_e5_' + qi);
   if(!sBox || !tBox) return;
   sBox.className = 'e5-box ' + (status || '');
-  sBox.innerHTML = (q.picked.length ? q.picked.map((wIdx, pos) => '<button class="e5-chip placed" onclick="unpickE5(' + qi + ',' + pos + ')">' + q.words[wIdx] + '</button>').join('') : '<span style="color:#94a3b8;font-size:13.5px;">Chạm từng từ bên dưới để xếp vào đây...</span>') + '<strong style="font-size:20px;color:#dc2626;margin-left:4px;">' + q.punct + '</strong>';
-  tBox.innerHTML = q.words.map((w, idx) => '<button class="e5-chip ' + (q.picked.includes(idx) ? 'used' : '') + '" onclick="pickE5(' + qi + ',' + idx + ')">' + w + '</button>').join('');
+  sBox.innerHTML = (q.picked.length ? q.picked.map((wIdx, pos) => '<button type="button" class="e5-chip placed" onclick="unpickE5(' + qi + ',' + pos + ')">' + q.words[wIdx] + '</button>').join('') : '<span class="ord-placeholder-hint">Chạm từng từ bên dưới để xếp vào đây...</span>') + '<span class="end-punc" aria-hidden="true">' + q.punct + '</span>';
+  tBox.innerHTML = q.words.map((w, idx) => {
+    const isUsed = q.picked.includes(idx);
+    return '<button type="button" class="e5-chip ' + (isUsed ? 'used' : '') + '"' + (isUsed ? ' disabled aria-hidden="true"' : '') + ' onclick="pickE5(' + qi + ',' + idx + ')">' + w + '</button>';
+  }).join('');
 }
 function pickE5(qi, idx){ const q = curTest.ex5[qi]; if(q.picked.includes(idx)) return; q.picked.push(idx); uAns['e5_' + qi] = q.picked.map(i => q.words[i]).join(' ') + q.punct; drawE5(qi); }
 function unpickE5(qi, pos){ const q = curTest.ex5[qi]; q.picked.splice(pos, 1); uAns['e5_' + qi] = q.picked.length ? (q.picked.map(i => q.words[i]).join(' ') + q.punct) : ''; drawE5(qi); }
@@ -734,7 +746,8 @@ function grade(){
   ['ex1','ex2','ex3','ex4','ex5'].forEach((k, ki) => {
     const p = 'e' + (ki + 1);
     curTest[k].forEach((q, i) => {
-      tot++; const id = p + '_' + i, good = (uAns[id] || '').toLowerCase() === q.ans.toLowerCase();
+      tot++; const id = p + '_' + i;
+      const good = (p === 'e5') ? (normSenV4(uAns[id]) === normSenV4(q.ans)) : ((uAns[id] || '').toLowerCase() === q.ans.toLowerCase());
       if(good) ok++;
       document.querySelectorAll('#b_' + id + ' .opt').forEach(b => { if(b.textContent.includes(q.ans)) b.classList.add('ok'); else if(b.classList.contains('sel') && !good) b.classList.add('bad'); });
       if(p === 'e3') drawE3(i, good ? 'ok' : 'bad');
@@ -743,6 +756,11 @@ function grade(){
     });
   });
   addScore(ok * 5); if(typeof submitScoreToTeacherSheet === "function") submitScoreToTeacherSheet(ok, tot); const sb = document.getElementById('sbox'); sb.style.display = 'block';
+  if(window.KidsV4){
+    if(ok > 0) window.KidsV4.onCorrect({ type: 'exam', pts: ok * 5, msg: ok === tot ? '🏆 Siêu sao tiếng Anh! Bé đạt 10/10 tuyệt đối!' : '🌟 Bé hoàn thành đề thi rất chăm chỉ! +' + (ok * 5) + ' điểm!' });
+    else window.KidsV4.onWrong('Cố lên bé ơi! Xem giải thích màu xanh rồi làm đề tiếp theo nhé! 💪');
+  }
+  if(ok / tot >= 0.6) playFx(true);
   document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + (ok*5) + ' điểm tích lũy)!';
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
@@ -789,8 +807,24 @@ function nextSq(){
 }
 function pickSq(w, el){
   if(sqDone) return;
-  if(w === sqTarget.word){ sqDone = true; addScore(10); el.classList.add('ok'); document.getElementById('sq-fb').style.color = "#16a34a"; document.getElementById('sq-fb').textContent = '🎉 Chính xác! "' + sqTarget.word.toUpperCase() + '" (' + sqTarget.vi + ')'; playFx(true); spk(randPraise() + ", " + sqTarget.word, 0.96, 1.22); }
-  else{ el.classList.add('bad'); document.getElementById('sq-fb').style.color = "#dc2626"; document.getElementById('sq-fb').textContent = "❌ Chưa đúng, bé nghe lại nhé!"; playFx(false); spk("Try again!", 0.95, 1.0); }
+  if(w === sqTarget.word){
+    sqDone = true; addScore(10); el.classList.add('ok');
+    let cTxt = '';
+    if(window.KidsV4){
+      const st = window.KidsV4.onCorrect({ type: 'game', pts: 10 });
+      if(st >= 5) cTxt = ' ⚡ Combo x' + st + '!';
+      else if(st >= 3) cTxt = ' 🔥 Combo x' + st + '!';
+    }
+    document.getElementById('sq-fb').style.color = "#16a34a";
+    document.getElementById('sq-fb').textContent = '🎉 Chính xác! +10 điểm' + cTxt + ' — "' + sqTarget.word.toUpperCase() + '" (' + sqTarget.vi + ')';
+    playFx(true); spk(randPraise() + ", " + sqTarget.word, 0.96, 1.22);
+  } else {
+    el.classList.add('bad');
+    if(window.KidsV4) window.KidsV4.onWrong();
+    document.getElementById('sq-fb').style.color = "#dc2626";
+    document.getElementById('sq-fb').textContent = "❌ Chưa đúng, bé nghe lại nhé!";
+    playFx(false); spk("Try again!", 0.95, 1.0);
+  }
 }
 
 let mmCards = [], mmOpen = [], mmMatched = 0;
@@ -820,9 +854,10 @@ function flipMm(i){
     const [a, b] = mmOpen;
     if(mmCards[a].word === mmCards[b].word){
       mmCards[a].done = mmCards[b].done = true; mmOpen = []; mmMatched++; addScore(10); drawMm();
+      if(window.KidsV4) window.KidsV4.onCorrect({ type: 'vocab', pts: 10 });
       if(mmMatched === 6){ document.getElementById('mm-fb').textContent = "🎉 Tuyệt vời! Bé đã nối đúng toàn bộ 6 cặp từ!"; playFx(true); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
       else{ miniFirework(); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
-    }else{ setTimeout(() => { mmOpen = []; drawMm(); }, 750); }
+    }else{ if(window.KidsV4) window.KidsV4.onWrong(); setTimeout(() => { mmOpen = []; drawMm(); }, 750); }
   }
 }
 
@@ -849,8 +884,23 @@ function pickPuz(i){
   const w = getPuzTarget(); if(pPick.includes(i) || pPick.length >= w.length) return;
   pPick.push(i); const f = pPick.map(x => pScram[x]).join('');
   if(f.length === w.length){
-    if(f === w){ addScore(10); document.getElementById('p-fb').style.color = "#16a34a"; document.getElementById('p-fb').textContent = '🎉 Tuyệt vời! "' + curPuz.word.toUpperCase() + '" (' + curPuz.sen + ')'; drawPuz(true); playFx(true); spk(randPraise() + ", " + curPuz.word, 0.96, 1.22); }
-    else{ document.getElementById('p-fb').style.color = "#dc2626"; document.getElementById('p-fb').textContent = "❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!"; drawPuz(false); playFx(false); spk("Try again!", 0.95, 1.0); }
+    if(f === w){
+      addScore(10);
+      let cTxt = '';
+      if(window.KidsV4){
+        const st = window.KidsV4.onCorrect({ type: 'puz', pts: 10 });
+        if(st >= 5) cTxt = ' ⚡ Combo x' + st + '!';
+        else if(st >= 3) cTxt = ' 🔥 Combo x' + st + '!';
+      }
+      document.getElementById('p-fb').style.color = "#16a34a";
+      document.getElementById('p-fb').textContent = '🎉 Chính xác! +10 điểm' + cTxt + ' — "' + curPuz.word.toUpperCase() + '" (' + curPuz.sen + ')';
+      drawPuz(true); playFx(true); spk(randPraise() + ", " + curPuz.word, 0.96, 1.22);
+    } else {
+      if(window.KidsV4) window.KidsV4.onWrong();
+      document.getElementById('p-fb').style.color = "#dc2626";
+      document.getElementById('p-fb').textContent = "❌ Chưa đúng, bé bấm 'Xóa ghép lại' thử lại nhé!";
+      drawPuz(false); playFx(false); spk("Try again!", 0.95, 1.0);
+    }
   }else drawPuz(false);
 }
 function rstPuz(){ pPick = []; document.getElementById('p-fb').textContent = ""; drawPuz(false); }
@@ -879,7 +929,8 @@ async function loadCloudBoard(){
           const medal = idx === 0 ? '🥇 Top 1' : (idx === 1 ? '🥈 Top 2' : (idx === 2 ? '🥉 Top 3' : '#' + (idx+1)));
           const isMe = curU && p.name.toLowerCase() === curU.name.toLowerCase();
           const bg = isMe ? 'background:#dcfce7;font-weight:bold;color:#15803d;' : (idx < 3 ? 'background:#fefce8;font-weight:bold;' : '');
-          return '<tr style="' + bg + '"><td style="padding:8px;border:1px solid #fde047;">' + medal + '</td><td style="padding:8px;border:1px solid #fde047;text-align:left;">' + p.name + (isMe ? ' ⭐' : '') + '</td><td style="padding:8px;border:1px solid #fde047;">Lớp ' + p.grade + '</td><td style="padding:8px;border:1px solid #fde047;"><strong>' + p.score + '</strong> đ</td></tr>';
+          const bdgHtml = window.KidsV4 ? window.KidsV4.renderBadgePillsHtml(Number(p.score) || 0, !isMe, 2) : '';
+          return '<tr style="' + bg + '"><td style="padding:8px;border:1px solid #fde047;">' + medal + '</td><td style="padding:8px;border:1px solid #fde047;text-align:left;">' + p.name + (isMe ? ' ⭐' : '') + bdgHtml + '</td><td style="padding:8px;border:1px solid #fde047;">Lớp ' + p.grade + '</td><td style="padding:8px;border:1px solid #fde047;"><strong>' + p.score + '</strong> đ</td></tr>';
         }).join('');
       }
       if(data.top3Prev && data.top3Prev.length > 0){
@@ -894,11 +945,23 @@ async function loadCloudBoard(){
   }
 }
 function renderBadges(){
-  const list = [{min:1500,emo:"🌱",name:"Mầm Non Tiếng Anh",desc:"Tích lũy từ 1.500 điểm"},{min:3000,emo:"🥉",name:"Ong Chăm Chỉ",desc:"Tích lũy từ 3.000 điểm"},{min:4500,emo:"🥈",name:"Hiệp Sĩ Từ Vựng",desc:"Tích lũy từ 4.500 điểm"},{min:6000,emo:"🥇",name:"Siêu Sao Tiểu Học",desc:"Tích lũy từ 6.000 điểm"},{min:7500,emo:"👑",name:"Quán Quân Toàn Quốc",desc:"Tích lũy từ 7.500 điểm"}];
-  document.getElementById('badge-list').innerHTML = list.map(b => '<div class="badge ' + (totalScore >= b.min ? 'unlocked' : '') + '"><div style="font-size:40px;">' + b.emo + '</div><div style="font-weight:bold;margin:4px 0;">' + b.name + '</div><div style="font-size:12px;">' + b.desc + '</div></div>').join('');
+  const badgeDefs = (window.KidsV4 && window.KidsV4.BADGES) ? window.KidsV4.BADGES : [
+    {id:"busy_bee",emo:"🐝",name:"Ong Chăm Chỉ",desc:"Tích lũy ≥ 30 điểm hoặc hoàn thành 1 ván học",check:sc=>sc>=30},
+    {id:"vocab_explorer",emo:"🧭",name:"Nhà Thám Hiểm Từ Vựng",desc:"Chơi ≥ 3 câu từ vựng hoặc đạt ≥ 100 điểm",check:sc=>sc>=100},
+    {id:"listening_champ",emo:"🎧",name:"Quán Quân Nghe Hiểu",desc:"Luyện nghe ≥ 5 lần hoặc đạt ≥ 200 điểm",check:sc=>sc>=200},
+    {id:"english_knight",emo:"🏅",name:"Hiệp Sĩ Tiếng Anh",desc:"Tích lũy từ 1.000 điểm",check:sc=>sc>=1000},
+    {id:"super_star",emo:"🥇",name:"Siêu Sao Tiểu Học",desc:"Tích lũy từ 3.000 điểm",check:sc=>sc>=3000},
+    {id:"national_champ",emo:"👑",name:"Quán Quân Toàn Quốc",desc:"Tích lũy từ 6.000 điểm",check:sc=>sc>=6000}
+  ];
+  const earnedIds = new Set((window.KidsV4 ? window.KidsV4.getEarnedBadges(totalScore) : badgeDefs.filter(b => b.check(totalScore))).map(b => b.id));
+  document.getElementById('badge-list').innerHTML = badgeDefs.map(b => {
+    const unlocked = earnedIds.has(b.id);
+    return '<div class="badge ' + (unlocked ? 'unlocked' : '') + '"><div style="font-size:40px;">' + b.emo + '</div><div style="font-weight:900;margin:4px 0;color:#1e293b;">' + b.name + '</div><div style="font-size:12px;color:#475569;">' + b.desc + '</div><div style="margin-top:6px;font-size:11.5px;font-weight:800;color:' + (unlocked ? '#16a34a' : '#94a3b8') + ';">' + (unlocked ? '✅ Đã mở khóa' : '🔒 Chưa mở') + '</div></div>';
+  }).join('');
   const u = getActiveUser();
   const lbl = document.getElementById('cur-kid-lbl');
-  if(lbl) lbl.textContent = u ? (u.name + ' (Lớp ' + u.grade + ')') : 'Chưa đăng ký (Bấm nút xanh phía trên)';
+  const pillsHtml = window.KidsV4 ? window.KidsV4.renderBadgePillsHtml(totalScore, false) : '';
+  if(lbl) lbl.innerHTML = (u ? (u.name + ' (Lớp ' + u.grade + ')') : 'Chưa đăng ký (Bấm nút xanh phía trên)') + (pillsHtml ? ' ' + pillsHtml : '');
   if(u && document.getElementById('kid-name')) document.getElementById('kid-name').value = u.name;
   clearInterval(cdInterval);
   const tick = () => { const el = document.getElementById('cd-timer'); if(el) el.textContent = getDeadlineCountdown(); };
@@ -907,16 +970,32 @@ function renderBadges(){
 }
 function makeCert(){
   const name = (document.getElementById('kid-name').value || "Học Sinh Xuất Sắc").trim();
-  const c = document.createElement('canvas'); c.width = 800; c.height = 520; const ctx = c.getContext('2d');
-  ctx.fillStyle = "#fefce8"; ctx.fillRect(0, 0, 800, 520); ctx.strokeStyle = "#eab308"; ctx.lineWidth = 14; ctx.strokeRect(20, 20, 760, 480);
-  ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 34px Segoe UI"; ctx.textAlign = "center"; ctx.fillText("GIẤY KHEN THÀNH TÍCH TIẾNG ANH", 400, 95);
-  ctx.fillStyle = "#0f172a"; ctx.font = "22px Segoe UI"; ctx.fillText("Chúc mừng em:", 400, 155);
-  ctx.fillStyle = "#dc2626"; ctx.font = "bold 42px Segoe UI"; ctx.fillText(name.toUpperCase(), 400, 215);
-  ctx.fillStyle = "#15803d"; ctx.font = "bold 24px Segoe UI"; ctx.fillText('Đã đạt tổng thành tích: ' + totalScore + ' ĐIỂM', 400, 280);
-  ctx.fillStyle = "#334155"; ctx.font = "19px Segoe UI"; ctx.fillText('Chương trình Tiếng Anh Tiểu Học (' + curBook + ' - Lớp ' + curGrade + ')', 400, 330);
-  ctx.fillStyle = "#0284c7"; ctx.font = "bold 18px Segoe UI"; ctx.fillText("Học miễn phí mỗi ngày tại: tienganhtieuhoc365.com", 400, 435);
+  const earned = window.KidsV4 ? window.KidsV4.getEarnedBadges(totalScore) : [];
+  const badgeLine = earned.length
+    ? earned.slice(0, 3).map(b => b.emo + ' ' + b.name).join('   •   ')
+    : '🐝 Ong Chăm Chỉ (Mới bắt đầu)';
+  const c = document.createElement('canvas'); c.width = 860; c.height = 560; const ctx = c.getContext('2d');
+  ctx.fillStyle = "#fffbeb"; ctx.fillRect(0, 0, 860, 560);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 14; ctx.strokeRect(18, 18, 824, 524);
+  ctx.strokeStyle = "#1cb0f6"; ctx.lineWidth = 4; ctx.strokeRect(32, 32, 796, 496);
+  ctx.fillStyle = "#1e3a8a"; ctx.font = "900 34px Nunito, Segoe UI, sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("🏆 GIẤY KHEN THÀNH TÍCH TIẾNG ANH 🏆", 430, 96);
+  ctx.fillStyle = "#475569"; ctx.font = "700 22px Nunito, Segoe UI, sans-serif";
+  ctx.fillText("Chúc mừng em:", 430, 152);
+  ctx.fillStyle = "#dc2626"; ctx.font = "900 44px Nunito, Segoe UI, sans-serif";
+  ctx.fillText(name.toUpperCase(), 430, 214);
+  ctx.fillStyle = "#15803d"; ctx.font = "800 25px Nunito, Segoe UI, sans-serif";
+  ctx.fillText('Đã đạt tổng thành tích: ' + totalScore + ' ĐIỂM', 430, 272);
+  ctx.fillStyle = "#fef3c7"; ctx.fillRect(80, 298, 700, 62);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5; ctx.strokeRect(80, 298, 700, 62);
+  ctx.fillStyle = "#92400e"; ctx.font = "800 18px Nunito, Segoe UI, sans-serif";
+  ctx.fillText('🎖️ Danh hiệu: ' + badgeLine, 430, 336);
+  ctx.fillStyle = "#334155"; ctx.font = "700 19px Nunito, Segoe UI, sans-serif";
+  ctx.fillText('Chương trình Tiếng Anh Tiểu Học (' + curBook + ' - Lớp ' + curGrade + ')', 430, 412);
+  ctx.fillStyle = "#0284c7"; ctx.font = "800 18px Nunito, Segoe UI, sans-serif";
+  ctx.fillText("Học miễn phí mỗi ngày tại: tienganhtieuhoc365.com", 430, 476);
   const url = c.toDataURL("image/png");
-  document.getElementById('cert-preview').innerHTML = '<img src="' + url + '" style="max-width:100%;border-radius:12px;border:2px solid #cbd5e1;"><br><a href="' + url + '" download="BangKhen_' + name + '.png" class="spk" style="display:inline-block;margin-top:10px;text-decoration:none;">⬇️ Tải Ảnh Bằng Khen Về Máy</a>';
+  document.getElementById('cert-preview').innerHTML = '<img src="' + url + '" style="max-width:100%;border-radius:14px;border:2px solid #fbbf24;box-shadow:0 6px 18px rgba(0,0,0,0.12);"><br><a href="' + url + '" download="BangKhen_' + name + '.png" class="spk" style="display:inline-block;margin-top:10px;text-decoration:none;">⬇️ Tải Ảnh Bằng Khen Về Máy</a>';
 }
 
 function applyRoute(){
@@ -1983,5 +2062,6 @@ document.addEventListener('click', function(ev){
   };
 })();
 </script>
+<script src="kids_v4_enhance.js?v=4" defer></script>
 </body>
     </html>
