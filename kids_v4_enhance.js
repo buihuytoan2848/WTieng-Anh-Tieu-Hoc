@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TIENGANHTIEUHOC365.COM - KIDS V4 GAMIFICATION, MASCOT, DAILY QUESTS & BADGES
+   TIENGANHTIEUHOC365.COM - KIDS V5: COMPACT NAV, DAILY QUESTS, BADGES & PWA
    ========================================================================== */
 (function () {
   if (window.KidsV4) return;
@@ -21,10 +21,10 @@
   ];
 
   const TIP_LINES = [
-    "Chào bé! Mình là Cú Bông 🦉. Hoàn thành 3 Nhiệm Vụ Hôm Nay để mở Rương Quà +50 điểm nhé!",
-    "Mẹo hay: Bấm nút 🔊 Nghe mẫu nhiều lần sẽ giúp bé mở khóa huy hiệu Quán Quân Nghe Hiểu đó!",
+    "Chào bé! Mình là Cú Bông 🦉. Hoàn thành 3 Nhiệm Vụ Hôm Nay để mở Rương Quà +50⭐ nhé!",
+    "Mẹo hay: Bấm nút 🔊 Nghe mẫu hoặc Luyện Nói AI 5 lần sẽ mở khóa huy hiệu Quán Quân Nghe Hiểu!",
     "Trả lời đúng 3 câu liên tiếp sẽ kích hoạt chuỗi 🔥 Combo cực ngầu luôn!",
-    "Bé nhớ thử trò chơi 🧩 Xếp Câu và 🎧 Nghe Bắt Hình để thu thập thật nhiều điểm nhé!"
+    "Bố mẹ có thể bấm nút 📲 Cài App ở thanh trên để đưa ứng dụng ra màn hình chính iPad / điện thoại!"
   ];
 
   const CUTE_BADGES = [
@@ -33,7 +33,7 @@
       emo: "🐝",
       name: "Ong Chăm Chỉ",
       pillCls: "",
-      desc: "Tích lũy ≥ 30 điểm hoặc hoàn thành 1 ván học/trò chơi",
+      desc: "Tích lũy ≥ 30 điểm hoặc hoàn thành 1 đề thi / trò chơi",
       check: (sc, st) => sc >= 30 || st.games >= 1 || st.exams >= 1
     },
     {
@@ -49,7 +49,7 @@
       emo: "🎧",
       name: "Quán Quân Nghe Hiểu",
       pillCls: "blue",
-      desc: "Bấm luyện nghe ≥ 5 lần hoặc đạt ≥ 200 điểm",
+      desc: "Luyện nghe / đọc AI ≥ 5 lần hoặc đạt ≥ 200 điểm",
       check: (sc, st) => sc >= 200 || st.listens >= 5
     },
     {
@@ -102,7 +102,7 @@
   }
 
   function loadQuests() {
-    const def = { games: 0, listens: 0, points: 0, claimed: false };
+    const def = { examsOrOrd: 0, games: 0, listens: 0, points: 0, claimed: false };
     try {
       const raw = JSON.parse(localStorage.getItem(getQuestKey()) || "null");
       return raw ? Object.assign({}, def, raw) : def;
@@ -205,10 +205,335 @@
     '<circle cx="24" cy="19.5" r="2" fill="#78350f"/>' +
     "</svg>";
 
+  const IOS_SHARE_SVG =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;">' +
+    '<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+
+  const IOS_ADD_SVG =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;">' +
+    '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+
   let bubbleTimer = null;
   let comboCount = 0;
   let comboTimer = null;
+  let deferredInstallPrompt = null;
 
+  // =========================================================================
+  // 1. STREAMLINED SINGLE-ROW TOP NAVBAR + 3D CARD HUB DRAWER
+  // =========================================================================
+  function mountCompactNavbar() {
+    if (document.getElementById("kv4-compact-nav")) return;
+    const oldNav = document.querySelector(".top-nav");
+    if (!oldNav) return;
+
+    const isHome = document.body.classList.contains("page-index");
+    const homeHref = isHome ? "#exam" : "index.html#exam";
+    const bdgHref = isHome ? "#bdg" : "index.html#bdg";
+
+    const nav = document.createElement("nav");
+    nav.id = "kv4-compact-nav";
+    nav.setAttribute("aria-label", "Điều hướng chính");
+    nav.innerHTML =
+      '<a class="kv5-nav-btn" id="kv5-btn-exam" href="' + homeHref + '" style="--nb-bg:#0284c7;--nb-bd:#38bdf8;--nb-dark:#0369a1;">📝 Đề Thi</a>' +
+      '<button type="button" class="kv5-nav-btn" id="kv5-btn-hub" style="--nb-bg:#58cc02;--nb-bd:#86efac;--nb-dark:#46a302;">🎮 Trò Chơi &amp; Kho Học ▾</button>' +
+      '<a class="kv5-nav-btn" id="kv5-btn-speak" href="luyen-noi-ai.html" style="--nb-bg:#0f766e;--nb-bd:#2dd4bf;--nb-dark:#115e59;">🎙️ Luyện Nói AI</a>' +
+      '<a class="kv5-nav-btn" id="kv5-btn-bdg" href="' + bdgHref + '" style="--nb-bg:#d97706;--nb-bd:#fde047;--nb-dark:#b45309;">🏆 Bảng Vàng</a>' +
+      '<button type="button" class="kv5-nav-btn" id="kv5-btn-pwa" style="--nb-bg:#9333ea;--nb-bd:#e879f9;--nb-dark:#7e22ce;">📲 Cài App</button>';
+
+    const hubLinks = [
+      { emo: "🧩", name: "Xếp Câu", href: "mau-cau-tieu-hoc.html#ord", bg: "#f0fdf4", bd: "#58cc02", dark: "#46a302" },
+      { emo: "💬", name: "Ghép Hỏi Đáp", href: "mau-cau-tieu-hoc.html#game", bg: "#faf5ff", bd: "#ce82ff", dark: "#a855f7" },
+      { emo: "🎧", name: "Nghe Bắt Hình", href: isHome ? "#sq" : "index.html#sq", bg: "#fff7ed", bd: "#ff9600", dark: "#d97706" },
+      { emo: "🃏", name: "Nối Hình Từ", href: isHome ? "#mm" : "index.html#mm", bg: "#ecfeff", bd: "#06b6d4", dark: "#0891b2" },
+      { emo: "🔤", name: "Ghép Chữ", href: isHome ? "#puz" : "index.html#puz", bg: "#fefce8", bd: "#facc15", dark: "#ca8a04" },
+      { emo: "🎴", name: "Thẻ Từ Vựng", href: isHome ? "#fc" : "index.html#fc", bg: "#fdf2f8", bd: "#ec4899", dark: "#be185d" },
+      { emo: "📚", name: "Kho Từ Vựng", href: "tu-vung-tieu-hoc.html", bg: "#eff6ff", bd: "#1cb0f6", dark: "#1899d6" },
+      { emo: "🚀", name: "Từ Nâng Cao", href: "tu-vung-nang-cao.html", bg: "#f0fdf4", bd: "#22c55e", dark: "#15803d" },
+      { emo: "🎵", name: "Bài Hát", href: "bai-hat-tieng-anh.html", bg: "#fff1f2", bd: "#fb7185", dark: "#e11d48" },
+      { emo: "💡", name: "Bảng Mẫu Câu", href: "mau-cau-tieu-hoc.html#list", bg: "#eef2ff", bd: "#818cf8", dark: "#4f46e5" },
+      { emo: "🎙️", name: "Luyện Nói AI", href: "luyen-noi-ai.html", bg: "#f0fdfa", bd: "#14b8a6", dark: "#0f766e" },
+      { emo: "🏆", name: "Bảng Vàng", href: bdgHref, bg: "#fefce8", bd: "#f59e0b", dark: "#b45309" }
+    ];
+
+    const drawer = document.createElement("div");
+    drawer.id = "kv4-hub-drawer";
+    drawer.innerHTML =
+      '<div class="kv5-hub-inner">' +
+      '<div class="kv5-hub-head">' +
+      '<strong style="font-size:15px;color:#1e3a8a;">🌟 Chọn Nhanh Trò Chơi &amp; Kho Học Liệu</strong>' +
+      '<button type="button" id="kv5-hub-close" style="background:#f1f5f9;border:2px solid #cbd5e1;border-radius:10px;padding:4px 10px;font-weight:800;cursor:pointer;">✕ Đóng</button>' +
+      "</div>" +
+      '<div class="kv5-hub-grid">' +
+      hubLinks
+        .map(
+          (l) =>
+            '<a class="kv5-hub-card" href="' +
+            l.href +
+            '" style="--hc-bg:' +
+            l.bg +
+            ";--hc-bd:" +
+            l.bd +
+            ";--hc-dark:" +
+            l.dark +
+            ';"><span class="kv5-hub-emo">' +
+            l.emo +
+            "</span><span>" +
+            l.name +
+            "</span></a>"
+        )
+        .join("") +
+      "</div></div>";
+
+    oldNav.parentNode.insertBefore(nav, oldNav);
+    oldNav.parentNode.insertBefore(drawer, oldNav);
+    document.body.classList.add("kv5-nav-ready");
+
+    const hubBtn = document.getElementById("kv5-btn-hub");
+    const closeBtn = document.getElementById("kv5-hub-close");
+    if (hubBtn) {
+      hubBtn.addEventListener("click", function () {
+        const isOpen = drawer.classList.toggle("open");
+        hubBtn.innerHTML = isOpen ? "🎮 Trò Chơi &amp; Kho Học ▴" : "🎮 Trò Chơi &amp; Kho Học ▾";
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        drawer.classList.remove("open");
+        if (hubBtn) hubBtn.innerHTML = "🎮 Trò Chơi &amp; Kho Học ▾";
+      });
+    }
+    drawer.addEventListener("click", function (ev) {
+      const a = ev.target.closest("a.kv5-hub-card");
+      if (!a) return;
+      drawer.classList.remove("open");
+      if (hubBtn) hubBtn.innerHTML = "🎮 Trò Chơi &amp; Kho Học ▾";
+      const h = a.getAttribute("href") || "";
+      if (h.startsWith("#") && typeof window.applyRoute === "function") {
+        ev.preventDefault();
+        window.location.hash = h;
+        window.applyRoute();
+        const sec = document.getElementById("sec-" + h.slice(1));
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    nav.addEventListener("click", function (ev) {
+      const a = ev.target.closest("a.kv5-nav-btn");
+      if (!a) return;
+      const h = a.getAttribute("href") || "";
+      if (h.startsWith("#") && typeof window.applyRoute === "function") {
+        ev.preventDefault();
+        window.location.hash = h;
+        window.applyRoute();
+        const sec = document.getElementById("sec-" + h.slice(1));
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    const pwaNavBtn = document.getElementById("kv5-btn-pwa");
+    if (pwaNavBtn) {
+      pwaNavBtn.addEventListener("click", function () {
+        openInstallBanner(true);
+      });
+    }
+  }
+
+  // =========================================================================
+  // 2. PWA SERVICE WORKER & SMART INSTALL BANNER (ANDROID 1-TAP + IOS 2-STEP)
+  // =========================================================================
+  function isStandaloneMode() {
+    try {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isIOSDevice() {
+    const ua = navigator.userAgent || "";
+    const iOSUA = /iPad|iPhone|iPod/i.test(ua);
+    const iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    return iOSUA || iPadOS;
+  }
+
+  function isAndroidDevice() {
+    return /Android/i.test(navigator.userAgent || "");
+  }
+
+  function isBannerDismissed() {
+    try {
+      const ts = parseInt(localStorage.getItem("tath365_pwa_dismissed_v1") || "0", 10);
+      if (!ts) return false;
+      return Date.now() - ts < 7 * 86400 * 1000;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function dismissInstallBanner() {
+    try {
+      localStorage.setItem("tath365_pwa_dismissed_v1", String(Date.now()));
+    } catch (e) {}
+    const b = document.getElementById("kv4-pwa-banner");
+    if (b) b.classList.remove("show");
+  }
+
+  function getIconPath(name) {
+    // Support both root (/icon-192.png) and /beta/ preview paths cleanly
+    const isBetaPath = window.location.pathname.indexOf("/beta/") !== -1;
+    return (isBetaPath ? "/beta/" : "/") + name;
+  }
+
+  function ensurePwaBannerContainer() {
+    let box = document.getElementById("kv4-pwa-banner");
+    if (box) return box;
+    box = document.createElement("div");
+    box.id = "kv4-pwa-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cài ứng dụng ra màn hình chính");
+    const profBar = document.getElementById("prof-bar");
+    const wrap = document.querySelector(".wrap");
+    if (profBar && profBar.parentNode) {
+      profBar.parentNode.insertBefore(box, profBar.nextSibling);
+    } else if (wrap && wrap.parentNode) {
+      wrap.parentNode.insertBefore(box, wrap);
+    } else {
+      document.body.insertBefore(box, document.body.firstChild);
+    }
+    return box;
+  }
+
+  function renderPwaBanner(mode) {
+    const box = ensurePwaBannerContainer();
+    const iconUrl = getIconPath(mode === "ios" ? "apple-touch-icon.png" : "icon-192.png");
+
+    if (mode === "ios") {
+      box.innerHTML =
+        '<div class="kv5-pwa-card" data-pwa-mode="ios">' +
+        '<div class="kv5-pwa-left">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        "<div>" +
+        '<div class="kv5-pwa-title">📲 Cài App TA Tiểu Học Ra Màn Hình Chính (iPhone / iPad)</div>' +
+        '<div class="kv5-pwa-desc">Tạo biểu tượng App học tiếng Anh mỗi ngày chỉ với 2 chạm:</div>' +
+        '<div class="kv5-pwa-steps">' +
+        '<span class="kv5-pwa-step">1️⃣ Bấm biểu tượng <b>Chia sẻ</b> ' + IOS_SHARE_SVG + ' ở thanh dưới</span>' +
+        '<span class="kv5-pwa-step">2️⃣ Chọn <b>Thêm vào Màn hình chính</b> ' + IOS_ADD_SVG + "</span>" +
+        "</div></div></div>" +
+        '<div class="kv5-pwa-actions">' +
+        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
+        "</div></div>";
+    } else if (mode === "android-prompt") {
+      box.innerHTML =
+        '<div class="kv5-pwa-card" data-pwa-mode="android">' +
+        '<div class="kv5-pwa-left">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        "<div>" +
+        '<div class="kv5-pwa-title">📲 Cài App Tiếng Anh Tiểu Học 365 Ra Màn Hình Chính</div>' +
+        '<div class="kv5-pwa-desc">Mở siêu nhanh 1 chạm như ứng dụng, không tốn bộ nhớ máy!</div>' +
+        "</div></div>" +
+        '<div class="kv5-pwa-actions">' +
+        '<button type="button" class="kv5-pwa-install-btn" id="kv5-pwa-do-install">📲 Cài Đặt App Ngay (1 Chạm)</button>' +
+        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
+        "</div></div>";
+    } else {
+      // Fallback visual guide (Android/Desktop when beforeinstallprompt hasn't fired yet)
+      box.innerHTML =
+        '<div class="kv5-pwa-card" data-pwa-mode="guide">' +
+        '<div class="kv5-pwa-left">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        "<div>" +
+        '<div class="kv5-pwa-title">📲 Cài App Tiếng Anh Tiểu Học 365 Ra Màn Hình Chính</div>' +
+        '<div class="kv5-pwa-desc">Mở menu trình duyệt Chrome (biểu tượng <b>⋮</b> góc trên phải) ➔ chọn <b>Thêm vào Màn hình chính / Cài đặt ứng dụng</b>!</div>' +
+        "</div></div>" +
+        '<div class="kv5-pwa-actions">' +
+        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
+        "</div></div>";
+    }
+
+    box.classList.add("show");
+    const laterBtn = document.getElementById("kv5-pwa-later");
+    if (laterBtn) laterBtn.addEventListener("click", dismissInstallBanner);
+
+    const instBtn = document.getElementById("kv5-pwa-do-install");
+    if (instBtn) {
+      instBtn.addEventListener("click", async function () {
+        if (!deferredInstallPrompt) {
+          renderPwaBanner("guide");
+          return;
+        }
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            box.classList.remove("show");
+            showMascotMessage("🎉 Tuyệt quá! App Tiếng Anh Tiểu Học 365 đã được cài ra màn hình chính rồi!", false);
+          }
+          deferredInstallPrompt = null;
+        } catch (e) {}
+      });
+    }
+  }
+
+  function openInstallBanner(forceShow, explicitMode) {
+    if (isStandaloneMode() && !forceShow) return;
+    if (!forceShow && isBannerDismissed()) return;
+    if (explicitMode) {
+      renderPwaBanner(explicitMode);
+      return;
+    }
+    if (deferredInstallPrompt) {
+      renderPwaBanner("android-prompt");
+    } else if (isIOSDevice()) {
+      renderPwaBanner("ios");
+    } else if (isAndroidDevice() || forceShow) {
+      renderPwaBanner(deferredInstallPrompt ? "android-prompt" : "guide");
+    }
+  }
+
+  function initPWA() {
+    // Register Service Worker on http/https
+    if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+
+    // Listen for Chrome / Android native install prompt
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandaloneMode() && !isBannerDismissed()) {
+        renderPwaBanner("android-prompt");
+      }
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      const b = document.getElementById("kv4-pwa-banner");
+      if (b) b.classList.remove("show");
+    });
+
+    // Auto-show visual 2-step banner on iOS Safari (non-standalone) or compact guide on Android
+    if (!isStandaloneMode() && !isBannerDismissed()) {
+      if (isIOSDevice()) {
+        renderPwaBanner("ios");
+      } else if (isAndroidDevice()) {
+        // On Android, wait briefly for beforeinstallprompt; if not triggered, show crisp guide
+        setTimeout(function () {
+          if (!deferredInstallPrompt && !isBannerDismissed()) {
+            renderPwaBanner("guide");
+          }
+        }, 1200);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 3. MASCOT & COMBO ENGINE
+  // =========================================================================
   function ensureMascot() {
     if (document.getElementById("kv4-mascot-wrap")) return;
     const wrap = document.createElement("div");
@@ -312,35 +637,62 @@
     }
   }
 
-  // ---- Daily Quests UI ----
+  // =========================================================================
+  // 4. 3 DAILY QUESTS + TREASURE CHEST (+50⭐)
+  // =========================================================================
   function renderDailyQuests() {
     const box = document.getElementById("kv4-daily-quests");
     if (!box) return;
     const q = loadQuests();
+    const isHome = document.body.classList.contains("page-index");
     const items = [
-      { ico: "🧩", title: "Hoàn thành 3 câu trò chơi", cur: Math.min(q.games, 3), max: 3, color: "#58cc02" },
-      { ico: "🎧", title: "Luyện nghe mẫu 5 lần", cur: Math.min(q.listens, 5), max: 5, color: "#1cb0f6" },
-      { ico: "⭐", title: "Tích lũy 30 điểm hôm nay", cur: Math.min(q.points, 30), max: 30, color: "#ff9600" }
+      {
+        ico: "📝",
+        title: "Làm 1 đề thi / 3 câu Xếp Câu",
+        reward: "+20⭐",
+        href: isHome ? "#exam" : "mau-cau-tieu-hoc.html#ord",
+        cur: Math.min(q.examsOrOrd || 0, 3),
+        max: 3,
+        color: "#58cc02"
+      },
+      {
+        ico: "🎧",
+        title: "Thắng 2 ván Nghe Bắt Hình / Trò chơi",
+        reward: "+15⭐",
+        href: isHome ? "#sq" : "index.html#sq",
+        cur: Math.min(q.games || 0, 2),
+        max: 2,
+        color: "#1cb0f6"
+      },
+      {
+        ico: "🎙️",
+        title: "Luyện nghe / đọc 5 từ AI",
+        reward: "+15⭐",
+        href: "luyen-noi-ai.html",
+        cur: Math.min(q.listens || 0, 5),
+        max: 5,
+        color: "#ff9600"
+      }
     ];
     const doneCnt = items.filter((it) => it.cur >= it.max).length;
     const allDone = doneCnt === 3;
 
     let chestCls = "kv4-chest-btn";
-    let chestTxt = "Rương Quà +50đ<br><span style='font-size:11px;font-weight:700;'>Đạt " + doneCnt + "/3 nhiệm vụ</span>";
+    let chestTxt = "Rương Quà +50⭐<br><span style='font-size:11px;font-weight:700;'>Đạt " + doneCnt + "/3 nhiệm vụ</span>";
     if (q.claimed) {
       chestCls += " claimed";
-      chestTxt = "✅ Đã Mở Rương!<br><span style='font-size:11px;font-weight:700;'>+50đ hôm nay</span>";
+      chestTxt = "✅ Đã Mở Rương!<br><span style='font-size:11px;font-weight:700;'>+50⭐ hôm nay</span>";
     } else if (allDone) {
       chestCls += " ready";
-      chestTxt = "🎁 MỞ RƯƠNG!<br><span style='font-size:11px;font-weight:800;'>Nhận ngay +50đ</span>";
+      chestTxt = "🎁 MỞ RƯƠNG!<br><span style='font-size:11px;font-weight:800;'>Nhận ngay +50⭐</span>";
     }
 
     box.innerHTML =
       '<div class="kv4-dq-head">' +
-      '<div class="kv4-dq-title">🎯 3 Nhiệm Vụ Hôm Nay <span class="kv4-dq-count">' +
+      '<div class="kv4-dq-title">🎯 3 Nhiệm Vụ Hàng Ngày <span class="kv4-dq-count">' +
       doneCnt +
       "/3 hoàn thành</span></div>" +
-      '<div style="font-size:12px;font-weight:800;color:#b45309;">Hoàn thành cả 3 để mở Rương Quà!</div>' +
+      '<div style="font-size:12px;font-weight:800;color:#b45309;">Hoàn thành cả 3 để mở Rương Quà +50⭐!</div>' +
       "</div>" +
       '<div class="kv4-dq-body">' +
       '<div class="kv4-dq-list">' +
@@ -349,24 +701,31 @@
           const pct = Math.round((it.cur / it.max) * 100);
           const isD = it.cur >= it.max;
           return (
-            '<div class="kv4-q-item ' +
+            '<a class="kv4-q-item ' +
             (isD ? "done" : "") +
+            '" href="' +
+            it.href +
             '">' +
             '<div class="kv4-q-top"><span>' +
             it.ico +
             " " +
             it.title +
-            '</span><span style="color:' +
-            (isD ? "#16a34a" : "#475569") +
-            ';">' +
-            (isD ? "✅" : it.cur + "/" + it.max) +
+            '</span><span class="kv4-q-reward">' +
+            (isD ? "✅ Xong" : it.reward) +
             "</span></div>" +
-            '<div class="kv4-q-bar-bg"><div class="kv4-q-bar-fill" style="width:' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+            '<div class="kv4-q-bar-bg" style="flex:1;"><div class="kv4-q-bar-fill" style="width:' +
             pct +
             "%;background:" +
             it.color +
             ';"></div></div>' +
-            "</div>"
+            '<span style="font-size:11px;font-weight:900;color:' +
+            (isD ? "#16a34a" : "#64748b") +
+            ';">' +
+            it.cur +
+            "/" +
+            it.max +
+            "</span></div></a>"
           );
         })
         .join("") +
@@ -380,18 +739,33 @@
       "</span></button>" +
       "</div>";
 
+    box.querySelectorAll("a.kv4-q-item").forEach((a) => {
+      a.addEventListener("click", function (ev) {
+        const h = a.getAttribute("href") || "";
+        if (h.startsWith("#") && typeof window.applyRoute === "function") {
+          ev.preventDefault();
+          window.location.hash = h;
+          window.applyRoute();
+          const sec = document.getElementById("sec-" + h.slice(1));
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
     const chestBtn = document.getElementById("kv4-open-chest-btn");
     if (chestBtn) {
       chestBtn.addEventListener("click", function () {
         const curQ = loadQuests();
         const cDone =
-          (curQ.games >= 3 ? 1 : 0) + (curQ.listens >= 5 ? 1 : 0) + (curQ.points >= 30 ? 1 : 0);
+          ((curQ.examsOrOrd || 0) >= 3 ? 1 : 0) +
+          ((curQ.games || 0) >= 2 ? 1 : 0) +
+          ((curQ.listens || 0) >= 5 ? 1 : 0);
         if (curQ.claimed) {
           showMascotMessage("Bé đã mở Rương Quà hôm nay rồi! Ngày mai quay lại nhận rương mới nhé! 🎁", false);
           return;
         }
         if (cDone < 3) {
-          showMascotMessage("Cố lên bé ơi! Chỉ cần hoàn thành đủ 3/3 nhiệm vụ là mở được Rương Quà +50 điểm ngay! 🗝️", true);
+          showMascotMessage("Cố lên bé ơi! Chỉ cần hoàn thành đủ 3/3 nhiệm vụ là mở được Rương Quà +50⭐ ngay! 🗝️", true);
           return;
         }
         curQ.claimed = true;
@@ -399,15 +773,11 @@
         awardBonusPoints(50);
         burstSparkles(42);
         if (typeof window.playFx === "function") {
-          try {
-            window.playFx(true);
-          } catch (e) {}
+          try { window.playFx(true); } catch (e) {}
         } else if (typeof window.celebrate === "function") {
-          try {
-            window.celebrate();
-          } catch (e) {}
+          try { window.celebrate(); } catch (e) {}
         }
-        showMascotMessage("🎉 WOOHOO! Bé đã mở Rương Quà Thưởng nhận +50 ĐIỂM siêu to khổng lồ! 🎁🏆", false);
+        showMascotMessage("🎉 WOOHOO! Bé đã mở Rương Quà Thưởng nhận +50⭐ siêu to khổng lồ! 🎁🏆", false);
         renderDailyQuests();
         refreshProfileBadges();
       });
@@ -437,7 +807,8 @@
     if (!wrap) return;
     const isHome = document.body.classList.contains("page-index");
     const isPatterns = document.body.classList.contains("page-mau-cau-tieu-hoc");
-    if (!isHome && !isPatterns) return;
+    const isSpeak = document.body.classList.contains("page-luyen-noi-ai");
+    if (!isHome && !isPatterns && !isSpeak) return;
 
     const el = document.createElement("section");
     el.id = "kv4-daily-quests";
@@ -446,7 +817,9 @@
     renderDailyQuests();
   }
 
-  // ---- Illustrated Game Mode Showcase Cards (on Home page) ----
+  // =========================================================================
+  // 5. ILLUSTRATED 3D GAME MODE SHOWCASE CARDS (HOME PAGE)
+  // =========================================================================
   function mountModeCards() {
     if (!document.body.classList.contains("page-index")) return;
     if (document.getElementById("kv4-mode-cards")) return;
@@ -602,6 +975,7 @@
         if (document.getElementById("sec-" + key)) {
           ev.preventDefault();
           window.location.hash = href;
+          if (typeof window.applyRoute === "function") window.applyRoute();
           highlightActiveModeCard(key);
           const target = document.getElementById("sec-" + key);
           if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -649,6 +1023,7 @@
     renderBadgePillsHtml: renderBadgePillsHtml,
     refreshDailyQuests: renderDailyQuests,
     refreshProfileBadges: refreshProfileBadges,
+    openInstallBanner: openInstallBanner,
     praise: function (customMsg) {
       const line = customMsg || PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)];
       showMascotMessage(line, false);
@@ -661,21 +1036,23 @@
       const inc = typeof amount === "number" ? amount : 1;
       const q = loadQuests();
       const st = loadStats();
-      if (kind === "game") {
-        q.games += inc;
-        st.games += inc;
-      } else if (kind === "vocab") {
-        q.games += inc;
+      if (kind === "exam") {
+        q.examsOrOrd = Math.max(q.examsOrOrd || 0, 3);
+        q.games = (q.games || 0) + 1;
+        st.exams += inc;
+      } else if (kind === "ord" || kind === "vocab") {
+        q.examsOrOrd = (q.examsOrOrd || 0) + inc;
+        q.games = (q.games || 0) + inc;
         st.games += inc;
         st.vocab += inc;
-      } else if (kind === "listen") {
-        q.listens += inc;
+      } else if (kind === "game") {
+        q.games = (q.games || 0) + inc;
+        st.games += inc;
+      } else if (kind === "listen" || kind === "speak") {
+        q.listens = (q.listens || 0) + inc;
         st.listens += inc;
       } else if (kind === "points") {
-        q.points += inc;
-      } else if (kind === "exam") {
-        q.games += inc;
-        st.exams += inc;
+        q.points = (q.points || 0) + inc;
       }
       saveQuests(q);
       saveStats(st);
@@ -692,10 +1069,12 @@
       }
       showComboBadge(comboCount);
 
-      if (o.type === "vocab" || o.type === "ord" || o.type === "puz") {
-        this.recordQuest("vocab", 1);
-      } else if (o.type === "exam") {
+      if (o.type === "exam") {
         this.recordQuest("exam", 1);
+      } else if (o.type === "ord" || o.type === "vocab" || o.type === "puz") {
+        this.recordQuest("ord", 1);
+      } else if (o.type === "speak") {
+        this.recordQuest("speak", 1);
       } else {
         this.recordQuest("game", 1);
       }
@@ -724,11 +1103,10 @@
     }
   };
 
-  // ---- Hook speech synthesis for Listen Daily Quest ----
   function hookSpeechForQuests() {
     if (typeof window.spk === "function" && !window.spk._kv4Wrapped) {
       const origSpk = window.spk;
-      const wrapped = function (t, r, p) {
+      const wrapped = function (t) {
         try {
           if (t && !/^try again/i.test(String(t).trim())) {
             window.KidsV4.recordQuest("listen", 1);
@@ -742,6 +1120,8 @@
   }
 
   function initAll() {
+    mountCompactNavbar();
+    initPWA();
     mountDailyQuests();
     mountModeCards();
     ensureMascot();
@@ -750,7 +1130,6 @@
     setTimeout(hookSpeechForQuests, 500);
     setTimeout(refreshProfileBadges, 250);
 
-    // Friendly greeting on first visit of session
     try {
       if (!sessionStorage.getItem("kv4_greeted")) {
         sessionStorage.setItem("kv4_greeted", "1");

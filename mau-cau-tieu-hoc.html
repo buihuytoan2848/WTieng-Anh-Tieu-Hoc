@@ -93,11 +93,18 @@
 <meta property="og:site_name" content="Tiếng Anh Tiểu Học 365">
 
 <!-- SEO META END -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TA Tiểu Học">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2027">
-<link rel="stylesheet" href="kids_v4_enhance.css?v=4">
+<link rel="stylesheet" href="kids_v4_enhance.css?v=5">
 </head>
     <body class="page-mau-cau-tieu-hoc">
 <!-- TOP NAV V3 START -->
@@ -224,7 +231,10 @@ function openRegModal(allowClose){
   document.getElementById('reg-close-btn').style.display = allowClose ? 'inline-flex' : 'none';
   document.getElementById('reg-modal').style.display = 'flex';
 }
-function closeRegModal(){ document.getElementById('reg-modal').style.display = 'none'; }
+function closeRegModal(){
+  document.getElementById('reg-modal').style.display = 'none';
+  try{ sessionStorage.setItem('tath365_reg_dismissed', '1'); }catch(e){}
+}
 function callCloudJSONP(params){
   return new Promise((resolve, reject) => {
     const cbName = '_tathCb_' + Date.now() + '_' + Math.floor(Math.random()*10000);
@@ -313,7 +323,7 @@ window.addEventListener('DOMContentLoaded', function(){
     localStorage.setItem('tath365_score', totalScore);
     document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(e => e.textContent = totalScore);
   }else{
-    setTimeout(() => openRegModal(true), 600);
+    try{ if(!sessionStorage.getItem('tath365_reg_dismissed')) setTimeout(() => openRegModal(true), 600); }catch(e){}
   }
   renderProfileBar();
 });
@@ -756,6 +766,6 @@ window.speakSampleSentence = function(btn, rate){
 };
 </script>
 <div class="footer-legal-links"><a href="gioi-thieu.html">ℹ️ Giới thiệu</a> • <a href="chinh-sach-bao-mat.html">🔒 Chính sách bảo mật</a> • <a href="lien-he.html">📩 Liên hệ BQT</a></div>
-<script src="kids_v4_enhance.js?v=4" defer></script>
+<script src="kids_v4_enhance.js?v=5" defer></script>
 </body>
     </html>

@@ -191,11 +191,18 @@
     .top-nav .nav-row-sub a.v-card { flex-direction: column !important; text-align: center !important; justify-content: center !important; }
   }
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TA Tiểu Học">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2027">
-<link rel="stylesheet" href="kids_v4_enhance.css?v=4">
+<link rel="stylesheet" href="kids_v4_enhance.css?v=5">
 </head>
     <body class="page-index">
 <!-- TOP NAV V3 START -->
@@ -309,7 +316,7 @@ function renderProfileBar(){
   const list = getProfiles();
   const cur = getActiveUser();
   if(!list.length){
-    bar.innerHTML = '<span>🎁 <b>Đua Top Tháng (Chốt 21:00 ngày 27):</b> Bé chưa đăng ký tên!</span><button class="prof-add" onclick="openRegModal(true)">✍️ Nhập Tên Bé Để Tích Điểm</button>';
+    bar.innerHTML = '<span>🎁 <b>Đua Top Tháng (Chốt 21:00 ngày 27):</b> Bé chưa đăng ký tên!</span><button class="prof-add" onclick="openRegModal(true)">✍️ Nhập Tên Bé Để Tích Điểm</button><button id="btn-teacher-assign" type="button" onclick="openTeacherModal()" style="background:#0f766e;color:#fff;border:none;padding:5px 11px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:4px;">👩‍🏫 Giao Bài</button>';
     return;
   }
   const chips = list.map(u => '<button class="prof-chip ' + (cur && cur.name === u.name ? 'active' : '') + '" data-uname="' + u.name.replace(/"/g,'&quot;') + '" onclick="setActiveUser(this.dataset.uname)">👤 ' + u.name + ' (' + (u.score||0) + 'đ)</button>').join('');
@@ -321,7 +328,10 @@ function openRegModal(allowClose){
   document.getElementById('reg-close-btn').style.display = allowClose ? 'inline-flex' : 'none';
   document.getElementById('reg-modal').style.display = 'flex';
 }
-function closeRegModal(){ document.getElementById('reg-modal').style.display = 'none'; }
+function closeRegModal(){
+  document.getElementById('reg-modal').style.display = 'none';
+  try{ sessionStorage.setItem('tath365_reg_dismissed', '1'); }catch(e){}
+}
 function callCloudJSONP(params){
   return new Promise((resolve, reject) => {
     const cbName = '_tathCb_' + Date.now() + '_' + Math.floor(Math.random()*10000);
@@ -410,7 +420,7 @@ window.addEventListener('DOMContentLoaded', function(){
     localStorage.setItem('tath365_score', totalScore);
     document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(e => e.textContent = totalScore);
   }else{
-    setTimeout(() => openRegModal(true), 600);
+    try{ if(!sessionStorage.getItem('tath365_reg_dismissed')) setTimeout(() => openRegModal(true), 600); }catch(e){}
   }
   renderProfileBar();
 });
@@ -526,6 +536,10 @@ function refreshTab(){
   if(s1Lbl) s1Lbl.style.display = (curTab === 'exam') ? 'block' : 'none';
   const hUi = document.getElementById('exam-hierarchy-ui');
   if(hUi) hUi.style.display = (curTab === 'exam') ? 'block' : 'none';
+  const bBar = document.getElementById('book-bar');
+  if(bBar) bBar.style.display = (curTab === 'bdg') ? 'none' : '';
+  const gBar = document.getElementById('grade-bar');
+  if(gBar) gBar.style.display = (curTab === 'bdg') ? 'none' : '';
     if(curTab === 'exam'){ if(typeof reloadCurrentExamSet === 'function') reloadCurrentExamSet(); else loadPreset(0, document.getElementById('m-p0')); }
   else if(curTab === 'fc') nextFc();
   else if(curTab === 'sq') nextSq();
@@ -2003,22 +2017,29 @@ document.addEventListener('click', function(ev){
 <div class="footer-legal-links"><a href="gioi-thieu.html">ℹ️ Giới thiệu</a> • <a href="chinh-sach-bao-mat.html">🔒 Chính sách bảo mật</a> • <a href="lien-he.html">📩 Liên hệ BQT</a></div>
 <script id="hash-router-v3">
 (function(){
-  function openHomeTab(tab){
-    var key = (tab || '').replace('#', '').trim();
+  function openHomeTab(tab, shouldScroll){
+    var key = (tab || '').replace('#', '').split('&')[0].split('?')[0].trim();
     if(!key) return;
     var sec = document.getElementById('sec-' + key);
     if(!sec) return;
-    document.querySelectorAll('.sec').forEach(function(el){ el.style.display = 'none'; });
-    sec.style.display = 'block';
-    document.querySelectorAll('.top-nav a.v-card').forEach(function(a){ a.classList.remove('act'); });
+    if(typeof applyRoute === 'function'){
+      applyRoute();
+    } else {
+      document.querySelectorAll('.sec').forEach(function(el){ el.style.display = 'none'; });
+      sec.style.display = 'block';
+    }
+    document.querySelectorAll('.top-nav a.v-card, #kv4-compact-nav a.kv5-nav-btn').forEach(function(a){ a.classList.remove('act'); });
     var navBtn = document.getElementById('nav-' + key);
     if(navBtn) navBtn.classList.add('act');
-    if(typeof go === 'function'){ try{ go(key); }catch(e){} }
-    else if(typeof showSec === 'function'){ try{ showSec(key); }catch(e){} }
+    var cBtn = document.getElementById('kv5-btn-' + key);
+    if(cBtn) cBtn.classList.add('act');
+    if(shouldScroll){
+      try{ sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){}
+    }
   }
-  window.addEventListener('hashchange', function(){ openHomeTab(window.location.hash); });
+  window.addEventListener('hashchange', function(){ openHomeTab(window.location.hash, false); });
   window.addEventListener('load', function(){
-    if(window.location.hash) setTimeout(function(){ openHomeTab(window.location.hash); }, 80);
+    if(window.location.hash) setTimeout(function(){ openHomeTab(window.location.hash, false); }, 80);
   });
   document.addEventListener('click', function(ev){
     var a = ev.target && ev.target.closest ? ev.target.closest('.top-nav a[href^="#"]') : null;
@@ -2026,8 +2047,8 @@ document.addEventListener('click', function(ev){
       var h = a.getAttribute('href');
       if(h && document.getElementById('sec-' + h.slice(1))){
         ev.preventDefault();
-        history.replaceState(null, '', h);
-        openHomeTab(h);
+        window.location.hash = h;
+        openHomeTab(h, true);
       }
     }
   });
@@ -2062,6 +2083,6 @@ document.addEventListener('click', function(ev){
   };
 })();
 </script>
-<script src="kids_v4_enhance.js?v=4" defer></script>
+<script src="kids_v4_enhance.js?v=5" defer></script>
 </body>
     </html>

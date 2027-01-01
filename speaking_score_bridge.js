@@ -68,7 +68,7 @@
       badge.textContent = '💪 Bé bấm Nghe mẫu rồi nói lại cho chuẩn nhé! (Đạt ≥ 6.0 sẽ được cộng điểm Đua Top)';
     }else{
       var pts = window.awardSpeakingPoints(val);
-      if(window.KidsV4 && pts > 0){ window.KidsV4.onCorrect({ type: 'game', pts: pts, msg: '🎙️ Phát âm chuẩn quá bé ơi! +' + pts + ' điểm Đua Top!' }); }
+      if(window.KidsV4 && pts > 0){ window.KidsV4.onCorrect({ type: 'speak', pts: pts, msg: '🎙️ Phát âm chuẩn quá bé ơi! +' + pts + ' điểm Đua Top!' }); }
       badge.style.background = '#dcfce7'; badge.style.color = '#166534'; badge.style.border = '1.5px solid #22c55e';
       badge.textContent = '🌟 Tuyệt vời! Bé được cộng +' + pts + ' điểm Đua Top vào hồ sơ!';
     }

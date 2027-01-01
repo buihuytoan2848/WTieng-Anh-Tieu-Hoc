@@ -1,0 +1,39 @@
+{
+  "name": "Tiếng Anh Tiểu Học 365",
+  "short_name": "TA Tiểu Học",
+  "description": "Ứng dụng học Tiếng Anh Tiểu Học Lớp 1–5 miễn phí: Đề thi 5 kỹ năng, Xếp Câu, Nghe Bắt Hình, Luyện Nói AI, Nhiệm Vụ Hàng Ngày & Bảng Vàng.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f9ff",
+  "theme_color": "#0ea5e9",
+  "lang": "vi",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

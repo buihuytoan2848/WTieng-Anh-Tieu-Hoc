@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TIENGANHTIEUHOC365.COM - KIDS UI/UX V4 & GAMIFICATION THEME
+   TIENGANHTIEUHOC365.COM - KIDS UI/UX V5, COMPACT NAV, GAMIFICATION & PWA
    Google Fonts: Nunito & Quicksand | Palette: #58cc02, #1cb0f6, #ff9600, #ce82ff
    ========================================================================== */
 
@@ -38,7 +38,238 @@ body {
   color: var(--kv4-text);
 }
 
-/* Vibrant playful header */
+/* ==========================================================================
+   STREAMLINED SINGLE-ROW COMPACT TOP NAVBAR (REPLACES 13-ITEM CLUTTER BAR)
+   ========================================================================== */
+body.kv5-nav-ready .top-nav {
+  display: none !important;
+}
+
+#kv4-compact-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9980;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  border-bottom: 3px solid #0ea5e9;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+}
+
+.kv5-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background: var(--nb-bg, #1e3a8a);
+  border: 2px solid var(--nb-bd, #38bdf8);
+  border-bottom: 4px solid var(--nb-dark, #0284c7);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  min-height: 38px;
+}
+
+.kv5-nav-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.kv5-nav-btn:active {
+  transform: translateY(1px);
+}
+
+.kv5-nav-btn.act {
+  box-shadow: 0 0 0 2.5px #facc15;
+}
+
+/* 3D Card Hub Drawer (opens cleanly when clicking "Trò Chơi & Học Liệu") */
+#kv4-hub-drawer {
+  display: none;
+  background: #ffffff;
+  border-bottom: 4px solid #1cb0f6;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+  padding: 14px 12px 16px;
+  position: relative;
+  z-index: 9975;
+}
+
+#kv4-hub-drawer.open {
+  display: block;
+}
+
+.kv5-hub-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.kv5-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.kv5-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.kv5-hub-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  text-decoration: none !important;
+  color: #0f172a !important;
+  background: var(--hc-bg, #f0f9ff);
+  border: 2px solid var(--hc-bd, #1cb0f6);
+  border-bottom: 4px solid var(--hc-dark, #1899d6);
+  font-weight: 800;
+  font-size: 13px;
+  transition: transform 0.12s ease;
+}
+
+.kv5-hub-card:hover {
+  transform: translateY(-2px);
+}
+
+.kv5-hub-emo {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   PWA SMART INSTALL BANNER (ANDROID 1-TAP + IOS SAFARI 2-STEP GUIDE)
+   ========================================================================== */
+#kv4-pwa-banner {
+  display: none;
+  max-width: 900px;
+  margin: 10px auto 6px auto;
+  padding: 0 12px;
+}
+
+#kv4-pwa-banner.show {
+  display: block;
+}
+
+.kv5-pwa-card {
+  background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 55%, #ecfdf5 100%);
+  border: 2.5px solid #0ea5e9;
+  border-bottom: 5px solid #0284c7;
+  border-radius: 20px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kv5-pwa-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.kv5-pwa-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.35);
+  flex-shrink: 0;
+}
+
+.kv5-pwa-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0369a1;
+  line-height: 1.25;
+}
+
+.kv5-pwa-desc {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.kv5-pwa-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.kv5-pwa-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1.5px solid #bae6fd;
+  border-radius: 10px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.kv5-pwa-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kv5-pwa-install-btn {
+  background: linear-gradient(180deg, #58cc02 0%, #4cb800 100%);
+  color: #ffffff;
+  border: none;
+  border-bottom: 4px solid #3c9400;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(88, 204, 2, 0.32);
+}
+
+.kv5-pwa-install-btn:active {
+  transform: translateY(2px);
+}
+
+.kv5-pwa-dismiss-btn {
+  background: #f1f5f9;
+  color: #475569;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   VIBRANT HEADER, CARDS & 3D TACTILE BUTTONS
+   ========================================================================== */
 header {
   background: linear-gradient(135deg, #1cb0f6 0%, #3b82f6 48%, #a855f7 100%) !important;
   border-bottom: 4px solid rgba(255, 255, 255, 0.35);
@@ -51,7 +282,6 @@ header h1 {
   text-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
 }
 
-/* Chunky 3D tactile kid-friendly cards & bars */
 .card {
   border-radius: 20px !important;
   border: 2px solid #dbeafe !important;
@@ -64,7 +294,6 @@ header h1 {
   box-shadow: 0 4px 0 #bae6fd !important;
 }
 
-/* 3D Buttons - big, tactile, easy to tap on iPad & phones */
 .btn, .spk, .sub, .prof-add, .h-term-btn, .h-mode-btn {
   border-radius: 14px !important;
   font-weight: 800 !important;
@@ -201,7 +430,6 @@ header h1 {
   box-shadow: 0 3px 8px rgba(88, 204, 2, 0.25) !important;
 }
 
-/* CLEAN DASHED EMPTY PLACEHOLDER WHEN PICKED (NO CLUTTERED FADED TEXT) */
 .w-chip.used, .e5-chip.used, .tile.used, .e3-tile.used {
   background: rgba(203, 213, 225, 0.22) !important;
   color: transparent !important;
@@ -299,6 +527,14 @@ header h1 {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.kv4-q-item:hover {
+  transform: translateY(-2px);
+  border-color: #1cb0f6;
 }
 
 .kv4-q-item.done {
@@ -308,12 +544,24 @@ header h1 {
 
 .kv4-q-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 800;
   color: #1e293b;
+  line-height: 1.25;
+}
+
+.kv4-q-reward {
+  display: inline-block;
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 8px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
 }
 
 .kv4-q-bar-bg {
@@ -654,7 +902,6 @@ header h1 {
   border-color: #58cc02;
 }
 
-/* Enhanced Badge Grid cards in Bảng Vàng */
 .badge {
   border-radius: 18px !important;
   border: 2.5px solid #cbd5e1 !important;
@@ -690,13 +937,39 @@ header h1 {
     padding: 8px 12px;
     gap: 8px;
   }
-  .kv4-mc-grid {
+  .kv4-mc-grid, .kv5-hub-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
   }
 }
 
 @media (max-width: 640px) {
+  #kv4-compact-nav {
+    padding: 6px 6px;
+    gap: 5px;
+  }
+  .kv5-nav-btn {
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 34px;
+    border-radius: 10px;
+  }
+  .kv5-hub-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .kv5-pwa-card {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+  .kv5-pwa-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .kv5-pwa-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
   #kv4-daily-quests {
     padding: 10px;
     border-radius: 16px;
