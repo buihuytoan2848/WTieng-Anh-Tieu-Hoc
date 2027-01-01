@@ -2,7 +2,7 @@
    TIENGANHTIEUHOC365.COM - PWA SERVICE WORKER (v5)
    Fast static caching + Network-first HTML so kids always get fresh lessons
    ========================================================================== */
-const CACHE_NAME = 'tath365-pwa-v6';
+const CACHE_NAME = 'tath365-pwa-v7';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -13,6 +13,7 @@ const STATIC_ASSETS = [
   '/bai-hat-tieng-anh.html',
   '/kids_v4_enhance.css',
   '/kids_v4_enhance.js',
+  '/pdf_zalo_1tap.js',
   '/mobile_polish_v3.css',
   '/speaking_score_bridge.js',
   '/th365_word_export.js',

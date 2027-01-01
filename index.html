@@ -203,6 +203,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile_polish_v3.css?v=2027">
 <link rel="stylesheet" href="kids_v4_enhance.css?v=6">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+<script src="pdf_zalo_1tap.js?v=1" defer></script>
 </head>
     <body class="page-index">
 <!-- TOP NAV V3 START -->
@@ -1926,10 +1929,11 @@ window.reloadCurrentExamSet();
 <div id="pdf-preview-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:999999;overflow-y:auto;padding:12px;">
   <div id="pdf-preview-sheet" style="background:#fff;border-radius:16px;max-width:780px;margin:0 auto;padding:18px;box-shadow:0 15px 35px rgba(0,0,0,0.35);font-family:inherit;">
     <div class="no-print-pdf" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#f1f5f9;padding:10px 14px;border-radius:12px;margin-bottom:14px;border:1px solid #cbd5e1;">
-      <span style="font-weight:bold;color:#0f172a;font-size:13.5px;">👁️ Xem Trước Phiếu Kết Quả (Có thể lưu PDF hoặc chụp ảnh gửi Thầy/Cô)</span>
-      <div style="display:flex;gap:8px;">
-        <button type="button" onclick="window.print()" style="background:#0284c7;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">🖨️ Lưu File PDF</button>
-        <button type="button" onclick="closePdfPreview()" style="background:#e2e8f0;color:#1e293b;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13.5px;">✕ Đóng</button>
+      <span style="font-weight:800;color:#0f172a;font-size:13.5px;">📄 Phiếu Kết Quả (Tải PDF hoặc Gửi Zalo 1 chạm)</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btn-tath-dl-pdf" onclick="if(window.PdfZalo1Tap)window.PdfZalo1Tap.downloadPdf('pdf-preview-sheet',{button:this})" style="background:linear-gradient(180deg,#ef4444,#dc2626);color:#fff;border:none;border-bottom:3px solid #991b1b;padding:8px 14px;border-radius:10px;font-weight:900;cursor:pointer;font-size:13px;">📕 Tải File PDF Ngay (1 Chạm)</button>
+        <button type="button" id="btn-tath-share-zalo" onclick="if(window.PdfZalo1Tap)window.PdfZalo1Tap.shareZaloImage('pdf-preview-sheet',{button:this})" style="background:linear-gradient(180deg,#0ea5e9,#0068ff);color:#fff;border:none;border-bottom:3px solid #004ecc;padding:8px 14px;border-radius:10px;font-weight:900;cursor:pointer;font-size:13px;">📲 Gửi Nhanh Qua Zalo (1 Chạm)</button>
+        <button type="button" onclick="closePdfPreview()" style="background:#e2e8f0;color:#1e293b;border:none;padding:8px 13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;">✕ Đóng</button>
       </div>
     </div>
     <div style="border:2px solid #0284c7;border-radius:12px;padding:14px 16px;margin-bottom:16px;background:#f0f9ff;">
@@ -1975,7 +1979,39 @@ window.exportExamResultToPDF = function(){
     if(metaSt){
       metaSt.innerHTML = '👤 Học sinh: <span style="color:#1d4ed8;">' + studentName + '</span>' + clsTxt + '<br>📘 Nội dung: ' + seqTxt + '<br>🏆 Kết quả: <span style="color:#15803d;">' + scoreLine + '</span>';
     }
-    if(bodyEl && qb){
+    if(bodyEl && typeof curTest !== 'undefined' && curTest){
+      var rows = [], qNo = 0;
+      var exNames = ['Nghe & Chọn ✔/✗','Nghe & Chọn True/False','Ghép Chữ Cái','Chọn Từ Điền Câu','Sắp Xếp Câu'];
+      ['ex1','ex2','ex3','ex4','ex5'].forEach(function(k, ki){
+        var p = 'e' + (ki + 1);
+        (curTest[k] || []).forEach(function(q, i){
+          qNo++;
+          var id = p + '_' + i;
+          var picked = (typeof uAns !== 'undefined' && uAns[id]) ? String(uAns[id]) : '(Chưa làm)';
+          var isOk = (p === 'e5' && typeof normSenV4 === 'function')
+            ? (normSenV4(picked) === normSenV4(q.ans))
+            : (picked.toLowerCase() === String(q.ans || '').toLowerCase());
+          rows.push(
+            '<tr style="background:' + (isOk ? '#f0fdf4' : '#fef2f2') + ';">' +
+              '<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:800;">' + qNo + '</td>' +
+              '<td style="border:1px solid #cbd5e1;padding:6px;font-size:12.5px;"><b>' + exNames[ki] + '</b><br><span style="color:#475569;">' + (q.u || '') + '</span></td>' +
+              '<td style="border:1px solid #cbd5e1;padding:6px;font-size:12.5px;">' + picked + '</td>' +
+              '<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:900;color:' + (isOk ? '#15803d' : '#dc2626') + ';">' + (isOk ? '✅ Đúng' : '❌ Sai') + '</td>' +
+              '<td style="border:1px solid #cbd5e1;padding:6px;font-size:12px;color:#1e293b;"><b style="color:#15803d;">' + (q.ans || '') + '</b><br>' + (q.exp || '') + '</td>' +
+            '</tr>'
+          );
+        });
+      });
+      bodyEl.innerHTML =
+        '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;">' +
+        '<thead><tr style="background:#e0f2fe;color:#0369a1;">' +
+          '<th style="border:1px solid #cbd5e1;padding:7px;width:42px;">Câu</th>' +
+          '<th style="border:1px solid #cbd5e1;padding:7px;">Phần thi &amp; Chủ đề</th>' +
+          '<th style="border:1px solid #cbd5e1;padding:7px;">Bé chọn</th>' +
+          '<th style="border:1px solid #cbd5e1;padding:7px;width:74px;">Kết quả</th>' +
+          '<th style="border:1px solid #cbd5e1;padding:7px;">Đáp án chuẩn &amp; Giải thích</th>' +
+        '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+    }else if(bodyEl && qb){
       bodyEl.innerHTML = qb.innerHTML;
       var origInputs = qb.querySelectorAll('input');
       var cloneInputs = bodyEl.querySelectorAll('input');
