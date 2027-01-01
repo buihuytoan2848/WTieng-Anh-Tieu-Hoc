@@ -332,14 +332,18 @@
 
     const pwaNavBtn = document.getElementById("kv5-btn-pwa");
     if (pwaNavBtn) {
-      pwaNavBtn.addEventListener("click", function () {
-        openInstallBanner(true);
-      });
+      if (isStandaloneMode()) {
+        pwaNavBtn.style.display = "none";
+      } else {
+        pwaNavBtn.addEventListener("click", function () {
+          handlePwaButtonClick();
+        });
+      }
     }
   }
 
   // =========================================================================
-  // 2. PWA SERVICE WORKER & SMART INSTALL BANNER (ANDROID 1-TAP + IOS 2-STEP)
+  // 2. PWA SERVICE WORKER & ON-DEMAND 1-TAP / SMART IOS-ZALO INSTALL
   // =========================================================================
   function isStandaloneMode() {
     try {
@@ -359,176 +363,182 @@
     return iOSUA || iPadOS;
   }
 
-  function isAndroidDevice() {
-    return /Android/i.test(navigator.userAgent || "");
-  }
-
-  function isBannerDismissed() {
-    try {
-      const ts = parseInt(localStorage.getItem("tath365_pwa_dismissed_v1") || "0", 10);
-      if (!ts) return false;
-      return Date.now() - ts < 7 * 86400 * 1000;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function dismissInstallBanner() {
-    try {
-      localStorage.setItem("tath365_pwa_dismissed_v1", String(Date.now()));
-    } catch (e) {}
-    const b = document.getElementById("kv4-pwa-banner");
-    if (b) b.classList.remove("show");
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || "";
+    return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line/i.test(ua);
   }
 
   function getIconPath(name) {
-    // Support both root (/icon-192.png) and /beta/ preview paths cleanly
     const isBetaPath = window.location.pathname.indexOf("/beta/") !== -1;
     return (isBetaPath ? "/beta/" : "/") + name;
   }
 
-  function ensurePwaBannerContainer() {
-    let box = document.getElementById("kv4-pwa-banner");
-    if (box) return box;
-    box = document.createElement("div");
-    box.id = "kv4-pwa-banner";
-    box.setAttribute("role", "region");
-    box.setAttribute("aria-label", "Cài ứng dụng ra màn hình chính");
-    const profBar = document.getElementById("prof-bar");
-    const wrap = document.querySelector(".wrap");
-    if (profBar && profBar.parentNode) {
-      profBar.parentNode.insertBefore(box, profBar.nextSibling);
-    } else if (wrap && wrap.parentNode) {
-      wrap.parentNode.insertBefore(box, wrap);
-    } else {
-      document.body.insertBefore(box, document.body.firstChild);
+  function copyLinkFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;opacity:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+      });
     }
-    return box;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return Promise.resolve();
   }
 
-  function renderPwaBanner(mode) {
-    const box = ensurePwaBannerContainer();
-    const iconUrl = getIconPath(mode === "ios" ? "apple-touch-icon.png" : "icon-192.png");
+  function closePwaSheet() {
+    const bd = document.getElementById("kv4-pwa-backdrop");
+    if (bd) bd.classList.remove("show");
+  }
 
-    if (mode === "ios") {
-      box.innerHTML =
-        '<div class="kv5-pwa-card" data-pwa-mode="ios">' +
-        '<div class="kv5-pwa-left">' +
-        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
-        "<div>" +
-        '<div class="kv5-pwa-title">📲 Cài App TA Tiểu Học Ra Màn Hình Chính (iPhone / iPad)</div>' +
-        '<div class="kv5-pwa-desc">Tạo biểu tượng App học tiếng Anh mỗi ngày chỉ với 2 chạm:</div>' +
-        '<div class="kv5-pwa-steps">' +
-        '<span class="kv5-pwa-step">1️⃣ Bấm biểu tượng <b>Chia sẻ</b> ' + IOS_SHARE_SVG + ' ở thanh dưới</span>' +
-        '<span class="kv5-pwa-step">2️⃣ Chọn <b>Thêm vào Màn hình chính</b> ' + IOS_ADD_SVG + "</span>" +
-        "</div></div></div>" +
-        '<div class="kv5-pwa-actions">' +
-        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
-        "</div></div>";
-    } else if (mode === "android-prompt") {
-      box.innerHTML =
-        '<div class="kv5-pwa-card" data-pwa-mode="android">' +
-        '<div class="kv5-pwa-left">' +
-        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
-        "<div>" +
-        '<div class="kv5-pwa-title">📲 Cài App Tiếng Anh Tiểu Học 365 Ra Màn Hình Chính</div>' +
-        '<div class="kv5-pwa-desc">Mở siêu nhanh 1 chạm như ứng dụng, không tốn bộ nhớ máy!</div>' +
-        "</div></div>" +
-        '<div class="kv5-pwa-actions">' +
-        '<button type="button" class="kv5-pwa-install-btn" id="kv5-pwa-do-install">📲 Cài Đặt App Ngay (1 Chạm)</button>' +
-        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
-        "</div></div>";
-    } else {
-      // Fallback visual guide (Android/Desktop when beforeinstallprompt hasn't fired yet)
-      box.innerHTML =
-        '<div class="kv5-pwa-card" data-pwa-mode="guide">' +
-        '<div class="kv5-pwa-left">' +
-        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
-        "<div>" +
-        '<div class="kv5-pwa-title">📲 Cài App Tiếng Anh Tiểu Học 365 Ra Màn Hình Chính</div>' +
-        '<div class="kv5-pwa-desc">Mở menu trình duyệt Chrome (biểu tượng <b>⋮</b> góc trên phải) ➔ chọn <b>Thêm vào Màn hình chính / Cài đặt ứng dụng</b>!</div>' +
-        "</div></div>" +
-        '<div class="kv5-pwa-actions">' +
-        '<button type="button" class="kv5-pwa-dismiss-btn" id="kv5-pwa-later">Để sau</button>' +
-        "</div></div>";
+  function showPwaSheet(mode) {
+    let bd = document.getElementById("kv4-pwa-backdrop");
+    if (!bd) {
+      bd = document.createElement("div");
+      bd.id = "kv4-pwa-backdrop";
+      bd.setAttribute("role", "dialog");
+      bd.setAttribute("aria-modal", "true");
+      bd.addEventListener("click", function (ev) {
+        if (ev.target === bd) closePwaSheet();
+      });
+      document.body.appendChild(bd);
     }
 
-    box.classList.add("show");
-    const laterBtn = document.getElementById("kv5-pwa-later");
-    if (laterBtn) laterBtn.addEventListener("click", dismissInstallBanner);
+    const iconUrl = getIconPath(mode === "ios-safari" || mode === "ios-inapp" ? "apple-touch-icon.png" : "icon-192.png");
+    const isCenter = mode !== "ios-safari";
+    bd.classList.toggle("center-mode", isCenter);
 
-    const instBtn = document.getElementById("kv5-pwa-do-install");
-    if (instBtn) {
-      instBtn.addEventListener("click", async function () {
-        if (!deferredInstallPrompt) {
-          renderPwaBanner("guide");
-          return;
-        }
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            box.classList.remove("show");
-            showMascotMessage("🎉 Tuyệt quá! App Tiếng Anh Tiểu Học 365 đã được cài ra màn hình chính rồi!", false);
-          }
-          deferredInstallPrompt = null;
-        } catch (e) {}
+    if (mode === "ios-inapp") {
+      bd.innerHTML =
+        '<div class="kv5-pwa-sheet" data-pwa-sheet="ios-inapp">' +
+        '<div class="kv5-pwa-top">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        '<div class="kv5-pwa-title">📲 Mở Bằng Safari Để Cài App</div>' +
+        '<button type="button" class="kv5-pwa-close" id="kv5-pwa-x" aria-label="Đóng">✕</button>' +
+        "</div>" +
+        '<div class="kv5-pwa-desc">Bạn đang mở trong trình duyệt mini của <b>Zalo / Facebook</b> nên chưa tạo được App. Hãy thao tác nhanh:</div>' +
+        '<div class="kv5-pwa-steps">' +
+        '<div class="kv5-pwa-step">1️⃣ Bấm dấu <b>•••</b> ở góc trên phải ➔ chọn <b>Mở bằng trình duyệt Safari</b></div>' +
+        '<div class="kv5-pwa-step">2️⃣ Hoặc bấm nút bên dưới để sao chép link rồi dán vào Safari:</div>' +
+        "</div>" +
+        '<button type="button" class="kv5-pwa-copy-btn" id="kv5-pwa-copy">📋 Copy Link Mở Safari</button>' +
+        "</div>";
+    } else if (mode === "ios-safari") {
+      const ARROW_SVG =
+        '<svg viewBox="0 0 36 36" width="34" height="34" fill="none">' +
+        '<path d="M18 4v22M9 19l9 10 9-10" stroke="#0284c7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      bd.innerHTML =
+        '<div class="kv5-pwa-sheet" data-pwa-sheet="ios-safari">' +
+        '<div class="kv5-pwa-top">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        '<div class="kv5-pwa-title">📲 Cài App Trong 2 Giây (Safari)</div>' +
+        '<button type="button" class="kv5-pwa-close" id="kv5-pwa-x" aria-label="Đóng">✕</button>' +
+        "</div>" +
+        '<div class="kv5-pwa-steps">' +
+        '<div class="kv5-pwa-step">1️⃣ Bấm biểu tượng <b>Chia sẻ</b> ' + IOS_SHARE_SVG + " ở thanh dưới màn hình</div>" +
+        '<div class="kv5-pwa-step">2️⃣ Chọn <b>Thêm vào Màn hình chính</b> ' + IOS_ADD_SVG + " ➔ bấm <b>Thêm</b></div>" +
+        "</div>" +
+        '<div class="kv5-ios-arrow-wrap"><span>Bấm biểu tượng Chia sẻ ' + IOS_SHARE_SVG + ' ngay bên dưới</span><span class="kv5-ios-arrow" id="kv5-ios-bounce-arrow">' + ARROW_SVG + "</span></div>" +
+        "</div>";
+    } else if (mode === "android-inapp") {
+      bd.innerHTML =
+        '<div class="kv5-pwa-sheet" data-pwa-sheet="android-inapp">' +
+        '<div class="kv5-pwa-top">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        '<div class="kv5-pwa-title">📲 Mở Bằng Chrome Để Cài App</div>' +
+        '<button type="button" class="kv5-pwa-close" id="kv5-pwa-x" aria-label="Đóng">✕</button>' +
+        "</div>" +
+        '<div class="kv5-pwa-desc">Bạn đang mở trong <b>Zalo / Facebook</b>. Hãy bấm dấu <b>⋮ / •••</b> góc trên ➔ chọn <b>Mở bằng Chrome</b> để cài App 1 chạm!</div>' +
+        '<button type="button" class="kv5-pwa-copy-btn" id="kv5-pwa-copy">📋 Copy Link Mở Chrome</button>' +
+        "</div>";
+    } else {
+      bd.innerHTML =
+        '<div class="kv5-pwa-sheet" data-pwa-sheet="fallback">' +
+        '<div class="kv5-pwa-top">' +
+        '<img class="kv5-pwa-icon" src="' + iconUrl + '" alt="TA Tiểu Học">' +
+        '<div class="kv5-pwa-title">📲 Cài App Tiếng Anh Tiểu Học 365</div>' +
+        '<button type="button" class="kv5-pwa-close" id="kv5-pwa-x" aria-label="Đóng">✕</button>' +
+        "</div>" +
+        '<div class="kv5-pwa-desc">Bấm biểu tượng <b>Cài đặt (⊕)</b> trên thanh địa chỉ hoặc menu <b>⋮</b> góc trên phải ➔ chọn <b>Cài đặt ứng dụng / Thêm vào Màn hình chính</b>!</div>' +
+        "</div>";
+    }
+
+    bd.classList.add("show");
+    const xBtn = document.getElementById("kv5-pwa-x");
+    if (xBtn) xBtn.addEventListener("click", closePwaSheet);
+
+    const cpBtn = document.getElementById("kv5-pwa-copy");
+    if (cpBtn) {
+      cpBtn.addEventListener("click", function () {
+        copyLinkFallback(window.location.href).then(function () {
+          cpBtn.textContent = "✅ Đã Copy Link! Hãy dán vào trình duyệt";
+          cpBtn.style.background = "linear-gradient(180deg,#58cc02,#46a302)";
+          cpBtn.style.borderBottomColor = "#3c9400";
+        });
       });
     }
   }
 
-  function openInstallBanner(forceShow, explicitMode) {
-    if (isStandaloneMode() && !forceShow) return;
-    if (!forceShow && isBannerDismissed()) return;
-    if (explicitMode) {
-      renderPwaBanner(explicitMode);
+  async function handlePwaButtonClick() {
+    if (isStandaloneMode()) {
+      showMascotMessage("✅ App Tiếng Anh Tiểu Học 365 đã được cài trên màn hình chính rồi bé ơi!", false);
       return;
     }
+    // 1. Android Chrome/Edge & Desktop Chrome/Edge: TRUE 1-TAP NATIVE INSTALL DIALOG!
     if (deferredInstallPrompt) {
-      renderPwaBanner("android-prompt");
-    } else if (isIOSDevice()) {
-      renderPwaBanner("ios");
-    } else if (isAndroidDevice() || forceShow) {
-      renderPwaBanner(deferredInstallPrompt ? "android-prompt" : "guide");
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showMascotMessage("🎉 Tuyệt vời! App Tiếng Anh Tiểu Học 365 đã được đưa ra màn hình chính!", false);
+          const navBtn = document.getElementById("kv5-btn-pwa");
+          if (navBtn) navBtn.style.display = "none";
+        }
+        deferredInstallPrompt = null;
+        return;
+      } catch (e) {}
     }
+    // 2. iOS (iPhone / iPad): Zalo/Facebook in-app vs Safari 2-second arrow guide
+    if (isIOSDevice()) {
+      showPwaSheet(isInAppBrowser() ? "ios-inapp" : "ios-safari");
+      return;
+    }
+    // 3. Android in-app (Zalo/FB) vs fallback Chrome/Edge guide
+    if (isInAppBrowser()) {
+      showPwaSheet("android-inapp");
+      return;
+    }
+    showPwaSheet("fallback");
   }
 
   function initPWA() {
-    // Register Service Worker on http/https
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("/sw.js").catch(function () {});
       });
     }
 
-    // Listen for Chrome / Android native install prompt
+    // Store native install prompt silently (DO NOT pop any banner automatically on load!)
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (!isStandaloneMode() && !isBannerDismissed()) {
-        renderPwaBanner("android-prompt");
-      }
     });
 
     window.addEventListener("appinstalled", function () {
       deferredInstallPrompt = null;
-      const b = document.getElementById("kv4-pwa-banner");
-      if (b) b.classList.remove("show");
+      closePwaSheet();
+      const navBtn = document.getElementById("kv5-btn-pwa");
+      if (navBtn) navBtn.style.display = "none";
     });
-
-    // Auto-show visual 2-step banner on iOS Safari (non-standalone) or compact guide on Android
-    if (!isStandaloneMode() && !isBannerDismissed()) {
-      if (isIOSDevice()) {
-        renderPwaBanner("ios");
-      } else if (isAndroidDevice()) {
-        // On Android, wait briefly for beforeinstallprompt; if not triggered, show crisp guide
-        setTimeout(function () {
-          if (!deferredInstallPrompt && !isBannerDismissed()) {
-            renderPwaBanner("guide");
-          }
-        }, 1200);
-      }
-    }
   }
 
   // =========================================================================
@@ -1023,7 +1033,8 @@
     renderBadgePillsHtml: renderBadgePillsHtml,
     refreshDailyQuests: renderDailyQuests,
     refreshProfileBadges: refreshProfileBadges,
-    openInstallBanner: openInstallBanner,
+    triggerInstall: handlePwaButtonClick,
+    closePwaSheet: closePwaSheet,
     praise: function (customMsg) {
       const line = customMsg || PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)];
       showMascotMessage(line, false);
