@@ -134,10 +134,14 @@
     <h3 style="margin:0 0 8px;color:#b45309;text-align:center;">📜 THỂ LỆ ĐUA TOP &amp; TRAO QUÀ HÀNG THÁNG</h3>
     <ul style="padding-left:18px;margin:8px 0;font-size:13.5px;color:#1e293b;line-height:1.6;">
           <li><b>Đối tượng:</b> Tất cả học sinh Tiểu học (Lớp 1 – Lớp 5) học tập miễn phí trên website.</li>
-          <li><b>Cách tính điểm:</b> Mỗi câu đúng trong Bộ Đề Thi được <b>+5 điểm</b>; mỗi ván thắng trong các trò chơi được <b>+10 điểm</b>. Điểm tự động cộng dồn mỗi ngày.</li>
+          <li><b>Cách tính điểm:</b>
+            <br>• <b>Bộ Đề Thi:</b> Hoàn thành đúng trọn vẹn 1 Bộ Đề Thi được cộng tới <b>+200 điểm</b> (tính tỷ lệ theo số câu làm đúng).
+            <br>• <b>Bé Luyện Nói AI:</b> <b>+2 điểm</b> khi đạt <b>6.0 – 7.9</b>, <b>+5 điểm</b> khi đạt <b>8.0 – 10</b>.
+            <br>• <b>Trò chơi tương tác:</b> <b>+10 điểm/ván thắng</b> (Xếp Câu, Ghép Hỏi Đáp, Nghe Bắt Hình, Nối Hình Từ, Ghép Chữ).</li>
+          <li><b>Quy định công bằng:</b> <b>Không giới hạn tổng điểm mỗi ngày</b> — bé chăm học càng nhiều bài mới càng được cộng nhiều điểm! Mỗi câu hỏi / từ vựng / ván chơi mới được tính điểm <b>1 lần/ngày</b> để khuyến khích bé học kiến thức mới, không cày lặp lại câu cũ.</li>
           <li><b>Dùng chung thiết bị:</b> Một điện thoại/máy tính có thể tạo nhiều tài khoản cho 2–3 anh em bằng nút <b>➕ Thêm bạn học</b> (tên không được trùng nhau, không cần mật khẩu).</li>
           <li><b>Thời gian chốt giải:</b> Đúng <b>21:00 ngày 27 hàng tháng</b>. Sau giờ này điểm tự động reset về 0 để tính sang kỳ tháng mới.</li>
-          <li><b>Giải thưởng:</b> <b>Top 3 học sinh cao điểm nhất tháng</b> được vinh danh trên <b>🏆 Bảng Vàng</b> và nhận quà tặng từ BQT! <b>Phụ huynh của 3 bé đạt giải chủ động gửi email về: <span style="color:#dc2626;">tienganhtieuhoc365@gmail.com</span></b> (ghi rõ Tên/Nickname của bé) để nhận quà (hoàn toàn không yêu cầu SĐT/Zalo).</li>
+          <li><b>Giải thưởng &amp; Nhận giải:</b> <b>Top 3 học sinh cao điểm nhất tháng</b> được vinh danh trên <b>🏆 Bảng Vàng</b> và nhận quà tặng từ BQT! Phụ huynh của 3 bé đạt giải vui lòng liên hệ Gmail: <b style="color:#dc2626;">tienganhtieuhoc365@gmail.com</b> hoặc <b>Hotline / Zalo BQT: <a href="tel:0961792848" style="color:#15803d;text-decoration:none;">0961.79.28.48</a></b> (ghi rõ Tên/Nickname của bé) để nhận quà.</li>
         </ul>
     <div style="text-align:center;margin-top:12px;">
       <button class="prof-add" style="padding:8px 20px;font-size:14px;" onclick="document.getElementById('rule-modal').style.display='none'">✅ Đã Hiểu Thể Lệ</button>
@@ -279,17 +283,18 @@ async function submitRegister(){
   btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
 }
 async function syncCloudScore(pts){
-  if(pts <= 0) return;
+  const delta = Math.floor(Number(pts));
+  if(!isFinite(delta) || delta <= 0 || delta > 60) return;
   const u = getActiveUser();
   if(!u) return;
-  u.score = (u.score || 0) + pts;
+  u.score = (u.score || 0) + delta;
   const list = getProfiles();
   const idx = list.findIndex(x => x.name === u.name);
   if(idx !== -1) list[idx].score = u.score;
   saveProfiles(list);
   renderProfileBar();
   try{
-    const data = await callCloudJSONP({ action: 'add', name: u.name, grade: u.grade || '3', devId: getDeviceId(), pts: pts });
+    const data = await callCloudJSONP({ action: 'add', name: u.name, grade: u.grade || '3', devId: getDeviceId(), pts: delta });
     if(data.ok && typeof data.score === 'number'){
       u.score = data.score;
       if(idx !== -1) list[idx].score = data.score;
@@ -564,18 +569,22 @@ function nextGameQ() {
 function checkGame(el) {
   if (gmDone) return;
   if (el.dataset.val === gmAns) {
-    gmDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore); syncCloudScore(10);
+    gmDone = true;
+    const itemId = 'pat_gm_g' + curG + '_' + normalizeOrdStr(gmCur[0]);
+    const got = window.addScore ? window.addScore(10, itemId) : 0;
     document.getElementById('tot-sc').textContent = totalScore;
     document.getElementById('tot-sc-ord').textContent = totalScore;
     el.classList.add('ok');
     let comboTxt = '';
-    if (window.KidsV4) {
-      const st = window.KidsV4.onCorrect({ type: 'game', pts: 10 });
+    if (window.KidsV4 && got > 0) {
+      const st = window.KidsV4.onCorrect({ type: 'game', pts: got });
       if (st >= 5) comboTxt = ' ⚡ Combo x' + st + '!';
       else if (st >= 3) comboTxt = ' 🔥 Combo x' + st + '!';
     }
-    document.getElementById('gm-fb').style.color = "#16a34a";
-    document.getElementById('gm-fb').textContent = '🎉 Chính xác! +10 điểm' + comboTxt + ' — "' + gmCur[0] + '" ➔ "' + gmCur[3] + '"';
+    document.getElementById('gm-fb').style.color = got > 0 ? "#16a34a" : "#0369a1";
+    document.getElementById('gm-fb').textContent = got > 0
+      ? ('🎉 Chính xác! +' + got + ' điểm' + comboTxt + ' — "' + gmCur[0] + '" ➔ "' + gmCur[3] + '"')
+      : ('✅ Đúng rồi! Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé! ("' + gmCur[0] + '" ➔ "' + gmCur[3] + '")');
     celebrate(); spk(randPraise() + "  " + gmAns, 0.92);
   } else {
     el.classList.add('bad');
@@ -655,18 +664,22 @@ function pickOrd(idx) {
     const builtNorm = normalizeOrdStr(ordPicked.map(i => ordWords[i]).join(' '));
     const targetNorm = normalizeOrdStr(ordTarget.en);
     if (builtNorm === targetNorm) {
-      ordDone = true; totalScore += 10; localStorage.setItem('tath365_score', totalScore); syncCloudScore(10);
+      ordDone = true;
+      const itemId = 'pat_ord_g' + curG + '_' + targetNorm;
+      const got = window.addScore ? window.addScore(10, itemId) : 0;
       document.getElementById('tot-sc').textContent = totalScore;
       document.getElementById('tot-sc-ord').textContent = totalScore;
       renderOrd('ok');
       let comboTxt = '';
-      if (window.KidsV4) {
-        const st = window.KidsV4.onCorrect({ type: 'ord', pts: 10 });
+      if (window.KidsV4 && got > 0) {
+        const st = window.KidsV4.onCorrect({ type: 'ord', pts: got });
         if (st >= 5) comboTxt = ' ⚡ Combo x' + st + '!';
         else if (st >= 3) comboTxt = ' 🔥 Combo x' + st + '!';
       }
-      document.getElementById('ord-fb').style.color = "#16a34a";
-      document.getElementById('ord-fb').textContent = '🎉 Chính xác! +10 điểm' + comboTxt + ' — "' + ordTarget.en + '"';
+      document.getElementById('ord-fb').style.color = got > 0 ? "#16a34a" : "#0369a1";
+      document.getElementById('ord-fb').textContent = got > 0
+        ? ('🎉 Chính xác! +' + got + ' điểm' + comboTxt + ' — "' + ordTarget.en + '"')
+        : ('✅ Đúng rồi "' + ordTarget.en + '"! Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!');
       celebrate(); spk(randPraise() + "  " + ordTarget.en, 0.92);
     } else {
       renderOrd('bad');
@@ -766,6 +779,59 @@ window.speakSampleSentence = function(btn, rate){
 };
 </script>
 <div class="footer-legal-links"><a href="gioi-thieu.html">ℹ️ Giới thiệu</a> • <a href="chinh-sach-bao-mat.html">🔒 Chính sách bảo mật</a> • <a href="lien-he.html">📩 Liên hệ BQT</a></div>
+<script id="anti-cheat-score-v4-pat">
+(function(){
+  'use strict';
+  var COOLDOWN_MS = 2200;
+  var MAX_DELTA = 60;
+  var TS_KEY = 'tath365_last_pts_ts';
+
+  function getDoneKey(){
+    var d = new Date();
+    var u = (localStorage.getItem('tath365_cur_user') || 'guest').trim() || 'guest';
+    return 'tath365_done_' + d.getFullYear() + '_' + (d.getMonth() + 1) + '_' + d.getDate() + '_' + u;
+  }
+  function loadDoneMap(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(getDoneKey()) || '{}');
+      return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    }catch(e){ return {}; }
+  }
+  function saveDoneMap(map){
+    try{ localStorage.setItem(getDoneKey(), JSON.stringify(map)); }catch(e){}
+  }
+
+  window.addScore = function(pts, itemId){
+    var p = Math.floor(Number(pts));
+    if(!isFinite(p) || p <= 0) return 0;
+    if(p > MAX_DELTA){ console.warn('[AntiCheat] Chan bom diem bat thuong (> 60):', p); return 0; }
+
+    var cleanId = itemId ? String(itemId).trim() : '';
+    if(cleanId){
+      var doneMap = loadDoneMap();
+      if(doneMap[cleanId]) return 0;
+    }
+
+    var now = Date.now();
+    var lastTs = 0;
+    try{ lastTs = parseInt(localStorage.getItem(TS_KEY) || '0', 10) || 0; }catch(e){}
+    if(lastTs > 0 && (now - lastTs) < COOLDOWN_MS) return 0;
+    try{ localStorage.setItem(TS_KEY, String(now)); }catch(e){}
+
+    if(cleanId){
+      var m2 = loadDoneMap();
+      m2[cleanId] = 1;
+      saveDoneMap(m2);
+    }
+
+    totalScore = (Number(totalScore) || 0) + p;
+    try{ localStorage.setItem('tath365_score', String(totalScore)); }catch(e){}
+    document.querySelectorAll('.tot-sc, #tot-sc, #tot-sc-ord').forEach(function(el){ el.textContent = totalScore; });
+    if(typeof syncCloudScore === 'function') syncCloudScore(p);
+    return p;
+  };
+})();
+</script>
 <script src="kids_v4_enhance.js?v=6" defer></script>
 </body>
     </html>

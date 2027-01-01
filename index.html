@@ -234,10 +234,14 @@
     <h3 style="margin:0 0 8px;color:#b45309;text-align:center;">📜 THỂ LỆ ĐUA TOP &amp; TRAO QUÀ HÀNG THÁNG</h3>
     <ul style="padding-left:18px;margin:8px 0;font-size:13.5px;color:#1e293b;line-height:1.6;">
           <li><b>Đối tượng:</b> Tất cả học sinh Tiểu học (Lớp 1 – Lớp 5) học tập miễn phí trên website.</li>
-          <li><b>Cách tính điểm:</b> Mỗi câu đúng trong Bộ Đề Thi được <b>+5 điểm</b>; mỗi ván thắng trong các trò chơi được <b>+10 điểm</b>. Điểm tự động cộng dồn mỗi ngày.</li>
+          <li><b>Cách tính điểm:</b>
+            <br>• <b>Bộ Đề Thi:</b> Hoàn thành đúng trọn vẹn 1 Bộ Đề Thi được cộng tới <b>+200 điểm</b> (tính tỷ lệ theo số câu làm đúng).
+            <br>• <b>Bé Luyện Nói AI:</b> <b>+2 điểm</b> khi đạt <b>6.0 – 7.9</b>, <b>+5 điểm</b> khi đạt <b>8.0 – 10</b>.
+            <br>• <b>Trò chơi tương tác:</b> <b>+10 điểm/ván thắng</b> (Xếp Câu, Ghép Hỏi Đáp, Nghe Bắt Hình, Nối Hình Từ, Ghép Chữ).</li>
+          <li><b>Quy định công bằng:</b> <b>Không giới hạn tổng điểm mỗi ngày</b> — bé chăm học càng nhiều bài mới càng được cộng nhiều điểm! Mỗi câu hỏi / từ vựng / ván chơi mới được tính điểm <b>1 lần/ngày</b> để khuyến khích bé học kiến thức mới, không cày lặp lại câu cũ.</li>
           <li><b>Dùng chung thiết bị:</b> Một điện thoại/máy tính có thể tạo nhiều tài khoản cho 2–3 anh em bằng nút <b>➕ Thêm bạn học</b> (tên không được trùng nhau, không cần mật khẩu).</li>
           <li><b>Thời gian chốt giải:</b> Đúng <b>21:00 ngày 27 hàng tháng</b>. Sau giờ này điểm tự động reset về 0 để tính sang kỳ tháng mới.</li>
-          <li><b>Giải thưởng:</b> <b>Top 3 học sinh cao điểm nhất tháng</b> được vinh danh trên <b>🏆 Bảng Vàng</b> và nhận quà tặng từ BQT! <b>Phụ huynh của 3 bé đạt giải chủ động gửi email về: <span style="color:#dc2626;">tienganhtieuhoc365@gmail.com</span></b> (ghi rõ Tên/Nickname của bé) để nhận quà (hoàn toàn không yêu cầu SĐT/Zalo).</li>
+          <li><b>Giải thưởng &amp; Nhận giải:</b> <b>Top 3 học sinh cao điểm nhất tháng</b> được vinh danh trên <b>🏆 Bảng Vàng</b> và nhận quà tặng từ BQT! Phụ huynh của 3 bé đạt giải vui lòng liên hệ Gmail: <b style="color:#dc2626;">tienganhtieuhoc365@gmail.com</b> hoặc <b>Hotline / Zalo BQT: <a href="tel:0961792848" style="color:#15803d;text-decoration:none;">0961.79.28.48</a></b> (ghi rõ Tên/Nickname của bé) để nhận quà.</li>
         </ul>
     <div style="text-align:center;margin-top:12px;">
       <button class="prof-add" style="padding:8px 20px;font-size:14px;" onclick="document.getElementById('rule-modal').style.display='none'">✅ Đã Hiểu Thể Lệ</button>
@@ -379,17 +383,19 @@ async function submitRegister(){
   btn.disabled = false; btn.textContent = '✅ Lưu & Bắt Đầu Học';
 }
 async function syncCloudScore(pts){
-  if(pts <= 0) return;
+  const delta = Math.floor(Number(pts));
+  if(!isFinite(delta) || delta <= 0 || delta > 200) return;
   const u = getActiveUser();
   if(!u) return;
-  u.score = (u.score || 0) + pts;
+  u.score = (u.score || 0) + delta;
   const list = getProfiles();
   const idx = list.findIndex(x => x.name === u.name);
   if(idx !== -1) list[idx].score = u.score;
   saveProfiles(list);
   renderProfileBar();
   try{
-    const data = await callCloudJSONP({ action: 'add', name: u.name, grade: u.grade || '3', devId: getDeviceId(), pts: pts });
+    // Chi gui duy nhat so diem tang them hop le (delta <= 200), TUYET DOI khong gui tong diem localStorage len server
+    const data = await callCloudJSONP({ action: 'add', name: u.name, grade: u.grade || '3', devId: getDeviceId(), pts: delta });
     if(data.ok && typeof data.score === 'number'){
       u.score = data.score;
       if(idx !== -1) list[idx].score = data.score;
@@ -468,7 +474,7 @@ window.addEventListener('DOMContentLoaded', function(){
     <div id="sec-exam" class="sec">
   <div id="quiz-box"></div>
 <div style="text-align:center;margin:16px 0;"><button class="sub" onclick="grade()">✅ Nộp Bài &amp; Xem Điểm</button><div class="sbox" id="sbox"><h3 id="stxt" style="margin:0 0 6px;color:#15803d;"></h3><p id="smsg" style="margin:0;"></p></div></div></div>
-  <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
+  <div id="sec-fc" class="sec" style="display:none;"><div class="card" style="text-align:center;"><h3 style="margin:0 0 10px;color:#6b21a8;font-size:18px;font-weight:900;">🃏 Học Từ Vựng Qua Thẻ Lật Flashcards</h3><div class="stat" style="background:#f3e8ff;color:#6b21a8;"><span id="fc-info"></span><span id="fc-prog"></span><span>💡 Chạm thẻ để lật</span></div><div class="fc-box" id="fc-card" onclick="this.classList.toggle('flipped')"><div class="fc-inner"><div class="fc-face fc-front"><span class="tag" id="fc-unit" style="margin-bottom:6px;"></span><div id="fc-emo" style="font-size:68px;"></div><div id="fc-word" style="font-size:30px;font-weight:bold;color:#1d4ed8;"></div></div><div class="fc-face fc-back"><div id="fc-vi" style="font-size:26px;font-weight:bold;color:#15803d;margin-bottom:8px;"></div><div id="fc-sen" style="font-size:16px;font-weight:600;background:#fff;padding:8px 14px;border-radius:10px;"></div></div></div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="spk" onclick="spk(curFc.word,0.9)">🔊 Đọc từ</button><button class="spk slow" onclick="spk(curFc.sen,0.9)">🗣️ Đọc câu</button><button class="spk" style="background:#2563eb;" onclick="nextFc()">Thẻ mới tiếp theo ➡️</button></div></div></div>
   <div id="sec-sq" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#fce7f3;color:#9d174d;"><span id="sq-info"></span><span id="sq-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><div id="sq-unit"></div><h3 style="margin:8px 0;">Bé hãy nghe và chọn đúng hình nhé!</h3><button class="spk" onclick="spk(sqTarget.word,0.95)">🔊 Nghe lại</button><button class="spk slow" onclick="spk(sqTarget.word,0.65)">🐢 Nghe chậm</button><div id="sq-fb" style="font-weight:bold;min-height:24px;margin-top:6px;"></div><div class="sq-grid" id="sq-grid"></div><button class="spk" style="background:#2563eb;" onclick="nextSq()">➡️ Câu mới tiếp theo</button></div></div>
   <div id="sec-mm" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#ccfbf1;color:#115e59;"><span id="mm-info"></span><span id="mm-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><p style="margin:4px 0;font-weight:bold;color:#0f766e;">Lật 2 thẻ bất kỳ để ghép đúng cặp Hình + Từ tiếng Anh!</p><div id="mm-fb" style="font-weight:bold;min-height:24px;color:#16a34a;"></div><div class="mm-grid" id="mm-grid"></div><button class="spk" style="background:#0d9488;margin-top:8px;" onclick="nextMm()">🔄 Ván mới</button></div></div>
   <div id="sec-puz" class="sec" style="display:none;"><div class="card" style="text-align:center;"><div class="stat" style="background:#fef3c7;color:#92400e;"><span id="p-info"></span><span id="p-prog"></span><span>⭐ Tổng điểm: <strong class="tot-sc">0</strong></span></div><div id="p-unit"></div><div id="p-emo" style="font-size:60px;margin:6px 0;"></div><div id="p-vi" style="font-size:20px;font-weight:bold;color:#1e3a8a;"></div><div style="margin:6px 0;"><button class="spk" onclick="spk(curPuz.word,0.95)">🔊 Nghe từ</button> <button class="spk slow" onclick="spk(curPuz.word,0.65)">🐢 Nghe chậm</button></div><div class="slots" id="p-slots"></div><div id="p-fb" style="font-weight:bold;min-height:24px;"></div><div class="tiles" id="p-tiles"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;"><button class="spk" style="background:#dc2626;" onclick="rstPuz()">↺ Xóa ghép lại</button><button class="spk" style="background:#d97706;" onclick="hintPuz()">💡 Gợi ý 1 chữ</button><button class="spk" style="background:#16a34a;" onclick="nxtPuz()">➡️ Từ mới tiếp theo</button></div></div></div>
@@ -691,24 +697,44 @@ function getBalancedPool(off){
 
 function buildTest(off, title){
   const pool = getBalancedPool(off);
+  const fullGradePool = getPool();
   const nums = ["Number one.","Number two.","Number three.","Number four."], ex1 = [], ex2 = [], ex3 = [], ex4 = [], ex5 = [];
+  const escAttr = s => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
   for(let i = 0; i < 4; i++){
     const it = pool[i % pool.length], ok = off >= 0 ? (i % 2 === off % 2) : (Math.random() < 0.5), ot = pool[(i + 7) % pool.length], show = ok ? it : ot;
-    ex1.push({u:it.unit, au:nums[i] + " " + it.word + ".", vis:'<div class="vis-card"><span class="vis-emo">' + show.emo + '</span><span class="vis-lbl">' + show.vi + '</span></div>', ans:ok?"✔":"✗", exp:'[' + it.unit + '] Đọc "' + it.word + '" (' + it.vi + ') -> ' + (ok?"✔":"✗")});
+    const ans = ok ? "✔" : "✗";
+    const choices = fyShuf([{v:"✔", lbl:"✔ Đúng"}, {v:"✗", lbl:"✗ Sai"}]);
+    const ansIdx = choices.findIndex(c => c.v === ans);
+    ex1.push({u:it.unit, au:nums[i] + " " + it.word + ".", vis:'<div class="vis-card"><span class="vis-emo">' + show.emo + '</span><span class="vis-lbl">' + show.vi + '</span></div>', choices, ans, ansIdx, exp:'[' + it.unit + '] Đọc "' + it.word + '" (' + it.vi + ') -> ' + ans});
   }
   for(let i = 4; i < 7; i++){
     const it = pool[i % pool.length], ok = off >= 0 ? (i % 2 === 0) : (Math.random() < 0.5), ot = pool[(i + 8) % pool.length], show = ok ? it : ot;
-    ex2.push({u:it.unit, au:it.sen, vis:'<div class="vis-card"><span class="vis-emo">' + show.emo + '</span><span class="vis-lbl">' + show.vi + '</span></div>', ans:ok?"True":"False", exp:'[' + it.unit + '] Đọc "' + it.sen + '" -> ' + (ok?"True":"False")});
+    const ans = ok ? "True" : "False";
+    const choices = fyShuf([{v:"True", lbl:"True (Đúng)"}, {v:"False", lbl:"False (Sai)"}]);
+    const ansIdx = choices.findIndex(c => c.v === ans);
+    ex2.push({u:it.unit, au:it.sen, vis:'<div class="vis-card"><span class="vis-emo">' + show.emo + '</span><span class="vis-lbl">' + show.vi + '</span></div>', choices, ans, ansIdx, exp:'[' + it.unit + '] Đọc "' + it.sen + '" -> ' + ans});
   }
   for(let i = 7; i < 11; i++){
     const it = pool[i % pool.length]; const cleanW = it.word.toLowerCase().replace(/[^a-z]/g,''); let sc = fyShuf(cleanW.split(''));
     if(sc.join('') === cleanW && sc.length > 1) sc.reverse();
     ex3.push({u:it.unit, emo:it.emo, vi:it.vi, letters:sc, picked:[], ans:cleanW, exp:'[' + it.unit + '] ' + it.word + ': ' + it.vi});
   }
+  const lettersABCD = ['A', 'B', 'C', 'D'];
   for(let i = 11; i < 14; i++){
-    const it = pool[i % pool.length], opts = fyShuf([it.word, pool[(i + 3) % pool.length].word, pool[(i + 6) % pool.length].word]);
-    const blankSen = it.sen.replace(new RegExp(it.word, 'i'), '______');
-    ex4.push({u:it.unit, pr:'<div class="vis-card"><span class="vis-emo">' + it.emo + '</span><span class="vis-lbl">' + blankSen + '</span></div>', opts, ans:it.word, exp:'[' + it.unit + '] ' + it.word + ' (' + it.vi + ') - ' + it.sen});
+    const it = pool[i % pool.length];
+    const distractors = [];
+    const seenW = new Set([String(it.word || '').toLowerCase()]);
+    fyShuf(pool.concat(fullGradePool)).forEach(cand => {
+      const cw = String(cand.word || '');
+      if(distractors.length < 3 && cw && !seenW.has(cw.toLowerCase())){
+        seenW.add(cw.toLowerCase());
+        distractors.push(cw);
+      }
+    });
+    const opts = fyShuf([it.word].concat(distractors));
+    const ansIdx = opts.findIndex(o => o.toLowerCase() === it.word.toLowerCase());
+    const blankSen = it.sen.replace(new RegExp(it.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '______');
+    ex4.push({u:it.unit, pr:'<div class="vis-card"><span class="vis-emo">' + it.emo + '</span><span class="vis-lbl">' + blankSen + '</span></div>', opts, ans:it.word, ansIdx, exp:'[' + it.unit + '] ' + lettersABCD[ansIdx] + '. ' + it.word + ' (' + it.vi + ') - ' + it.sen});
   }
   for(let i = 14; i < 17; i++){
     const it = pool[i % pool.length], raw = it.sen.trim();
@@ -721,11 +747,11 @@ function buildTest(off, title){
   }
   curTest = {title, ex1, ex2, ex3, ex4, ex5}; uAns = {}; document.getElementById('sbox').style.display = 'none';
   let h = '<h2 style="text-align:center;color:#1e3a8a;">' + title + '</h2>';
-  h += '<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>' + ex1.map((q,i) => '<div class="q" id="b_e1_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.vis + '<button class="spk" onclick="spk(\'' + q.au + '\',0.95)">🔊 Nghe</button><button class="spk slow" onclick="spk(\'' + q.au + '\',0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel(\'e1_' + i + '\',\'✔\',this)">✔ Đúng</button><button class="opt" onclick="sel(\'e1_' + i + '\',\'✗\',this)">✗ Sai</button></div><div class="exp" id="x_e1_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
-  h += '<div class="card"><h2>Exercise 2: Listen &amp; choose True / False</h2>' + ex2.map((q,i) => '<div class="q" id="b_e2_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.vis + '<button class="spk" data-say="' + q.au.replace(/"/g,'&quot;') + '" onclick="spk(this.dataset.say,0.95)">🔊 Nghe câu</button><button class="spk slow" data-say="' + q.au.replace(/"/g,'&quot;') + '" onclick="spk(this.dataset.say,0.65)">🐢 Chậm</button></div><div class="opts"><button class="opt" onclick="sel(\'e2_' + i + '\',\'True\',this)">True (Đúng)</button><button class="opt" onclick="sel(\'e2_' + i + '\',\'False\',this)">False (Sai)</button></div><div class="exp" id="x_e2_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
-  h += '<div class="card"><h2>Exercise 3: Reorder the letters (Bấm chọn chữ cái vào ô trống)</h2>' + ex3.map((q,i) => '<div class="q" id="b_e3_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><div class="vis-card"><span class="vis-emo">' + q.emo + '</span><span class="vis-lbl">' + q.vi + '</span></div><button class="spk" onclick="spk(\'' + q.ans + '\',0.9)">🔊 Nghe mẫu</button><button class="spk slow" onclick="rstE3(' + i + ')">↺ Xóa lại</button></div><div class="e3-slots" id="s_e3_' + i + '"></div><div class="e3-tiles" id="t_e3_' + i + '"></div><div class="exp" id="x_e3_' + i + '">Đáp án: <strong>' + q.ans + '</strong> (' + q.exp + ')</div></div>').join('') + '</div>';
-  h += '<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng)</h2>' + ex4.map((q,i) => '<div class="q" id="b_e4_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.pr + '</div><div class="opts">' + q.opts.map(o => '<button class="opt" onclick="sel(\'e4_' + i + '\',\'' + o + '\',this)">' + o + '</button>').join('') + '</div><div class="exp" id="x_e4_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
-  h += '<div class="card"><h2>Exercise 5: Reorder the words (Sắp xếp từ thành câu hoàn chỉnh)</h2>' + ex5.map((q,i) => '<div class="q" id="b_e5_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><div class="vis-card"><span class="vis-emo">' + q.emo + '</span><span class="vis-lbl">' + q.vi + '</span></div><button class="spk" data-say="' + q.ans.replace(/"/g,'&quot;') + '" onclick="spk(this.dataset.say,0.9)">🔊 Nghe mẫu</button><button class="spk slow" onclick="rstE5(' + i + ')">↺ Xóa lại</button></div><div class="e5-box" id="s_e5_' + i + '"></div><div class="e5-bank" id="t_e5_' + i + '"></div><div class="exp" id="x_e5_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
+  h += '<div class="card"><h2>Exercise 1: Listen &amp; tick (✔) or cross (✗)</h2>' + ex1.map((q,i) => '<div class="q" id="b_e1_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.vis + '<button class="spk" data-say="' + escAttr(q.au) + '" onclick="spk(this.dataset.say,0.95)">🔊 Nghe</button><button class="spk slow" data-say="' + escAttr(q.au) + '" onclick="spk(this.dataset.say,0.65)">🐢 Chậm</button></div><div class="opts">' + q.choices.map(c => '<button type="button" class="opt" data-val="' + escAttr(c.v) + '" onclick="sel(\'e1_' + i + '\',this.dataset.val,this)">' + c.lbl + '</button>').join('') + '</div><div class="exp" id="x_e1_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
+  h += '<div class="card"><h2>Exercise 2: Listen &amp; choose True / False</h2>' + ex2.map((q,i) => '<div class="q" id="b_e2_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.vis + '<button class="spk" data-say="' + escAttr(q.au) + '" onclick="spk(this.dataset.say,0.95)">🔊 Nghe câu</button><button class="spk slow" data-say="' + escAttr(q.au) + '" onclick="spk(this.dataset.say,0.65)">🐢 Chậm</button></div><div class="opts">' + q.choices.map(c => '<button type="button" class="opt" data-val="' + escAttr(c.v) + '" onclick="sel(\'e2_' + i + '\',this.dataset.val,this)">' + c.lbl + '</button>').join('') + '</div><div class="exp" id="x_e2_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
+  h += '<div class="card"><h2>Exercise 3: Reorder the letters (Bấm chọn chữ cái vào ô trống)</h2>' + ex3.map((q,i) => '<div class="q" id="b_e3_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><div class="vis-card"><span class="vis-emo">' + q.emo + '</span><span class="vis-lbl">' + q.vi + '</span></div><button class="spk" data-say="' + escAttr(q.ans) + '" onclick="spk(this.dataset.say,0.9)">🔊 Nghe mẫu</button><button class="spk slow" onclick="rstE3(' + i + ')">↺ Xóa lại</button></div><div class="e3-slots" id="s_e3_' + i + '"></div><div class="e3-tiles" id="t_e3_' + i + '"></div><div class="exp" id="x_e3_' + i + '">Đáp án: <strong>' + q.ans + '</strong> (' + q.exp + ')</div></div>').join('') + '</div>';
+  h += '<div class="card"><h2>Exercise 4: Choose the correct word (Chọn từ đúng A/B/C/D)</h2>' + ex4.map((q,i) => '<div class="q" id="b_e4_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><span>Câu ' + (i+1) + ':</span>' + q.pr + '</div><div class="opts">' + q.opts.map((o, oi) => '<button type="button" class="opt" data-val="' + escAttr(o) + '" onclick="sel(\'e4_' + i + '\',this.dataset.val,this)"><b>' + lettersABCD[oi] + '.</b> ' + o + '</button>').join('') + '</div><div class="exp" id="x_e4_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
+  h += '<div class="card"><h2>Exercise 5: Reorder the words (Sắp xếp từ thành câu hoàn chỉnh)</h2>' + ex5.map((q,i) => '<div class="q" id="b_e5_' + i + '"><div class="qt"><span class="tag">' + q.u + '</span><div class="vis-card"><span class="vis-emo">' + q.emo + '</span><span class="vis-lbl">' + q.vi + '</span></div><button class="spk" data-say="' + escAttr(q.ans) + '" onclick="spk(this.dataset.say,0.9)">🔊 Nghe mẫu</button><button class="spk slow" onclick="rstE5(' + i + ')">↺ Xóa lại</button></div><div class="e5-box" id="s_e5_' + i + '"></div><div class="e5-bank" id="t_e5_' + i + '"></div><div class="exp" id="x_e5_' + i + '">' + q.exp + '</div></div>').join('') + '</div>';
   document.getElementById('quiz-box').innerHTML = h;
   ex3.forEach((_,i) => drawE3(i)); ex5.forEach((_,i) => drawE5(i));
 }
@@ -760,25 +786,41 @@ function sel(id, v, el){ if(window._examLocked) return; uAns[id] = v; el.parentE
 
 function grade(){
   let tot = 0, ok = 0;
+  const freshIds = [];
+  const dupOkIds = [];
   ['ex1','ex2','ex3','ex4','ex5'].forEach((k, ki) => {
     const p = 'e' + (ki + 1);
     curTest[k].forEach((q, i) => {
       tot++; const id = p + '_' + i;
       const good = (p === 'e5') ? (normSenV4(uAns[id]) === normSenV4(q.ans)) : ((uAns[id] || '').toLowerCase() === q.ans.toLowerCase());
-      if(good) ok++;
-      document.querySelectorAll('#b_' + id + ' .opt').forEach(b => { if(b.textContent.includes(q.ans)) b.classList.add('ok'); else if(b.classList.contains('sel') && !good) b.classList.add('bad'); });
+      if(good){
+        ok++;
+        const qKey = 'exam_' + curBook + '_g' + curGrade + '_' + p + '_' + i + '_' + String(q.au || q.ans || q.exp || i).toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,42);
+        if(window.tathHasDoneToday && window.tathHasDoneToday(qKey)) dupOkIds.push(qKey);
+        else freshIds.push(qKey);
+      }
+      document.querySelectorAll('#b_' + id + ' .opt').forEach(b => {
+        const bVal = (b.dataset && b.dataset.val !== undefined) ? b.dataset.val : b.textContent;
+        const isAnsBtn = String(bVal).toLowerCase() === String(q.ans).toLowerCase();
+        if(isAnsBtn) b.classList.add('ok');
+        else if(b.classList.contains('sel') && !good) b.classList.add('bad');
+      });
       if(p === 'e3') drawE3(i, good ? 'ok' : 'bad');
       if(p === 'e5') drawE5(i, good ? 'ok' : 'bad');
       document.getElementById('x_' + id).style.display = 'block';
     });
   });
-  addScore(ok * 5); if(typeof submitScoreToTeacherSheet === "function") submitScoreToTeacherSheet(ok, tot); const sb = document.getElementById('sbox'); sb.style.display = 'block';
+  const rawPts = tot > 0 ? Math.round((freshIds.length / tot) * 200) : 0;
+  const awardedPts = rawPts > 0 ? addScore(rawPts, freshIds) : 0;
+  if(typeof submitScoreToTeacherSheet === "function") submitScoreToTeacherSheet(ok, tot); const sb = document.getElementById('sbox'); sb.style.display = 'block';
   if(window.KidsV4){
-    if(ok > 0) window.KidsV4.onCorrect({ type: 'exam', pts: ok * 5, msg: ok === tot ? '🏆 Siêu sao tiếng Anh! Bé đạt 10/10 tuyệt đối!' : '🌟 Bé hoàn thành đề thi rất chăm chỉ! +' + (ok * 5) + ' điểm!' });
+    if(awardedPts > 0) window.KidsV4.onCorrect({ type: 'exam', pts: awardedPts, msg: ok === tot ? '🏆 Siêu sao tiếng Anh! Bé đạt 10/10 tuyệt đối!' : '🌟 Bé hoàn thành đề thi rất chăm chỉ! +' + awardedPts + ' điểm!' });
+    else if(ok > 0 && dupOkIds.length > 0) window.KidsV4.encourage('Bé đã nhận điểm các câu này hôm nay rồi, hãy chuyển sang đề mới để tích thêm điểm nhé! 🌟');
     else window.KidsV4.onWrong('Cố lên bé ơi! Xem giải thích màu xanh rồi làm đề tiếp theo nhé! 💪');
   }
   if(ok / tot >= 0.6) playFx(true);
-  document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + (ok*5) + ' điểm tích lũy)!';
+  const dupNote = (ok > 0 && awardedPts === 0) ? ' (Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!)' : '';
+  document.getElementById('stxt').textContent = '🎉 Bé đạt ' + ((ok/tot)*10).toFixed(1) + ' / 10 điểm (+' + awardedPts + ' điểm tích lũy)!' + dupNote;
   document.getElementById('smsg').textContent = ok === tot ? "Xuất sắc! Bé làm đúng hết rồi!" : "Xem giải thích màu xanh ở từng câu để ôn tập thêm nhé!";
   sb.scrollIntoView({behavior: 'smooth'});
   window._examLocked = true;
@@ -825,15 +867,20 @@ function nextSq(){
 function pickSq(w, el){
   if(sqDone) return;
   if(w === sqTarget.word){
-    sqDone = true; addScore(10); el.classList.add('ok');
+    sqDone = true;
+    const sqId = 'sq_g' + curGrade + '_' + String(sqTarget.word || '').toLowerCase().trim();
+    const got = addScore(10, sqId);
+    el.classList.add('ok');
     let cTxt = '';
-    if(window.KidsV4){
-      const st = window.KidsV4.onCorrect({ type: 'game', pts: 10 });
+    if(window.KidsV4 && got > 0){
+      const st = window.KidsV4.onCorrect({ type: 'game', pts: got });
       if(st >= 5) cTxt = ' ⚡ Combo x' + st + '!';
       else if(st >= 3) cTxt = ' 🔥 Combo x' + st + '!';
     }
-    document.getElementById('sq-fb').style.color = "#16a34a";
-    document.getElementById('sq-fb').textContent = '🎉 Chính xác! +10 điểm' + cTxt + ' — "' + sqTarget.word.toUpperCase() + '" (' + sqTarget.vi + ')';
+    document.getElementById('sq-fb').style.color = got > 0 ? "#16a34a" : "#0369a1";
+    document.getElementById('sq-fb').textContent = got > 0
+      ? ('🎉 Chính xác! +' + got + ' điểm' + cTxt + ' — "' + sqTarget.word.toUpperCase() + '" (' + sqTarget.vi + ')')
+      : ('✅ Đúng rồi "' + sqTarget.word.toUpperCase() + '"! Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!');
     playFx(true); spk(randPraise() + ", " + sqTarget.word, 0.96, 1.22);
   } else {
     el.classList.add('bad');
@@ -870,10 +917,13 @@ function flipMm(i){
   if(mmOpen.length === 2){
     const [a, b] = mmOpen;
     if(mmCards[a].word === mmCards[b].word){
-      mmCards[a].done = mmCards[b].done = true; mmOpen = []; mmMatched++; addScore(10); drawMm();
-      if(window.KidsV4) window.KidsV4.onCorrect({ type: 'vocab', pts: 10 });
-      if(mmMatched === 6){ document.getElementById('mm-fb').textContent = "🎉 Tuyệt vời! Bé đã nối đúng toàn bộ 6 cặp từ!"; playFx(true); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
-      else{ miniFirework(); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
+      mmCards[a].done = mmCards[b].done = true; mmOpen = []; mmMatched++;
+      const mmId = 'mm_g' + curGrade + '_' + String(mmCards[a].word || '').toLowerCase().trim();
+      const got = addScore(10, mmId);
+      drawMm();
+      if(window.KidsV4 && got > 0) window.KidsV4.onCorrect({ type: 'vocab', pts: got });
+      if(mmMatched === 6){ document.getElementById('mm-fb').textContent = got > 0 ? "🎉 Tuyệt vời! Bé đã nối đúng toàn bộ 6 cặp từ!" : "✅ Bé đã nối đúng hết! (Các từ đã nhận điểm hôm nay sẽ không cộng trùng, bấm Ván mới để học từ mới nhé!)"; playFx(true); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
+      else{ if(got === 0) document.getElementById('mm-fb').textContent = '💡 Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!'; miniFirework(); spk(randPraise() + ", " + mmCards[a].word, 0.96, 1.22); }
     }else{ if(window.KidsV4) window.KidsV4.onWrong(); setTimeout(() => { mmOpen = []; drawMm(); }, 750); }
   }
 }
@@ -902,15 +952,18 @@ function pickPuz(i){
   pPick.push(i); const f = pPick.map(x => pScram[x]).join('');
   if(f.length === w.length){
     if(f === w){
-      addScore(10);
+      const puzId = 'puz_g' + curGrade + '_' + String(curPuz.word || '').toLowerCase().trim();
+      const got = addScore(10, puzId);
       let cTxt = '';
-      if(window.KidsV4){
-        const st = window.KidsV4.onCorrect({ type: 'puz', pts: 10 });
+      if(window.KidsV4 && got > 0){
+        const st = window.KidsV4.onCorrect({ type: 'puz', pts: got });
         if(st >= 5) cTxt = ' ⚡ Combo x' + st + '!';
         else if(st >= 3) cTxt = ' 🔥 Combo x' + st + '!';
       }
-      document.getElementById('p-fb').style.color = "#16a34a";
-      document.getElementById('p-fb').textContent = '🎉 Chính xác! +10 điểm' + cTxt + ' — "' + curPuz.word.toUpperCase() + '" (' + curPuz.sen + ')';
+      document.getElementById('p-fb').style.color = got > 0 ? "#16a34a" : "#0369a1";
+      document.getElementById('p-fb').textContent = got > 0
+        ? ('🎉 Chính xác! +' + got + ' điểm' + cTxt + ' — "' + curPuz.word.toUpperCase() + '" (' + curPuz.sen + ')')
+        : ('✅ Đúng rồi "' + curPuz.word.toUpperCase() + '"! Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!');
       drawPuz(true); playFx(true); spk(randPraise() + ", " + curPuz.word, 0.96, 1.22);
     } else {
       if(window.KidsV4) window.KidsV4.onWrong();
@@ -930,9 +983,9 @@ async function loadCloudBoard(){
   tb.innerHTML = '<tr><td colspan="4" style="padding:12px;">⏳ Đang đồng bộ điểm từ máy chủ...</td></tr>';
   try{
     const curSync = getActiveUser();
-    if(curSync && (curSync.score || 0) > 0){
+    if(curSync){
+      // Khong bao gio gui forceScore tu localStorage ghi de len may chu (Chong hack F12)
       await callCloudJSONP({ action: 'register', name: curSync.name, grade: curSync.grade || '3', devId: getDeviceId() });
-      await callCloudJSONP({ action: 'add', name: curSync.name, grade: curSync.grade || '3', devId: getDeviceId(), pts: 0, forceScore: curSync.score });
     }
     const data = await callCloudJSONP({ action: 'board' });
     if(data.ok){
@@ -1621,8 +1674,7 @@ window.reloadCurrentExamSet();
   <div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);font-family:inherit;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <h3 style="margin:0;color:#0f766e;font-size:17px;">👩‍🏫 Góc Giáo Viên — Tạo Link Giao Bài</h3>
-      <button type="button" onclick="closeTeacherModal()" style="background:#e2e8f0;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;"><div id="bqt-hotline-box" style="background:#f0fdf4;border:1.5px solid #22c55e;border-radius:10px;padding:9px 12px;margin:10px 0;color:#14532d;font-size:13.5px;text-align:center;">📞 <b>Hotline / Zalo BQT hỗ trợ &amp; trao giải:</b> <a href="tel:0961792848" style="color:#b91c1c;font-weight:800;text-decoration:none;font-size:15px;">0961.79.28.48</a></div>
-      ✕</button>
+      <button type="button" onclick="closeTeacherModal()" style="background:#e2e8f0;border:none;border-radius:8px;padding:4px 10px;font-weight:bold;cursor:pointer;">✕</button>
     </div>
     <div style="display:grid;gap:10px;font-size:13.5px;">
       <div>
@@ -2090,32 +2142,91 @@ document.addEventListener('click', function(ev){
   });
 })();
 </script>
-<script id="anti-cheat-score-v3">
+<script id="anti-cheat-score-v4">
 (function(){
+  'use strict';
   if(typeof window.addScore !== 'function') return;
   var _origAdd = window.addScore;
-  var _lastTs = 0;
-  var DAILY_CAP = 500;
+  var COOLDOWN_MS = 2200;
+  var MAX_DELTA = 200;
+  var TS_KEY = 'tath365_last_pts_ts';
 
-  function getTodayKey(){
+  function getDoneKey(){
     var d = new Date();
-    var u = (localStorage.getItem('tath365_cur_user') || 'guest').trim();
-    return 'tath365_dcap_' + d.getFullYear() + '_' + (d.getMonth()+1) + '_' + d.getDate() + '_' + u;
+    var u = (localStorage.getItem('tath365_cur_user') || 'guest').trim() || 'guest';
+    return 'tath365_done_' + d.getFullYear() + '_' + (d.getMonth() + 1) + '_' + d.getDate() + '_' + u;
+  }
+  function loadDoneMap(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(getDoneKey()) || '{}');
+      return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    }catch(e){ return {}; }
+  }
+  function saveDoneMap(map){
+    try{ localStorage.setItem(getDoneKey(), JSON.stringify(map)); }catch(e){}
+  }
+  function showDupHint(){
+    var msg = '💡 Bé đã nhận điểm câu/từ này hôm nay rồi, hãy chuyển sang câu mới để tích thêm điểm nhé!';
+    if(window.PdfZalo1Tap && typeof window.PdfZalo1Tap.showToast === 'function'){
+      window.PdfZalo1Tap.showToast(msg, false);
+    }
   }
 
-  window.addScore = function(pts){
-    var p = Number(pts);
-    if(isNaN(p) || p <= 0){ _origAdd(0); return; }
-    if(p > 60){ console.warn('[AntiCheat] Chan bom diem bat thuong:', p); return; }
+  window.tathHasDoneToday = function(itemId){
+    if(!itemId) return false;
+    var map = loadDoneMap();
+    return Boolean(map[String(itemId)]);
+  };
+
+  // IIFE kin: Bo tran 500 diem/ngay, khoa chat 3 ke ho client (lap cau, da tab, bom diem F12)
+  window.addScore = function(pts, itemIds){
+    var p = Math.floor(Number(pts));
+    if(!isFinite(p) || p <= 0){ _origAdd(0); return 0; }
+    if(p > MAX_DELTA){
+      console.warn('[AntiCheat] Chan bom diem bat thuong (> 200):', p);
+      return 0;
+    }
+
+    // Ke ho 1: Chong cay lap 1 cau/tu nhieu lan trong cung ngay
+    var idsToMark = [];
+    if(Array.isArray(itemIds)){
+      var mapArr = loadDoneMap();
+      for(var i = 0; i < itemIds.length; i++){
+        var k = String(itemIds[i] || '').trim();
+        if(k && !mapArr[k]) idsToMark.push(k);
+      }
+      if(itemIds.length > 0 && idsToMark.length === 0){
+        showDupHint();
+        return 0;
+      }
+    } else if(typeof itemIds === 'string' && itemIds.trim()){
+      var oneKey = itemIds.trim();
+      var mapOne = loadDoneMap();
+      if(mapOne[oneKey]){
+        showDupHint();
+        return 0;
+      }
+      idsToMark.push(oneKey);
+    }
+
+    // Ke ho 2: Chong mo nhieu tab trinh duyet (luu moc thoi gian vao localStorage)
     var now = Date.now();
-    if(now - _lastTs < 2200) return;
-    _lastTs = now;
-    var dk = getTodayKey();
-    var earnedToday = parseInt(localStorage.getItem(dk) || '0', 10);
-    if(earnedToday >= DAILY_CAP){ _origAdd(0); return; }
-    var allowed = Math.min(p, DAILY_CAP - earnedToday);
-    localStorage.setItem(dk, String(earnedToday + allowed));
-    _origAdd(allowed);
+    var lastTs = 0;
+    try{ lastTs = parseInt(localStorage.getItem(TS_KEY) || '0', 10) || 0; }catch(e){}
+    if(lastTs > 0 && (now - lastTs) < COOLDOWN_MS){
+      return 0;
+    }
+    try{ localStorage.setItem(TS_KEY, String(now)); }catch(e){}
+
+    // Luu vet cac muc da tinh diem hom nay
+    if(idsToMark.length > 0){
+      var doneMap = loadDoneMap();
+      for(var j = 0; j < idsToMark.length; j++){ doneMap[idsToMark[j]] = 1; }
+      saveDoneMap(doneMap);
+    }
+
+    _origAdd(p);
+    return p;
   };
 })();
 </script>
